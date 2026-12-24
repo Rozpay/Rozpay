@@ -8,229 +8,317 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-        :root {
-      --bg: #f6f2ff;
-      --bg-glow: #ebe2ff;
+    :root {
+      --bg: #f6f3fb;
       --surface: #ffffff;
-      --surface-soft: #faf7ff;
-      --ink: #221836;
-      --muted: #675b82;
-      --purple: #7c3aed;
-      --purple-dark: #5b21b6;
-      --purple-soft: #ede4ff;
-      --border: #e3d7ff;
-      --success-bg: #ecfdf5;
-      --success-ink: #065f46;
+      --surface-soft: #efe8fa;
+      --ink: #221636;
+      --muted: #675882;
+      --primary: #6d28d9;
+      --primary-dark: #4c1d95;
+      --accent: #c084fc;
+      --border: #dfd3f3;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
       --warn-bg: #fffbeb;
       --warn-ink: #92400e;
       --err-bg: #fef2f2;
       --err-ink: #991b1b;
-      --shadow: 0 14px 36px rgba(91, 33, 182, 0.08);
-      --radius: 18px;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(76, 29, 149, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #e9d5ff 0%, var(--bg) 48%, #f3effc 100%);
       color: var(--ink);
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 0%, #ffffff 0%, transparent 45%),
-        radial-gradient(circle at 88% 12%, var(--bg-glow) 0%, transparent 42%),
-        linear-gradient(180deg, var(--bg) 0%, #f1ebff 100%);
-      padding: 24px 16px 48px;
     }
 
-    .app { width: 100%; max-width: 780px; margin: 0 auto; }
-
-    .brand-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 18px;
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
     }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 32px; font-weight: 700; letter-spacing: 0.02em;
-      color: var(--purple-dark);
-      text-shadow: 0 0 24px rgba(124, 58, 237, 0.25);
-      animation: brandGlow 3.2s ease-in-out infinite alternate;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-dark);
     }
 
-    @keyframes brandGlow {
-      from { text-shadow: 0 0 14px rgba(124, 58, 237, 0.16); }
-      to { text-shadow: 0 0 28px rgba(167, 139, 250, 0.55); }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
     }
 
     .pill {
-      font-size: 12px; font-weight: 600; padding: 6px 12px;
-      border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--border); color: var(--purple-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
     }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
 
-    .screen { display: none; animation: fadeSlide 0.26s ease; }
+    .screen { display: none; }
     .screen.active { display: block; }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    h1, h2, h3 {
+      margin: 0 0 8px;
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--primary-dark);
     }
+    p.lead { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
 
-    .feedback-box {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 16px; margin-bottom: 16px;
-      min-height: 70px; display: flex; flex-direction: column;
-      justify-content: center; transition: opacity 0.25s ease;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
-
-    .feedback-quote { font-size: 13.5px; line-height: 1.45; color: var(--ink); font-style: italic; }
-    .feedback-meta {
-      margin-top: 5px; font-size: 11.5px; font-weight: 700;
-      color: var(--purple); letter-spacing: 0.03em; text-transform: uppercase;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
-
-    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
-    h1 { font-size: 26px; margin-bottom: 6px; }
-    h2 { font-size: 22px; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .card { padding: 18px; }
-      .brand { font-size: 28px; }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
     }
-
     .field { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
-
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     input, select {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid #d7c7ff; background: #fcfaff; color: var(--ink);
-      font-size: 14px; font-family: inherit; outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fcfaff;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
     }
-
-    input:focus, select:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
-    }
+    input:focus, select:focus { border-color: var(--primary); }
 
     .pass-wrap { position: relative; }
-    .pass-wrap input { padding-right: 44px; }
     .eye-btn {
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      border: none; background: transparent; color: var(--muted);
-      cursor: pointer; font-size: 12px; font-weight: 700; padding: 4px 6px;
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
     }
+
     .btn {
-      width: 100%; border: none; border-radius: 12px; padding: 13px 18px;
-      font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
     .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary {
-      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
-      color: #fff; box-shadow: 0 8px 20px rgba(91, 33, 182, 0.24);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
     }
-    .btn-primary:hover { filter: brightness(1.05); }
-    .btn-ghost { background: var(--purple-soft); color: var(--purple-dark); }
-    .btn-outline { background: #fff; color: var(--purple-dark); border: 1px solid var(--border); }
-
-    .link-btn {
-      background: none; border: none; color: var(--purple-dark);
-      font-weight: 700; font-size: 13.5px; cursor: pointer;
-      text-decoration: underline; margin-top: 12px; display: inline-block;
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
     }
-
-    .notice { padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-top: 12px; display: none; }
-    .notice.show { display: block; }
-    .notice.err { background: var(--err-bg); color: var(--err-ink); }
-    .notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
-    .notice.ok { background: var(--success-bg); color: var(--success-ink); }
-
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
     .plan-card {
-      border: 1.5px solid var(--border); border-radius: 16px; padding: 18px;
-      background: var(--surface-soft); display: flex; flex-direction: column;
-      justify-content: space-between; gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fcfaff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--purple-dark); }
-    .plan-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
+    .plan-price { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .plan-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
 
     .jazz-box {
-      background: linear-gradient(135deg, #faf5ff 0%, #f1e8ff 100%);
-      border: 1.5px solid #cbb4ff; border-radius: 16px; padding: 18px; margin-bottom: 18px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
-    .jazz-row {
-      display: flex; justify-content: space-between; gap: 12px;
-      padding: 6px 0; border-bottom: 1px dashed #d9c8ff; font-size: 14px;
+    .jazz-row { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0; font-size: 14px; }
+
+    .feedback-box {
+      margin-top: 20px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 16px;
+      border-left: 4px solid var(--primary);
     }
-    .jazz-row:last-child { border-bottom: none; }
+    .feedback-quote { font-style: italic; color: var(--ink); margin: 0 0 6px; font-size: 14px; }
+    .feedback-author { font-size: 12px; font-weight: 700; color: var(--primary-dark); }
 
-    .dash-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
-    .stat { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 20px; font-weight: 700; color: var(--purple-dark); margin-top: 4px; }
+    .notice {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .notice.show { display: block; }
+    .notice.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .notice.err { background: var(--err-bg); color: var(--err-ink); }
 
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--purple-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
-    .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--purple-dark); cursor: pointer; }
-    .tab-btn.active { background: #fff; box-shadow: 0 4px 12px rgba(91, 33, 182, 0.12); }
+    .stat {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--primary-dark); margin-top: 4px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .task-stage { text-align: center; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-soft); }
-    .ring-wrap { width: 112px; height: 112px; margin: 10px auto 14px; position: relative; }
-    .ring-wrap svg { transform: rotate(-90deg); width: 112px; height: 112px; }
-    .ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: var(--purple-dark); }
-
-    .ref-box { display: flex; gap: 8px; margin-top: 8px; }
-    .history-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px;
-      background: #fff; font-size: 13px; margin-top: 8px;
+    .timer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
     }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .ring-box { position: relative; width: 120px; height: 120px; }
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+
+    .history-list { margin-top: 16px; display: grid; gap: 10px; }
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
     .badge.pending { background: var(--warn-bg); color: var(--warn-ink); }
-    .badge.approved { background: var(--success-bg); color: var(--success-ink); }
+    .badge.approved { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge.rejected { background: var(--err-bg); color: var(--err-ink); }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <main class="app">
-    <div class="brand-bar">
-      <div class="brand">Rose Pay</div>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="brand-dot"></span>Rose Pay</div>
       <div class="pill" id="statusPill">Registration</div>
     </div>
 
-    <section id="screen-register" class="card screen active">
-      <div class="feedback-box" aria-live="polite">
-        <div class="feedback-quote" id="feedbackQuote"></div>
-        <div class="feedback-meta" id="feedbackAuthor"></div>
-      </div>
-
-      <h1>Create Account</h1>
-      <p class="sub">Enter your details to continue to Rose Pay plans.</p>
-
+    <section class="card screen active" id="screen-register">
+      <h1>Create Your Account</h1>
+      <p class="lead">Register to select a plan, submit JazzCash deposit, and start daily tasks.</p>
+      <div class="notice" id="regNotice"></div>
       <form id="registerForm">
         <div class="grid-2">
           <div class="field">
             <label for="regName">Full Name</label>
-            <input id="regName" type="text" required placeholder="Your full name" />
+            <input id="regName" type="text" required placeholder="Ayesha Khan" />
           </div>
           <div class="field">
             <label for="regPhone">Phone Number</label>
-            <input id="regPhone" type="tel" required placeholder="03XXXXXXXXX" />
+            <input id="regPhone" type="tel" required placeholder="03001234567" />
           </div>
         </div>
         <div class="field">
           <label for="regEmail">Email Address</label>
-          <input id="regEmail" type="email" required placeholder="you@example.com" />
+          <input id="regEmail" type="email" required placeholder="name@example.com" />
         </div>
         <div class="field">
           <label for="regPassword">Password</label>
@@ -241,93 +329,93 @@
         </div>
         <button class="btn btn-primary" type="submit">Continue to Plans</button>
       </form>
-
-      <button class="link-btn" id="goLoginBtn" type="button">Already have an account?</button>
-      <div id="regNotice" class="notice"></div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-outline" type="button" id="goLoginBtn">Already have an account? Sign In</button>
+      </div>
+      <div class="feedback-box">
+        <p class="feedback-quote" id="feedbackQuote"></p>
+        <div class="feedback-author" id="feedbackAuthor"></div>
+      </div>
     </section>
-    <section id="screen-login" class="card screen">
+    <section class="card screen" id="screen-login">
       <h2>Sign In</h2>
-      <p class="sub">Sign in with your registered email and password.</p>
-
+      <p class="lead">Enter your registered email and password.</p>
+      <div class="notice" id="loginNotice"></div>
       <form id="loginForm">
         <div class="field">
           <label for="loginEmail">Email Address</label>
-          <input id="loginEmail" type="email" required placeholder="you@example.com" />
+          <input id="loginEmail" type="email" required />
         </div>
         <div class="field">
           <label for="loginPassword">Password</label>
           <div class="pass-wrap">
-            <input id="loginPassword" type="password" required placeholder="Your password" />
+            <input id="loginPassword" type="password" required />
             <button type="button" class="eye-btn" data-target="loginPassword">SHOW</button>
           </div>
         </div>
-        <button class="btn btn-primary" type="submit">Open Account</button>
+        <button class="btn btn-primary" type="submit">Sign In</button>
       </form>
-
-      <button class="link-btn" id="backRegisterBtn" type="button">Back to Registration</button>
-      <div id="loginNotice" class="notice"></div>
-    </section>
-
-    <section id="screen-plans" class="card screen">
-      <h2>Select Your Plan</h2>
-      <p class="sub">Choose a plan in order to continue to JazzCash deposit.</p>
-      <div class="grid-2" id="plansGrid"></div>
-      <button class="link-btn" id="plansSignOutBtn" type="button">Sign Out</button>
-    </section>
-    <section id="screen-deposit" class="card screen">
-      <h2>JazzCash Deposit</h2>
-      <p class="sub" id="depositPlanText">Selected plan details</p>
-
-      <div class="jazz-box">
-        <div class="jazz-row"><span>Payment Method</span><strong>JazzCash</strong></div>
-        <div class="jazz-row"><span>Account Title</span><strong>Najma Bibi</strong></div>
-        <div class="jazz-row"><span>Account Number</span><strong>03471441892</strong></div>
-        <div class="jazz-row"><span>Deposit Amount</span><strong id="depositAmountText">PKR 0</strong></div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-soft" type="button" id="backRegisterBtn">Back to Registration</button>
       </div>
+    </section>
 
+    <section class="card screen" id="screen-plans">
+      <h2>Choose Your Plan</h2>
+      <p class="lead">Select a package to view JazzCash deposit instructions.</p>
+      <div class="plans-grid" id="plansGrid"></div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-outline" type="button" id="plansSignOutBtn">Sign Out</button>
+      </div>
+    </section>
+
+    <section class="card screen" id="screen-deposit">
+      <h2>JazzCash Deposit</h2>
+      <p class="lead" id="depositPlanText">Selected Plan</p>
+      <div class="jazz-box">
+        <div class="jazz-row"><span>Account Title</span><strong>Najma Bibi</strong></div>
+        <div class="jazz-row"><span>JazzCash Number</span><strong>03471441892</strong></div>
+        <div class="jazz-row"><span>Amount to Send</span><strong id="depositAmountText">PKR 0</strong></div>
+      </div>
+      <div class="notice" id="depositNotice"></div>
       <form id="depositForm">
         <div class="field">
-          <label for="trxId">Transaction ID (TRX ID)</label>
+          <label for="trxId">Transaction ID (Trx ID)</label>
           <input id="trxId" type="text" required placeholder="e.g. 12345678901" />
         </div>
-        <div class="field">
-          <label for="senderNumber">Sender JazzCash Number</label>
-          <input id="senderNumber" type="tel" required placeholder="03XXXXXXXXX" />
-        </div>
-        <button class="btn btn-primary" type="submit">Submit Deposit for Approval</button>
+        <button class="btn btn-primary" type="submit">Submit Deposit Request</button>
       </form>
-
-      <button class="link-btn" id="backPlansBtn" type="button">Change Plan</button>
-      <div id="depositNotice" class="notice"></div>
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn btn-soft" type="button" id="backPlansBtn">Change Plan</button>
+        <button class="btn btn-outline" type="button" id="depositSignOutBtn">Sign Out</button>
+      </div>
     </section>
 
-    <section id="screen-pending" class="card screen">
-      <h2>Pending Waiting for Approval</h2>
-      <p class="sub">Your JazzCash deposit has been submitted. Once approved in Supabase, your dashboard will unlock.</p>
-
+    <section class="card screen" id="screen-pending">
+      <h2>Pending Approval</h2>
+      <p class="lead">Your deposit is waiting for admin verification in Supabase.</p>
       <div class="jazz-box">
         <div class="jazz-row"><span>Plan</span><strong id="pendingPlan">-</strong></div>
-        <div class="jazz-row"><span>TRX ID</span><strong id="pendingTrx">-</strong></div>
-        <div class="jazz-row"><span>Sender Number</span><strong id="pendingSender">-</strong></div>
+        <div class="jazz-row"><span>Trx ID</span><strong id="pendingTrx">-</strong></div>
+        <div class="jazz-row"><span>Sender / Account</span><strong id="pendingSender">-</strong></div>
         <div class="jazz-row"><span>Status</span><span class="badge pending">Pending</span></div>
       </div>
-
-      <div class="grid-2">
-        <button class="btn btn-primary" id="refreshApprovalBtn" type="button">Check Approval Status</button>
-        <button class="btn btn-outline" id="pendingSignOutBtn" type="button">Sign Out</button>
+      <div class="notice" id="pendingNotice"></div>
+      <button class="btn btn-primary" type="button" id="refreshApprovalBtn">Check Approval Status</button>
+      <div style="margin-top:12px;">
+        <button class="btn btn-outline" type="button" id="pendingSignOutBtn">Sign Out</button>
       </div>
-      <div id="pendingNotice" class="notice"></div>
     </section>
-    <section id="screen-dashboard" class="card screen">
-      <div class="dash-top">
+    <section class="card screen" id="screen-dashboard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div>
-          <h2 id="dashGreeting">Dashboard</h2>
-          <p class="sub" style="margin-bottom:0;" id="dashPlanLabel">Active Plan</p>
+          <h2 id="dashGreeting">Welcome</h2>
+          <p class="lead" id="dashPlanLabel" style="margin:0;">Active Plan</p>
         </div>
-        <button class="btn btn-outline" style="width:auto;padding:9px 14px;" id="dashSignOutBtn" type="button">Sign Out</button>
+        <button class="btn btn-outline" type="button" id="dashSignOutBtn" style="width:auto;">Sign Out</button>
       </div>
 
-      <div class="stats">
+      <div class="grid-3" style="margin-top:16px;">
         <div class="stat">
           <div class="stat-label">Wallet Balance</div>
           <div class="stat-val" id="walletBalance">PKR 0</div>
@@ -343,70 +431,71 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tasks" type="button">Tasks</button>
-        <button class="tab-btn" data-tab="withdraw" type="button">Withdraw</button>
-        <button class="tab-btn" data-tab="referral" type="button">Referral</button>
+        <button class="tab-btn active" type="button" data-tab="tasks">Tasks</button>
+        <button class="tab-btn" type="button" data-tab="withdraw">Withdraw</button>
+        <button class="tab-btn" type="button" data-tab="referral">Referral</button>
       </div>
 
-      <div id="tab-tasks" class="tab-panel active">
-        <div class="task-stage">
-          <div style="font-weight:700;" id="taskTitle">Daily Task (5 Seconds)</div>
-          <div class="ring-wrap">
-            <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="50" fill="none" stroke="#e4d6ff" stroke-width="10" />
-              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#7c3aed" stroke-width="10"
-                stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" />
+      <div class="tab-panel active" id="tab-tasks">
+        <div class="notice" id="taskNotice"></div>
+        <div class="timer-wrap">
+          <div class="ring-box">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e9d5ff" stroke-width="10" />
+              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#6d28d9" stroke-width="10"
+                stroke-linecap="round" transform="rotate(-90 60 60)"
+                stroke-dasharray="314.16" stroke-dashoffset="314.16" />
             </svg>
             <div class="ring-text" id="taskTimerText">5.0s</div>
           </div>
-          <button class="btn btn-primary" id="startTaskBtn" type="button">Start 5s Task</button>
-          <div id="taskNotice" class="notice"></div>
+          <button class="btn btn-primary" type="button" id="startTaskBtn" style="max-width:280px;">Start Daily Task</button>
         </div>
       </div>
-      <div id="tab-withdraw" class="tab-panel">
+
+      <div class="tab-panel" id="tab-withdraw">
+        <div class="notice" id="wdNotice"></div>
         <form id="withdrawForm">
           <div class="grid-2">
             <div class="field">
               <label for="wdMethod">Method</label>
               <select id="wdMethod">
                 <option value="JazzCash">JazzCash</option>
-                <option value="Easypaisa">Easypaisa</option>
+                <option value="EasyPaisa">EasyPaisa</option>
               </select>
             </div>
             <div class="field">
               <label for="wdAmount">Amount (PKR)</label>
-              <input id="wdAmount" type="number" min="100" required placeholder="Enter amount" />
+              <input id="wdAmount" type="number" min="1" required />
             </div>
           </div>
           <div class="grid-2">
             <div class="field">
-              <label for="wdName">Account Holder Name</label>
-              <input id="wdName" type="text" required placeholder="Account title" />
+              <label for="wdName">Account Title</label>
+              <input id="wdName" type="text" required />
             </div>
             <div class="field">
               <label for="wdNumber">Account Number</label>
-              <input id="wdNumber" type="tel" required placeholder="03XXXXXXXXX" />
+              <input id="wdNumber" type="text" required />
             </div>
           </div>
           <button class="btn btn-primary" type="submit">Request Withdrawal</button>
         </form>
-        <div id="wdNotice" class="notice"></div>
-        <div id="wdHistory"></div>
+        <div class="history-list" id="wdHistory"></div>
       </div>
 
-      <div id="tab-referral" class="tab-panel">
-        <p class="sub" style="margin-bottom:8px;">Share your unique referral link to earn commissions:</p>
-        <div class="ref-box">
+      <div class="tab-panel" id="tab-referral">
+        <div class="notice" id="refNotice"></div>
+        <div class="field">
+          <label for="refLinkInput">Your Referral Link</label>
           <input id="refLinkInput" type="text" readonly />
-          <button class="btn btn-ghost" style="width:auto;padding:0 16px;" id="copyRefBtn" type="button">Copy</button>
         </div>
-        <div id="refNotice" class="notice"></div>
+        <button class="btn btn-soft" type="button" id="copyRefBtn">Copy Referral Link</button>
       </div>
     </section>
-  </main>
+  </div>
   <script>
-    const SUPABASE_URL = "https://rzycwswjwcjhlowloykk.supabase.co";
-    const SUPABASE_ANON_KEY = "";
+    const SUPABASE_URL = "https://odvpjvlbbvpcxrzppoyi.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_i3tjPh0lu4bJ899AlB5KHQ_DQMxIaqQ";
 
     const PLANS = [
       { id: "silver", name: "Silver", price: 500, tasks: 2, daily: 150 },
@@ -421,16 +510,29 @@
       { quote: "Main bhi sochti rehti thi, lekin ab sochna chhor kar shuru kiya aur alhamdulillah buhat acha kama rahi hoon.", author: "Member Feedback 03" }
     ];
 
-    const STORAGE_KEY = "rosepay_users_v1";
     const SESSION_KEY = "rosepay_active_email_v1";
-
-    const loadUsers = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    const saveUsers = (users) => localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
-    const getActiveEmail = () => localStorage.getItem(SESSION_KEY) || "";
-    const setActiveEmail = (email) => email ? localStorage.setItem(SESSION_KEY, email) : localStorage.removeItem(SESSION_KEY);
+    const getActiveEmail = () => (localStorage.getItem(SESSION_KEY) || "").toLowerCase();
+    const setActiveEmail = (email) => email ? localStorage.setItem(SESSION_KEY, email.toLowerCase()) : localStorage.removeItem(SESSION_KEY);
+    const pendingRef = new URLSearchParams(location.search).get("ref") || "";
 
     let currentUser = null;
     let taskRunning = false;
+
+    async function sb(path, { method = "GET", body = null, prefer = "return=representation" } = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        method,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+          Prefer: prefer
+        },
+        body: body ? JSON.stringify(body) : null
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
 
     const screens = {
       register: document.getElementById("screen-register"),
@@ -451,13 +553,6 @@
     function showNotice(el, msg, type = "err") {
       el.textContent = msg;
       el.className = `notice show ${type}`;
-    }
-
-    function persistCurrentUser() {
-      if (!currentUser) return;
-      const users = loadUsers();
-      users[currentUser.email.toLowerCase()] = currentUser;
-      saveUsers(users);
     }
 
     let fbIndex = 0;
@@ -496,76 +591,114 @@
         </div>
         <button class="btn btn-primary" type="button">Select ${plan.name}</button>
       `;
-      el.querySelector("button").addEventListener("click", () => {
-        currentUser.selectedPlanId = plan.id;
-        currentUser.depositStatus = "none";
-        persistCurrentUser();
+      el.querySelector("button").addEventListener("click", async () => {
+        currentUser.selected_plan_id = plan.id;
+        await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
+          method: "PATCH",
+          body: { selected_plan_id: plan.id, updated_at: new Date().toISOString() }
+        });
         openDeposit();
       });
       plansGrid.appendChild(el);
     });
 
-    document.getElementById("registerForm").addEventListener("submit", (e) => {
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const notice = document.getElementById("regNotice");
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const users = loadUsers();
       const refCode = "RP" + Math.random().toString(36).substring(2, 7).toUpperCase();
 
-      currentUser = {
+      const payload = {
+        email,
         name: document.getElementById("regName").value.trim(),
         phone: document.getElementById("regPhone").value.trim(),
-        email,
         password: document.getElementById("regPassword").value,
-        refCode,
-        selectedPlanId: null,
-        deposit: null,
-        depositStatus: "none",
+        ref_code: refCode,
+        referred_by: pendingRef || null,
+        account_status: "Pending",
         wallet: 0,
-        tasksDoneToday: 0,
-        withdrawals: []
+        tasks_done_today: 0
       };
 
-      users[email] = currentUser;
-      saveUsers(users);
-      setActiveEmail(email);
-      showScreen("plans", "Select Plan");
+      try {
+        const existing = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=email`);
+        if (existing.length) {
+          showNotice(notice, "Account already exists. Please sign in.", "warn");
+          return;
+        }
+        const [created] = await sb("profiles", { method: "POST", body: payload });
+        if (pendingRef) {
+          const referrers = await sb(`profiles?ref_code=eq.${encodeURIComponent(pendingRef)}&select=email`);
+          if (referrers.length) {
+            await sb("referral_logs", {
+              method: "POST",
+              body: { referrer_email: referrers[0].email, referred_email: email, bonus_amount: 0, status: "Pending" }
+            });
+          }
+        }
+        currentUser = created;
+        setActiveEmail(email);
+        showScreen("plans", "Select Plan");
+      } catch (err) {
+        showNotice(notice, `Supabase error: ${err.message}`, "err");
+      }
     });
 
     document.getElementById("goLoginBtn").addEventListener("click", () => {
       document.getElementById("loginNotice").className = "notice";
       showScreen("login", "Sign In");
     });
-    document.getElementById("backRegisterBtn").addEventListener("click", () => {
-      showScreen("register", "Registration");
-    });
+    document.getElementById("backRegisterBtn").addEventListener("click", () => showScreen("register", "Registration"));
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const notice = document.getElementById("loginNotice");
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const pass = document.getElementById("loginPassword").value;
-      const notice = document.getElementById("loginNotice");
-      const users = loadUsers();
-      const found = users[email];
 
-      if (!found || found.password !== pass) {
-        showNotice(notice, "No details found. Please register first or check email and password.", "err");
+      try {
+        const rows = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=*`);
+        const found = rows[0];
+        if (!found || found.password !== pass) {
+          showNotice(notice, "Invalid email or password.", "err");
+          return;
+        }
+        currentUser = found;
+        setActiveEmail(email);
+        await routeUser();
+      } catch (err) {
+        showNotice(notice, `Supabase error: ${err.message}`, "err");
+      }
+    });
+
+    async function fetchLatestDeposit() {
+      const rows = await sb(
+        `requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.DEPOSIT&order=id.desc&limit=1`
+      );
+      return rows[0] || null;
+    }
+
+    async function routeUser() {
+      if (!currentUser) return showScreen("register", "Registration");
+      const fresh = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}&select=*`);
+      if (fresh[0]) currentUser = fresh[0];
+
+      if (currentUser.account_status === "Suspended") {
+        showScreen("login", "Suspended");
+        showNotice(document.getElementById("loginNotice"), "Account suspended. Contact admin.", "err");
         return;
       }
-
-      currentUser = found;
-      setActiveEmail(email);
-      routeUser();
-    });
-    function routeUser() {
-      if (!currentUser) return showScreen("register", "Registration");
-      if (currentUser.depositStatus === "approved") return openDashboard();
-      if (currentUser.depositStatus === "pending") return openPending();
-      if (currentUser.selectedPlanId) return openDeposit();
+      if (currentUser.account_status === "Approved" && currentUser.active_plan_id) {
+        return openDashboard();
+      }
+      const dep = await fetchLatestDeposit();
+      if (dep && dep.status === "Pending") return openPending(dep);
+      if (currentUser.selected_plan_id) return openDeposit();
       return showScreen("plans", "Select Plan");
     }
 
     function openDeposit() {
-      const plan = PLANS.find((p) => p.id === currentUser.selectedPlanId) || PLANS[0];
+      const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0];
       document.getElementById("depositPlanText").textContent = `${plan.name} Plan — PKR ${plan.price}`;
       document.getElementById("depositAmountText").textContent = `PKR ${plan.price}`;
       showScreen("deposit", "JazzCash Deposit");
@@ -573,50 +706,64 @@
 
     document.getElementById("backPlansBtn").addEventListener("click", () => showScreen("plans", "Select Plan"));
 
-    document.getElementById("depositForm").addEventListener("submit", (e) => {
+    document.getElementById("depositForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const plan = PLANS.find((p) => p.id === currentUser.selectedPlanId) || PLANS[0];
-      currentUser.deposit = {
-        planName: plan.name,
-        amount: plan.price,
-        trxId: document.getElementById("trxId").value.trim(),
-        senderNumber: document.getElementById("senderNumber").value.trim()
-      };
-      currentUser.depositStatus = "pending";
-      persistCurrentUser();
-      openPending();
+      const notice = document.getElementById("depositNotice");
+      const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0];
+
+      try {
+        const [reqRow] = await sb("requests", {
+          method: "POST",
+          body: {
+            user_email: currentUser.email,
+            request_type: "DEPOSIT",
+            plan_id: plan.id,
+            plan_name: plan.name,
+            amount: plan.price,
+            method: "JazzCash",
+            account_title: "Najma Bibi",
+            account_number: "03471441892",
+            trx_id: document.getElementById("trxId").value.trim(),
+            status: "Pending"
+          }
+        });
+        openPending(reqRow);
+      } catch (err) {
+        showNotice(notice, `Deposit error: ${err.message}`, "err");
+      }
     });
 
-    function openPending() {
-      const d = currentUser.deposit || {};
-      document.getElementById("pendingPlan").textContent = `${d.planName || "-"} (PKR ${d.amount || 0})`;
-      document.getElementById("pendingTrx").textContent = d.trxId || "-";
-      document.getElementById("pendingSender").textContent = d.senderNumber || "-";
+    function openPending(dep) {
+      const d = dep || {};
+      document.getElementById("pendingPlan").textContent = `${d.plan_name || "-"} (PKR ${d.amount || 0})`;
+      document.getElementById("pendingTrx").textContent = d.trx_id || "-";
+      document.getElementById("pendingSender").textContent = d.account_number || "-";
       document.getElementById("pendingNotice").className = "notice";
       showScreen("pending", "Pending Approval");
     }
 
-    document.getElementById("refreshApprovalBtn").addEventListener("click", () => {
-      const users = loadUsers();
-      const latest = users[currentUser.email.toLowerCase()];
+    document.getElementById("refreshApprovalBtn").addEventListener("click", async () => {
       const notice = document.getElementById("pendingNotice");
-      if (latest && latest.depositStatus === "approved") {
-        currentUser = latest;
-        openDashboard();
-      } else {
-        showNotice(notice, "Still pending approval. Approve from Supabase or update status to continue.", "warn");
+      try {
+        await routeUser();
+        if (screens.pending.classList.contains("active")) {
+          showNotice(notice, "Still pending approval in Supabase.", "warn");
+        }
+      } catch (err) {
+        showNotice(notice, `Check error: ${err.message}`, "err");
       }
     });
 
-    function openDashboard() {
-      const plan = PLANS.find((p) => p.id === currentUser.selectedPlanId) || PLANS[0];
+    async function openDashboard() {
+      const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver";
+      const plan = PLANS.find((p) => p.id === planId) || PLANS[0];
       document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`;
       document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
       document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
-      document.getElementById("tasksProgress").textContent = `${currentUser.tasksDoneToday} / ${plan.tasks}`;
+      document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
       document.getElementById("dailyEarning").textContent = `PKR ${plan.daily}`;
-      document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${currentUser.refCode}`;
-      renderWithdrawals();
+      document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${currentUser.ref_code}`;
+      await renderWithdrawals();
       showScreen("dashboard", "Dashboard");
     }
 
@@ -636,10 +783,10 @@
 
     startTaskBtn.addEventListener("click", () => {
       if (taskRunning) return;
-      const plan = PLANS.find((p) => p.id === currentUser.selectedPlanId) || PLANS[0];
+      const plan = PLANS.find((p) => p.id === (currentUser.active_plan_id || currentUser.selected_plan_id)) || PLANS[0];
       const notice = document.getElementById("taskNotice");
 
-      if (currentUser.tasksDoneToday >= plan.tasks) {
+      if (currentUser.tasks_done_today >= plan.tasks) {
         showNotice(notice, "All daily tasks completed for today.", "ok");
         return;
       }
@@ -661,22 +808,30 @@
         if (elapsed < duration) {
           requestAnimationFrame(tick);
         } else {
-          currentUser.tasksDoneToday += 1;
-          currentUser.wallet += reward;
-          persistCurrentUser();
-          taskRunning = false;
-          startTaskBtn.disabled = false;
-          taskCircle.style.strokeDashoffset = CIRCLE_LEN;
-          taskTimerText.textContent = "5.0s";
-          document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
-          document.getElementById("tasksProgress").textContent = `${currentUser.tasksDoneToday} / ${plan.tasks}`;
-          showNotice(notice, `Task completed. PKR ${reward} added to wallet.`, "ok");
+          const nextTasks = currentUser.tasks_done_today + 1;
+          const nextWallet = currentUser.wallet + reward;
+          sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
+            method: "PATCH",
+            body: { tasks_done_today: nextTasks, wallet: nextWallet, updated_at: new Date().toISOString() }
+          }).then(([updated]) => {
+            currentUser = updated || { ...currentUser, tasks_done_today: nextTasks, wallet: nextWallet };
+            document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
+            document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
+            showNotice(notice, `Task completed. PKR ${reward} added to wallet.`, "ok");
+          }).catch((err) => {
+            showNotice(notice, `Sync error: ${err.message}`, "err");
+          }).finally(() => {
+            taskRunning = false;
+            startTaskBtn.disabled = false;
+            taskCircle.style.strokeDashoffset = CIRCLE_LEN;
+            taskTimerText.textContent = "5.0s";
+          });
         }
       }
       requestAnimationFrame(tick);
     });
 
-    document.getElementById("withdrawForm").addEventListener("submit", (e) => {
+    document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const amount = Number(document.getElementById("wdAmount").value);
       const notice = document.getElementById("wdNotice");
@@ -686,25 +841,39 @@
         return;
       }
 
-      currentUser.wallet -= amount;
-      currentUser.withdrawals.unshift({
-        id: Date.now(),
-        method: document.getElementById("wdMethod").value,
-        name: document.getElementById("wdName").value.trim(),
-        number: document.getElementById("wdNumber").value.trim(),
-        amount,
-        status: "Pending"
-      });
-      persistCurrentUser();
-      document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
-      e.target.reset();
-      renderWithdrawals();
-      showNotice(notice, "Withdrawal request submitted. Status: Pending.", "warn");
+      try {
+        const nextWallet = currentUser.wallet - amount;
+        await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
+          method: "PATCH",
+          body: { wallet: nextWallet, updated_at: new Date().toISOString() }
+        });
+        await sb("requests", {
+          method: "POST",
+          body: {
+            user_email: currentUser.email,
+            request_type: "WITHDRAWAL",
+            amount,
+            method: document.getElementById("wdMethod").value,
+            account_title: document.getElementById("wdName").value.trim(),
+            account_number: document.getElementById("wdNumber").value.trim(),
+            status: "Pending"
+          }
+        });
+        currentUser.wallet = nextWallet;
+        document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
+        e.target.reset();
+        await renderWithdrawals();
+        showNotice(notice, "Withdrawal request submitted. Status: Pending.", "warn");
+      } catch (err) {
+        showNotice(notice, `Withdraw error: ${err.message}`, "err");
+      }
     });
 
-    function renderWithdrawals() {
+    async function renderWithdrawals() {
       const box = document.getElementById("wdHistory");
-      const list = currentUser.withdrawals || [];
+      const list = await sb(
+        `requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.WITHDRAWAL&order=id.desc`
+      );
       if (!list.length) {
         box.innerHTML = "";
         return;
@@ -713,7 +882,7 @@
         <div class="history-item">
           <div>
             <strong>${w.method}</strong> — PKR ${w.amount}<br />
-            <span style="color:var(--muted);font-size:12px;">${w.name} (${w.number})</span>
+            <span style="color:var(--muted);font-size:12px;">${w.account_title} (${w.account_number})</span>
           </div>
           <span class="badge ${w.status.toLowerCase() === "approved" ? "approved" : "pending"}">${w.status}</span>
         </div>
@@ -731,18 +900,22 @@
       currentUser = null;
       showScreen("register", "Registration");
     }
-    ["plansSignOutBtn", "pendingSignOutBtn", "dashSignOutBtn"].forEach((id) => {
+    ["plansSignOutBtn", "depositSignOutBtn", "pendingSignOutBtn", "dashSignOutBtn"].forEach((id) => {
       document.getElementById(id).addEventListener("click", signOut);
     });
 
-    const savedEmail = getActiveEmail();
-    if (savedEmail) {
-      const users = loadUsers();
-      if (users[savedEmail]) {
-        currentUser = users[savedEmail];
-        routeUser();
+    (async () => {
+      const savedEmail = getActiveEmail();
+      if (savedEmail) {
+        try {
+          const rows = await sb(`profiles?email=eq.${encodeURIComponent(savedEmail)}&select=*`);
+          if (rows[0]) {
+            currentUser = rows[0];
+            await routeUser();
+          }
+        } catch (_) {}
       }
-    }
+    })();
   </script>
 </body>
 </html>
