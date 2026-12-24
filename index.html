@@ -6,26 +6,28 @@
   <title>Rose Pay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f2ff;
-      --bg-glow: #ebe2ff;
+      --bg: #fdf2f8;
+      --bg-glow: #fce7f3;
       --surface: #ffffff;
-      --surface-soft: #faf7ff;
-      --ink: #221836;
-      --muted: #675b82;
-      --purple: #7c3aed;
-      --purple-dark: #5b21b6;
-      --purple-soft: #ede4ff;
-      --border: #e3d7ff;
+      --surface-soft: #fff7fc;
+      --ink: #241634;
+      --muted: #6c577d;
+      --purple: #9333ea;
+      --purple-dark: #6b21a8;
+      --rose: #db2777;
+      --rose-soft: #fce7f3;
+      --purple-soft: #f3e8ff;
+      --border: #f0d4ea;
       --success-bg: #ecfdf5;
       --success-ink: #065f46;
       --warn-bg: #fffbeb;
       --warn-ink: #92400e;
       --err-bg: #fef2f2;
       --err-ink: #991b1b;
-      --shadow: 0 14px 36px rgba(91, 33, 182, 0.08);
+      --shadow: 0 14px 36px rgba(157, 23, 77, 0.09);
       --radius: 18px;
     }
 
@@ -36,9 +38,9 @@
       color: var(--ink);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 0%, #ffffff 0%, transparent 45%),
-        radial-gradient(circle at 88% 12%, var(--bg-glow) 0%, transparent 42%),
-        linear-gradient(180deg, var(--bg) 0%, #f1ebff 100%);
+        radial-gradient(circle at 12% 0%, #ffffff 0%, transparent 44%),
+        radial-gradient(circle at 90% 10%, #fbcfe8 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg) 0%, #f5e8ff 100%);
       padding: 16px 14px 40px;
     }
 
@@ -51,11 +53,11 @@
     .brand {
       font-family: "Playfair Display", Georgia, serif;
       font-size: 38px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05;
-      background: linear-gradient(90deg, #3b0764, #7c3aed, #d946ef, #7c3aed);
+      background: linear-gradient(90deg, #831843, #db2777, #9333ea, #ec4899);
       background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 8px 18px rgba(124, 58, 237, 0.28));
+      filter: drop-shadow(0 8px 18px rgba(219, 39, 119, 0.25));
       animation: brandFloat 3.4s ease-in-out infinite, brandShift 5s linear infinite;
     }
 
@@ -90,25 +92,25 @@
     .feedback-box {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #86198f 100%);
-      border: 1px solid rgba(240, 171, 252, 0.55);
-      border-radius: 14px;
-      padding: 11px 15px;
+      background: linear-gradient(135deg, #be185d 0%, #db2777 48%, #7e22ce 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 15px;
+      padding: 12px 16px;
       margin-bottom: 12px;
-      min-height: 68px;
+      min-height: 70px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      box-shadow: 0 10px 24px rgba(91, 33, 182, 0.2);
+      box-shadow: 0 12px 26px rgba(219, 39, 119, 0.25);
     }
     .feedback-box::after {
       content: "";
       position: absolute;
       top: 0; left: -65%;
       width: 45%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
       transform: skewX(-20deg);
-      animation: sheenSweep 4.6s ease-in-out infinite;
+      animation: sheenSweep 4.4s ease-in-out infinite;
     }
     @keyframes sheenSweep {
       0%, 60% { left: -65%; }
@@ -117,12 +119,12 @@
     .feedback-inner { transition: opacity 0.35s ease, transform 0.35s ease; }
     .feedback-inner.swap { opacity: 0; transform: translateY(6px); }
     .feedback-quote {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 17.5px; line-height: 1.28; color: #fff7ff; font-style: italic; font-weight: 600;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14.5px; line-height: 1.42; color: #ffffff; font-weight: 500;
     }
     .feedback-meta {
-      margin-top: 4px; font-size: 10.5px; font-weight: 700;
-      color: #f5d0fe; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-top: 5px; font-size: 11px; font-weight: 700;
+      color: #fce7f3; letter-spacing: 0.06em; text-transform: uppercase;
     }
 
     h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
@@ -143,15 +145,15 @@
 
     input, select {
       width: 100%; padding: 10px 13px; border-radius: 11px;
-      border: 1px solid #d7c7ff; background: #fcfaff; color: var(--ink);
+      border: 1px solid #ecc9e6; background: #fffafe; color: var(--ink);
       font-size: 14px; font-family: inherit; outline: none;
       transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
 
     input:focus, select:focus {
       background: #ffffff;
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.14);
     }
 
     .pass-wrap { position: relative; }
@@ -168,15 +170,15 @@
     }
     .btn:active { transform: scale(0.985); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
-      color: #fff; box-shadow: 0 8px 20px rgba(91, 33, 182, 0.24);
+      background: linear-gradient(135deg, var(--rose) 0%, var(--purple) 100%);
+      color: #fff; box-shadow: 0 8px 20px rgba(190, 24, 93, 0.24);
     }
     .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn-ghost { background: var(--purple-soft); color: var(--purple-dark); }
+    .btn-ghost { background: var(--rose-soft); color: #9d174d; }
     .btn-outline { background: #fff; color: var(--purple-dark); border: 1px solid var(--border); }
 
     .link-btn {
-      background: none; border: none; color: var(--purple-dark);
+      background: none; border: none; color: #9d174d;
       font-weight: 700; font-size: 13px; cursor: pointer;
       text-decoration: underline; margin-top: 8px; display: inline-block;
     }
@@ -191,29 +193,29 @@
       background: var(--surface-soft); display: flex; flex-direction: column;
       justify-content: space-between; gap: 12px;
     }
-    .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--purple-dark); }
+    .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: #9d174d; }
     .plan-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
 
     .jazz-box {
-      background: linear-gradient(135deg, #faf5ff 0%, #f1e8ff 100%);
-      border: 1.5px solid #cbb4ff; border-radius: 16px; padding: 18px; margin-bottom: 18px;
+      background: linear-gradient(135deg, #fff5fa 0%, #f5e9ff 100%);
+      border: 1.5px solid #e9b9df; border-radius: 16px; padding: 18px; margin-bottom: 18px;
     }
     .jazz-row {
       display: flex; justify-content: space-between; gap: 12px;
-      padding: 6px 0; border-bottom: 1px dashed #d9c8ff; font-size: 14px;
+      padding: 6px 0; border-bottom: 1px dashed #e6c6e1; font-size: 14px;
     }
     .jazz-row:last-child { border-bottom: none; }
 
     .pending-timer-card {
       display: flex; flex-direction: column; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, #2e1065 0%, #5b21b6 60%, #86198f 100%);
+      background: linear-gradient(135deg, #831843 0%, #be185d 50%, #6b21a8 100%);
       color: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 14px 30px rgba(91, 33, 182, 0.25);
+      box-shadow: 0 14px 30px rgba(190, 24, 93, 0.25);
       animation: timerPulse 2.4s ease-in-out infinite;
     }
     @keyframes timerPulse {
-      0%, 100% { box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25); }
-      50% { box-shadow: 0 14px 36px rgba(192, 38, 211, 0.42); }
+      0%, 100% { box-shadow: 0 10px 24px rgba(219, 39, 119, 0.25); }
+      50% { box-shadow: 0 14px 36px rgba(147, 51, 234, 0.42); }
     }
     .pending-ring-wrap { position: relative; width: 126px; height: 126px; }
     .pending-ring-wrap svg { transform: rotate(-90deg); width: 126px; height: 126px; }
@@ -221,12 +223,12 @@
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; font-weight: 700;
     }
-    .pending-clock { font-size: 20px; letter-spacing: 0.04em; color: #fdf4ff; }
-    .pending-cap { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #f5d0fe; }
+    .pending-clock { font-size: 20px; letter-spacing: 0.04em; color: #ffffff; }
+    .pending-cap { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #fbcfe8; }
 
     .community-card {
-      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
-      border: 1.5px solid #c4b5fd;
+      background: linear-gradient(135deg, #fff1f7 0%, #f5e8ff 100%);
+      border: 1.5px solid #f0b8dc;
       border-radius: 16px;
       padding: 15px 16px;
       margin-bottom: 16px;
@@ -236,7 +238,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .community-title { font-weight: 700; font-size: 14px; color: var(--purple-dark); }
+    .community-title { font-weight: 700; font-size: 14px; color: #9d174d; }
     .community-copy { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
     .community-btn {
       width: auto;
@@ -253,18 +255,18 @@
     @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
     .stat { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 20px; font-weight: 700; color: var(--purple-dark); margin-top: 4px; }
+    .stat-val { font-size: 20px; font-weight: 700; color: #9d174d; margin-top: 4px; }
 
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--purple-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
     .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--purple-dark); cursor: pointer; }
-    .tab-btn.active { background: #fff; box-shadow: 0 4px 12px rgba(91, 33, 182, 0.12); }
+    .tab-btn.active { background: #fff; box-shadow: 0 4px 12px rgba(190, 24, 93, 0.12); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .task-stage { text-align: center; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-soft); }
     .ring-wrap { width: 112px; height: 112px; margin: 10px auto 14px; position: relative; }
     .ring-wrap svg { transform: rotate(-90deg); width: 112px; height: 112px; }
-    .ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: var(--purple-dark); }
+    .ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #9d174d; }
 
     .ref-box { display: flex; gap: 8px; margin-top: 8px; }
     .history-item {
@@ -388,7 +390,7 @@
         <div class="pending-ring-wrap">
           <svg viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="9" />
-            <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#f0abfc" stroke-width="9"
+            <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#fbcfe8" stroke-width="9"
               stroke-dasharray="314.16" stroke-dashoffset="0" stroke-linecap="round" />
           </svg>
           <div class="pending-ring-text">
@@ -396,7 +398,7 @@
             <span class="pending-cap">Countdown</span>
           </div>
         </div>
-        <div style="font-size:12.5px;color:#f3e8ff;text-align:center;" id="pendingTimerNote">
+        <div style="font-size:12.5px;color:#fdf2f8;text-align:center;" id="pendingTimerNote">
           Wait for countdown — timer stays active while pending.
         </div>
       </div>
@@ -460,8 +462,8 @@
           <div style="font-weight:700;" id="taskTitle">Daily Task (5 Seconds)</div>
           <div class="ring-wrap">
             <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="50" fill="none" stroke="#e4d6ff" stroke-width="10" />
-              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#7c3aed" stroke-width="10"
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#f3d5eb" stroke-width="10" />
+              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#db2777" stroke-width="10"
                 stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" />
             </svg>
             <div class="ring-text" id="taskTimerText">5.0s</div>
