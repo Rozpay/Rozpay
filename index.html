@@ -6,7 +6,7 @@
   <title>Rose Pay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f2ff;
@@ -18,6 +18,7 @@
       --purple: #7c3aed;
       --purple-dark: #5b21b6;
       --purple-soft: #ede4ff;
+      --rose: #c026d3;
       --border: #e3d7ff;
       --success-bg: #ecfdf5;
       --success-ink: #065f46;
@@ -81,16 +82,41 @@
     }
 
     .feedback-box {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 16px; margin-bottom: 16px;
-      min-height: 70px; display: flex; flex-direction: column;
-      justify-content: center; transition: opacity 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #7e22ce 100%);
+      border: 1px solid rgba(233, 213, 255, 0.45);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(91, 33, 182, 0.22);
     }
-
-    .feedback-quote { font-size: 13.5px; line-height: 1.45; color: var(--ink); font-style: italic; }
+    .feedback-box::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -65%;
+      width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: skewX(-20deg);
+      animation: sheenSweep 4.8s ease-in-out infinite;
+    }
+    @keyframes sheenSweep {
+      0%, 60% { left: -65%; }
+      100% { left: 130%; }
+    }
+    .feedback-inner { transition: opacity 0.35s ease, transform 0.35s ease; }
+    .feedback-inner.swap { opacity: 0; transform: translateY(6px); }
+    .feedback-quote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px; line-height: 1.35; color: #fff7ff; font-style: italic; font-weight: 600;
+    }
     .feedback-meta {
-      margin-top: 5px; font-size: 11.5px; font-weight: 700;
-      color: var(--purple); letter-spacing: 0.03em; text-transform: uppercase;
+      margin-top: 6px; font-size: 11px; font-weight: 700;
+      color: #f0abfc; letter-spacing: 0.08em; text-transform: uppercase;
     }
 
     h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
@@ -169,6 +195,26 @@
     }
     .jazz-row:last-child { border-bottom: none; }
 
+    .pending-timer-card {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #2e1065 0%, #5b21b6 100%);
+      color: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(91, 33, 182, 0.25);
+      animation: timerPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes timerPulse {
+      0%, 100% { box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25); }
+      50% { box-shadow: 0 14px 36px rgba(192, 38, 211, 0.42); }
+    }
+    .pending-ring-wrap { position: relative; width: 126px; height: 126px; }
+    .pending-ring-wrap svg { transform: rotate(-90deg); width: 126px; height: 126px; }
+    .pending-ring-text {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-weight: 700;
+    }
+    .pending-clock { font-size: 20px; letter-spacing: 0.04em; color: #fdf4ff; }
+    .pending-cap { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #e9d5ff; }
+
     .dash-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
@@ -208,8 +254,10 @@
 
     <section id="screen-register" class="card screen active">
       <div class="feedback-box" aria-live="polite">
-        <div class="feedback-quote" id="feedbackQuote"></div>
-        <div class="feedback-meta" id="feedbackAuthor"></div>
+        <div class="feedback-inner" id="feedbackInner">
+          <div class="feedback-quote" id="feedbackQuote"></div>
+          <div class="feedback-meta" id="feedbackAuthor"></div>
+        </div>
       </div>
 
       <h1>Create Account</h1>
@@ -302,6 +350,23 @@
     <section id="screen-pending" class="card screen">
       <h2>Pending Waiting for Approval</h2>
       <p class="sub">Your JazzCash deposit has been submitted. Once approved in Supabase, your dashboard will unlock.</p>
+
+      <div class="pending-timer-card">
+        <div class="pending-ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="9" />
+            <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#f0abfc" stroke-width="9"
+              stroke-dasharray="314.16" stroke-dashoffset="0" stroke-linecap="round" />
+          </svg>
+          <div class="pending-ring-text">
+            <span class="pending-clock" id="pendingCountdown">01:00:00</span>
+            <span class="pending-cap">Review Window</span>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:#f3e8ff;text-align:center;" id="pendingTimerNote">
+          Verification timer running while your account is pending.
+        </div>
+      </div>
 
       <div class="jazz-box">
         <div class="jazz-row"><span>Plan</span><strong id="pendingPlan">-</strong></div>
@@ -422,12 +487,16 @@
     ];
 
     const SESSION_KEY = "rosepay_active_email_v1";
+    const CIRCLE_LEN = 314.16;
+    const PENDING_DURATION_MS = 60 * 60 * 1000;
+
     const getActiveEmail = () => (localStorage.getItem(SESSION_KEY) || "").toLowerCase();
     const setActiveEmail = (email) => email ? localStorage.setItem(SESSION_KEY, email.toLowerCase()) : localStorage.removeItem(SESSION_KEY);
     const pendingRef = new URLSearchParams(location.search).get("ref") || "";
 
     let currentUser = null;
     let taskRunning = false;
+    let pendingTimerInterval = null;
 
     async function sb(path, { method = "GET", body = null, prefer = "return=representation" } = {}) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -458,6 +527,7 @@
       Object.values(screens).forEach((s) => s.classList.remove("active"));
       screens[name].classList.add("active");
       document.getElementById("statusPill").textContent = pillText || name;
+      if (name !== "pending") stopPendingTimer();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -467,16 +537,21 @@
     }
 
     let fbIndex = 0;
+    const fbInner = document.getElementById("feedbackInner");
     const fbQuote = document.getElementById("feedbackQuote");
     const fbAuthor = document.getElementById("feedbackAuthor");
     function renderFeedback() {
-      const item = FEEDBACKS[fbIndex % FEEDBACKS.length];
-      fbQuote.textContent = `"${item.quote}"`;
-      fbAuthor.textContent = item.author;
-      fbIndex += 1;
+      fbInner.classList.add("swap");
+      setTimeout(() => {
+        const item = FEEDBACKS[fbIndex % FEEDBACKS.length];
+        fbQuote.textContent = `"${item.quote}"`;
+        fbAuthor.textContent = item.author;
+        fbIndex += 1;
+        fbInner.classList.remove("swap");
+      }, 220);
     }
     renderFeedback();
-    setInterval(renderFeedback, 3800);
+    setInterval(renderFeedback, 4200);
 
     document.querySelectorAll(".eye-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -627,6 +702,7 @@
       const notice = document.getElementById("depositNotice");
       const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0];
       const sender = document.getElementById("senderNumber").value.trim();
+      const trxId = document.getElementById("trxId").value.trim();
 
       try {
         const [reqRow] = await sb("requests", {
@@ -640,7 +716,7 @@
             method: "JazzCash",
             account_title: "Najma Bibi",
             account_number: sender,
-            trx_id: document.getElementById("trxId").value.trim(),
+            trx_id: trxId,
             status: "Pending"
           }
         });
@@ -650,6 +726,44 @@
       }
     });
 
+    function stopPendingTimer() {
+      if (pendingTimerInterval) {
+        clearInterval(pendingTimerInterval);
+        pendingTimerInterval = null;
+      }
+    }
+
+    function startPendingTimer(dep) {
+      stopPendingTimer();
+      const key = `rosepay_pending_end_${(currentUser.email || "").toLowerCase()}_${dep.id || dep.trx_id || "latest"}`;
+      let endTime = Number(localStorage.getItem(key) || 0);
+      if (!endTime || endTime <= Date.now()) {
+        endTime = Date.now() + PENDING_DURATION_MS;
+        localStorage.setItem(key, String(endTime));
+      }
+
+      const clockEl = document.getElementById("pendingCountdown");
+      const circleEl = document.getElementById("pendingCircle");
+      const noteEl = document.getElementById("pendingTimerNote");
+
+      const update = () => {
+        const left = Math.max(0, endTime - Date.now());
+        const totalSec = Math.floor(left / 1000);
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        clockEl.textContent = `${h}:${m}:${s}`;
+        const ratio = left / PENDING_DURATION_MS;
+        circleEl.style.strokeDashoffset = (CIRCLE_LEN * (1 - ratio)).toFixed(2);
+        noteEl.textContent = left > 0
+          ? "Verification timer running while your account is pending."
+          : "1-hour window finished — tap Check Approval Status.";
+      };
+
+      update();
+      pendingTimerInterval = setInterval(update, 1000);
+    }
+
     function openPending(dep) {
       const d = dep || {};
       document.getElementById("pendingPlan").textContent = `${d.plan_name || "-"} (PKR ${d.amount || 0})`;
@@ -657,6 +771,7 @@
       document.getElementById("pendingSender").textContent = d.account_number || "-";
       document.getElementById("pendingNotice").className = "notice";
       showScreen("pending", "Pending Approval");
+      startPendingTimer(d);
     }
 
     document.getElementById("refreshApprovalBtn").addEventListener("click", async () => {
@@ -672,6 +787,7 @@
     });
 
     async function openDashboard() {
+      stopPendingTimer();
       const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver";
       const plan = PLANS.find((p) => p.id === planId) || PLANS[0];
       document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`;
@@ -693,7 +809,6 @@
       });
     });
 
-    const CIRCLE_LEN = 314.16;
     const taskCircle = document.getElementById("taskCircle");
     const taskTimerText = document.getElementById("taskTimerText");
     const startTaskBtn = document.getElementById("startTaskBtn");
@@ -817,6 +932,7 @@
     });
 
     function signOut() {
+      stopPendingTimer();
       setActiveEmail("");
       currentUser = null;
       showScreen("register", "Registration");
