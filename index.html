@@ -3,535 +3,533 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rose Pay — Task & Referral Platform</title>
+  <title>Rose Pay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #fff5f9;
-      --bg-2: #f4efff;
-      --card: #ffffff;
-      --ink: #2c1e33;
-      --muted: #6f5e7a;
-      --rose: #e0538b;
-      --rose-dark: #c53b73;
-      --lavender: #9b72cf;
-      --border: #ecdcf5;
-      --ok-bg: #e7f8ef;
-      --ok-ink: #1b7a4b;
-      --warn-bg: #fff5e3;
-      --warn-ink: #9a6200;
+      --bg: #fff5f9; --bg-glow: #ffd6e8; --surface: #ffffff; --surface-soft: #fff9fc;
+      --ink: #2c1e33; --muted: #6e5c78; --rose: #e0538b; --rose-dark: #b8326a;
+      --purple: #9b72cf; --purple-dark: #6f4ca6; --rose-soft: #ffe8f1;
+      --border: #f2d5e3; --success-bg: #ecfdf5; --success-ink: #065f46;
+      --warn-bg: #fffbeb; --warn-ink: #92400e; --err-bg: #fef2f2; --err-ink: #991b1b;
+      --shadow: 0 14px 34px rgba(190, 90, 140, 0.11); --radius: 20px;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color: var(--ink);
-      background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
-      min-height: 100vh;
-      padding: 18px 14px 40px;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; color: var(--ink);
+      min-height: 100vh; padding: 12px 12px 32px;
+      background: radial-gradient(circle at 12% 0%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 92% 8%, var(--bg-glow) 0%, transparent 44%),
+        radial-gradient(circle at 0% 85%, #ffe0ee 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg) 0%, #f9f2fc 100%);
     }
-    .app { max-width: 520px; margin: 0 auto; }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px;
+    .app { width: 100%; max-width: 780px; margin: 0 auto; }
+    .brand-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .brand {
+      font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-weight: 700;
+      background: linear-gradient(90deg, #b8326a, #e0538b, #9b72cf, #d84b86);
+      background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: brandFloat 3.6s ease-in-out infinite, brandShift 6s linear infinite;
     }
-    .brand { font-size: 22px; font-weight: 800; color: var(--rose); letter-spacing: .2px; }
-    .pill {
-      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-      background: #f5ecff; color: #673fa3; border: 1px solid var(--border);
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 18px; box-shadow: 0 12px 30px rgba(110, 62, 138, .08);
-      margin-bottom: 14px;
-    }
-    h1, h2, h3 { margin: 0 0 8px; }
-    p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
-    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 5px; }
-    input, select {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
-      border: 1px solid #dcc8ea; font-size: 14px; background: #fff; color: var(--ink);
-    }
-    .btn {
-      width: 100%; border: 0; border-radius: 13px; padding: 12px 14px;
-      font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px;
-    }
-    .btn-primary { background: linear-gradient(135deg, var(--rose), var(--lavender)); color: #fff; }
-    .btn-soft { background: #f6efff; color: #5b388c; border: 1px solid var(--border); }
-    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
-    .row { display: flex; gap: 10px; }
-    .row > * { flex: 1; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .stat {
-      background: #fdf7fc; border: 1px solid var(--border); border-radius: 14px; padding: 10px;
-    }
-    .stat small { display: block; font-size: 11px; color: var(--muted); }
-    .stat strong { font-size: 15px; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .tab {
-      padding: 10px 8px; border-radius: 12px; border: 1px solid var(--border);
-      background: #faf5ff; font-weight: 700; font-size: 13px; cursor: pointer; color: #553978;
-    }
-    .tab.active { background: var(--rose); color: #fff; border-color: var(--rose); }
-    .scroll-box { max-height: 290px; overflow-y: auto; padding-right: 4px; }
-    .plan {
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px;
-      margin-bottom: 10px; background: #fffdfd;
-    }
-    .plan-head { display: flex; justify-content: space-between; align-items: center; }
-    .badge {
-      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
-      display: inline-block;
-    }
+    @keyframes brandFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @keyframes brandShift { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
+    .pill { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--rose-dark); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+    .screen { display: none; animation: fadeSlide 0.24s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .feedback-toast { position: relative; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #f4d3e3; border-radius: 16px; padding: 9px 12px; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(224, 83, 139, 0.12); }
+    .feedback-icon { width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ffe3ef, #f3e8ff); font-size: 17px; }
+    .feedback-inner { flex: 1; transition: opacity 0.25s ease; }
+    .feedback-inner.swap { opacity: 0; }
+    .feedback-author { font-size: 12.5px; font-weight: 700; color: var(--rose-dark); }
+    .feedback-quote { font-size: 12px; line-height: 1.3; color: #3c2b47; font-weight: 500; }
+    .feedback-close { border: none; background: #fff1f7; color: #9b5276; width: 24px; height: 24px; border-radius: 999px; cursor: pointer; font-size: 14px; }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
+    h1 { font-size: 22px; margin-bottom: 3px; } h2 { font-size: 21px; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } .card { padding: 14px; } .brand { font-size: 30px; } }
+    .field { margin-bottom: 9px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #ecd4e0; background: #fffcfd; color: var(--ink); font-size: 14px; font-family: inherit; outline: none; }
+    input:focus, select:focus { background: #fff; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(224, 83, 139, 0.15); }
+    .pass-wrap { position: relative; } .pass-wrap input { padding-right: 48px; }
+    .eye-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: var(--rose-soft); color: var(--rose-dark); border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 700; padding: 4px 8px; }
+    .btn { width: 100%; border: none; border-radius: 13px; padding: 12px 15px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: linear-gradient(135deg, #e0538b 0%, #9b72cf 100%); color: #fff; box-shadow: 0 8px 18px rgba(224, 83, 139, 0.22); }
+    .btn-ghost { background: var(--rose-soft); color: var(--rose-dark); border: 1px solid #ecc6da; }
+    .btn-outline { background: #fff; color: var(--purple-dark); border: 1.5px solid #dec6f2; }
+    .link-btn { background: none; border: none; color: var(--rose-dark); font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 8px; display: inline-block; }
+    .notice { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 700; margin-top: 10px; display: none; }
+    .notice.show { display: block; } .notice.err { background: var(--err-bg); color: var(--err-ink); }
+    .notice.warn { background: var(--warn-bg); color: var(--warn-ink); } .notice.ok { background: var(--success-bg); color: var(--success-ink); }
+    .plan-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; background: var(--surface-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 25px; font-weight: 700; color: var(--rose-dark); }
+    .plan-list { list-style: none; font-size: 13px; color: var(--muted); display: grid; gap: 5px; }
+    .jazz-box { background: linear-gradient(135deg, #fff8fb 0%, #f8f3fc 100%); border: 1.5px solid #edd4e1; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+    .jazz-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #ebd5e2; font-size: 13.5px; }
+    .jazz-row:last-child { border-bottom: none; }
+    .jazz-note { margin-top: 8px; padding: 8px 11px; border-radius: 11px; background: #fff1f7; border: 1px solid #f2c9de; font-size: 12px; font-weight: 700; color: var(--rose-dark); }
+    .upload-box { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 14px 12px; border: 1.5px dashed #dc9bb8; border-radius: 14px; background: #fff9fc; cursor: pointer; text-align: center; }
+    .upload-box input[type="file"] { display: none; }
+    .upload-title { font-size: 13px; font-weight: 700; color: var(--rose-dark); }
+    .upload-sub { font-size: 11.5px; color: var(--muted); }
+    .upload-preview { margin-top: 8px; display: none; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+    .upload-preview.show { display: flex; }
+    .upload-preview img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+
+    .pending-box { background: linear-gradient(135deg, #fff5fa 0%, #f4ebfc 100%); border: 1.5px solid #e7c6dc; border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; }
+    .pending-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .pending-ring-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .pending-ring-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
+    .pending-ring-wrap svg { transform: rotate(-90deg); width: 96px; height: 96px; }
+    .pending-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; }
+    .pending-clock { font-size: 14.5px; color: #362547; }
+    .pending-cap { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rose-dark); }
+    .pending-support-below { margin-top: 8px; padding: 8px 10px; border-radius: 11px; background: #ffffff; border: 1px solid #ebd3e0; font-size: 12px; font-weight: 600; color: #3c2b47; }
+    .pending-support-below a { color: var(--rose-dark); text-decoration: underline; font-weight: 700; }
+    .pending-pulse { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: #e0538b; margin-right: 6px; animation: dotPulse 1.4s ease-in-out infinite; }
+    @keyframes dotPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.45; } }
+
+    .community-card { background: linear-gradient(135deg, #fff0f7 0%, #f3e8ff 100%); border: 1.5px solid #e3b8d1; border-radius: 16px; padding: 12px 14px; margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .community-title { font-weight: 700; font-size: 13.5px; color: var(--rose-dark); }
+    .community-copy { font-size: 12px; color: #4c3661; margin-top: 2px; }
+    .community-btn { width: auto; padding: 9px 14px; text-decoration: none; white-space: nowrap; }
+    .dash-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; border-radius: 16px; margin-bottom: 12px; background: linear-gradient(135deg, #ffeaf3 0%, #f1e6fc 100%); border: 1px solid #ecc6da; }
+    .plan-badge { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #ecc6da; font-size: 12px; font-weight: 700; color: var(--rose-dark); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    @media (max-width: 620px) { .stats { grid-template-columns: 1fr; } }
+    .stat { background: #fff9fc; border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; }
+    .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 19px; font-weight: 800; color: var(--rose-dark); margin-top: 2px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--rose-soft); padding: 5px; border-radius: 14px; margin-bottom: 12px; }
+    .tab-btn { border: none; background: transparent; padding: 10px 8px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--rose-dark); cursor: pointer; }
+    .tab-btn.active { background: #fff; color: var(--purple-dark); box-shadow: 0 4px 12px rgba(224, 83, 139, 0.14); }
+    .tab-panel { display: none; } .tab-panel.active { display: block; }
+
+    .task-stage { text-align: center; padding: 14px; border: 1.5px solid #efd2e2; border-radius: 16px; background: linear-gradient(180deg, #fff9fc 0%, #f7f1fc 100%); }
+    .task-status-chip { display: inline-block; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid #e7c6dc; font-size: 12.5px; font-weight: 700; color: var(--purple-dark); margin-top: 6px; }
+    .task-bar-wrap { width: 100%; max-width: 320px; height: 9px; margin: 8px auto 10px; background: #f1dce8; border-radius: 999px; overflow: hidden; }
+    .task-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e0538b, #9b72cf); transition: width 0.35s ease; }
+    .ring-wrap { width: 104px; height: 104px; margin: 4px auto 10px; position: relative; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 104px; height: 104px; }
+    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: var(--rose-dark); }
+    .ring-sub { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+
+    .section-heading { font-size: 13px; font-weight: 800; color: var(--purple-dark); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .ref-box { display: flex; gap: 8px; margin-top: 6px; }
+    .ref-item, .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 13px; background: #fff; font-size: 12.5px; margin-top: 7px; }
+    .daily-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #d9efe5; border-radius: 13px; background: #f5fcf8; font-size: 12.5px; margin-top: 7px; }
+    .history-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge.pending { background: var(--warn-bg); color: var(--warn-ink); }
-    .badge.approved { background: var(--ok-bg); color: var(--ok-ink); }
-    .ring-wrap { display: flex; flex-direction: column; align-items: center; margin: 14px 0; }
-    .ring {
-      width: 124px; height: 124px; border-radius: 50%;
-      display: grid; place-items: center; position: relative;
-      background: conic-gradient(var(--rose) 0deg, #eedff8 0deg);
-    }
-    .ring::before {
-      content: ""; width: 98px; height: 98px; border-radius: 50%;
-      background: #fff; position: absolute;
-    }
-    .ring-text { position: relative; text-align: center; }
-    .ring-text strong { display: block; font-size: 20px; }
-    .ring-text span { font-size: 11px; color: var(--muted); }
-    .history-item, .daily-item, .ref-item {
-      border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px;
-      margin-bottom: 8px; background: #fcf9ff;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .history-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .community-card {
-      background: linear-gradient(135deg, #fff0f6, #f3ebff);
-      border: 1px solid #e4c9f4;
-    }
-    .auth-switch {
-      margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted);
-    }
-    .auth-switch button {
-      background: none; border: 0; color: var(--rose-dark); font-weight: 700; cursor: pointer;
-      text-decoration: underline; padding: 0 2px;
-    }
-    .hidden { display: none !important; }
-    .msg { font-size: 13px; margin-top: 8px; color: var(--rose-dark); font-weight: 600; }
+    .badge.approved { background: var(--success-bg); color: var(--success-ink); }
+    .badge.rejected { background: var(--err-bg); color: var(--err-ink); }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div class="brand">Rose Pay</div>
-      <div class="pill" id="screenPill">Register</div>
-    </div>
-
-    <section class="card" id="screen-register">
-      <h2>Create Account</h2>
-      <p>Register to choose your plan and start completing daily tasks.</p>
-      <label for="regName">Full Name</label>
-      <input id="regName" type="text" placeholder="Enter your full name" />
-      <label for="regEmail">Email Address</label>
-      <input id="regEmail" type="email" placeholder="name@example.com" />
-      <label for="regPhone">Mobile Number</label>
-      <input id="regPhone" type="tel" placeholder="03XXXXXXXXX" />
-      <label for="regPassword">Password</label>
-      <input id="regPassword" type="password" placeholder="Create a password" />
-      <label for="regRef">Referral Code (Optional)</label>
-      <input id="regRef" type="text" placeholder="Enter referral code" />
-      <button class="btn btn-primary" id="btnRegister">Continue to Plans</button>
-      <div class="msg" id="regMsg"></div>
-      <div class="auth-switch">
-        Already have an account? <button type="button" id="goLogin">Sign In</button>
+  <main class="app">
+    <div class="brand-bar"><div class="brand">Rose Pay</div><div class="pill" id="statusPill">Loading</div></div>
+    <section id="screen-register" class="card screen">
+      <div class="feedback-toast" id="feedbackToast" aria-live="polite">
+        <div class="feedback-icon">🌸</div>
+        <div class="feedback-inner" id="feedbackInner"><div class="feedback-author" id="feedbackAuthor"></div><div class="feedback-quote" id="feedbackQuote"></div></div>
+        <button type="button" class="feedback-close" id="feedbackCloseBtn" aria-label="Close">×</button>
       </div>
+      <h1>Create Account</h1>
+      <p class="sub">Enter your details to continue to Rose Pay plans.</p>
+      <form id="registerForm">
+        <div class="grid-2">
+          <div class="field"><label for="regName">Full Name</label><input id="regName" type="text" required placeholder="Your full name" /></div>
+          <div class="field"><label for="regPhone">Phone Number</label><input id="regPhone" type="tel" required placeholder="03XXXXXXXXX" /></div>
+        </div>
+        <div class="field"><label for="regEmail">Email Address</label><input id="regEmail" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label for="regPassword">Password</label><div class="pass-wrap"><input id="regPassword" type="password" required minlength="6" placeholder="Create password" /><button type="button" class="eye-btn" data-target="regPassword">SHOW</button></div></div>
+        <button class="btn btn-primary" type="submit">Continue to Plans</button>
+      </form>
+      <button class="link-btn" id="goLoginBtn" type="button">Already have an account?</button>
+      <div id="regNotice" class="notice"></div>
     </section>
 
-    <section class="card hidden" id="screen-login">
+    <section id="screen-login" class="card screen">
       <h2>Sign In</h2>
-      <p>Access your pending approval or dashboard.</p>
-      <label for="loginEmail">Email Address</label>
-      <input id="loginEmail" type="email" placeholder="name@example.com" />
-      <label for="loginPassword">Password</label>
-      <input id="loginPassword" type="password" placeholder="Enter your password" />
-      <button class="btn btn-primary" id="btnLogin">Sign In</button>
-      <div class="msg" id="loginMsg"></div>
-      <div class="auth-switch">
-        New here? <button type="button" id="goRegister">Back to Registration</button>
-      </div>
-    </section>
-    <section class="card hidden" id="screen-plans">
-      <h2>Select a Plan</h2>
-      <p>Choose your tier to submit a JazzCash deposit.</p>
-      <div class="scroll-box" id="plansList"></div>
-      <button class="btn btn-ghost" id="btnPlansSignOut">Sign Out</button>
+      <p class="sub">Sign in with your registered email and password.</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">Email Address</label><input id="loginEmail" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label for="loginPassword">Password</label><div class="pass-wrap"><input id="loginPassword" type="password" required placeholder="Your password" /><button type="button" class="eye-btn" data-target="loginPassword">SHOW</button></div></div>
+        <button class="btn btn-primary" type="submit">Open Account</button>
+      </form>
+      <button class="link-btn" id="backRegisterBtn" type="button">Back to Registration</button>
+      <div id="loginNotice" class="notice"></div>
     </section>
 
-    <section class="card hidden" id="screen-deposit">
+    <section id="screen-plans" class="card screen">
+      <h2>Select Your Plan</h2>
+      <p class="sub">Choose a plan in order to continue to JazzCash deposit.</p>
+      <div class="grid-2" id="plansGrid"></div>
+      <button class="link-btn" id="plansSignOutBtn" type="button">Sign Out</button>
+    </section>
+
+    <section id="screen-deposit" class="card screen">
       <h2>JazzCash Deposit</h2>
-      <p id="depositPlanSummary">Selected Plan</p>
-      <label for="depSender">Sender Mobile Number</label>
-      <input id="depSender" type="tel" placeholder="03XXXXXXXXX" />
-      <label for="depTrx">Transaction ID (TID)</label>
-      <input id="depTrx" type="text" placeholder="Enter JazzCash TID" />
-      <label for="depProof">Payment Screenshot (No size limit)</label>
-      <input id="depProof" type="file" accept="image/*" />
-      <button class="btn btn-primary" id="btnSubmitDeposit">Submit Deposit</button>
-      <button class="btn btn-soft" id="btnBackPlans">Change Plan</button>
-      <div class="msg" id="depMsg"></div>
-    </section>
-
-    <section class="card hidden" id="screen-pending">
-      <div class="plan-head">
-        <h2>Deposit Pending Approval</h2>
-        <span class="badge pending">Pending</span>
+      <p class="sub" id="depositPlanText">Selected plan details</p>
+      <div class="jazz-box">
+        <div class="jazz-row"><span>Payment Method</span><strong>JazzCash</strong></div>
+        <div class="jazz-row"><span>Account Title</span><strong>Najma Bibi</strong></div>
+        <div class="jazz-row"><span>Account Number</span><strong>03471441892</strong></div>
+        <div class="jazz-row"><span>Deposit Amount</span><strong id="depositAmountText">PKR 0</strong></div>
+        <div class="jazz-note">Important Note: Is number mein sirf JazzCash mein paise send karne hain.</div>
       </div>
-      <p id="pendingPlanText">Plan details loading...</p>
-      <div class="ring-wrap">
-        <div class="ring" id="pendingRing">
-          <div class="ring-text">
-            <strong id="pendingTimer">00:59:59</strong>
-            <span>TIMER</span>
+      <form id="depositForm">
+        <div class="field">
+          <label>Payment Screenshot</label>
+          <label class="upload-box" for="paymentProof">
+            <span style="font-size:20px;">📸</span>
+            <span class="upload-title">Payment wala screenshot attach karein</span>
+            <span class="upload-sub">JPG, PNG ya WEBP screenshot attach karein</span>
+            <input id="paymentProof" type="file" accept="image/*" required />
+          </label>
+          <div class="upload-preview" id="proofPreview"><img id="proofThumb" alt="Screenshot preview" /><div><div style="font-size:12.5px;font-weight:700;" id="proofName">-</div><div style="font-size:11px;color:var(--muted);">Ready for approval</div></div></div>
+        </div>
+        <div class="field"><label for="senderNumber">Sender JazzCash Number</label><input id="senderNumber" type="tel" required placeholder="03XXXXXXXXX" /></div>
+        <button class="btn btn-primary" type="submit">Submit Deposit for Approval</button>
+      </form>
+      <button class="link-btn" id="backPlansBtn" type="button">Change Plan</button>
+      <div id="depositNotice" class="notice"></div>
+    </section>
+    <section id="screen-pending" class="card screen">
+      <h2>Deposit Pending</h2>
+      <p class="sub">Your JazzCash deposit is under review. Countdown stays active even if you reload.</p>
+      <div class="pending-box">
+        <div class="pending-head">
+          <div style="font-weight:700;font-size:15px;color:#362547;"><span class="pending-pulse"></span>Deposit Pending Approval</div>
+          <span class="badge pending">Pending</span>
+        </div>
+        <div class="pending-ring-row">
+          <div class="pending-ring-wrap">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(184,50,106,0.16)" stroke-width="9" />
+              <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="9" stroke-dasharray="314.16" stroke-dashoffset="0" stroke-linecap="round" />
+            </svg>
+            <div class="pending-ring-text"><span class="pending-clock" id="pendingCountdown">01:00:00</span><span class="pending-cap">Timer</span></div>
+          </div>
+          <div style="flex:1;min-width:170px;">
+            <div class="jazz-row"><span>Plan</span><strong id="pendingPlan">-</strong></div>
+            <div class="pending-support-below">Agar aap ko koi issue aaye to yahan rabta karein: <a href="tel:03312494137">03312494137</a></div>
           </div>
         </div>
+        <div style="font-size:12px;color:#5c4570;margin-top:8px;" id="pendingTimerNote">Wait for countdown — approval check stays ready.</div>
       </div>
-      <p style="text-align:center;font-weight:600;color:var(--ink);">
-        Agar aap ko koi issue aaye to yahan rabta karein: 03312494137
-      </p>
-      <button class="btn btn-primary" id="btnCheckApproval">Check Approval Status</button>
-      <button class="btn btn-ghost" id="btnPendingSignOut">Sign Out</button>
-      <div class="msg" id="pendingMsg"></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <button class="btn btn-primary" id="refreshApprovalBtn" type="button">Check Approval Status</button>
+        <button class="btn btn-outline" id="pendingSignOutBtn" type="button">Sign Out</button>
+      </div>
+      <div id="pendingNotice" class="notice"></div>
+      <div class="community-card">
+        <div><div class="community-title">Rose Pay Community &amp; Updates</div><div class="community-copy">Updates aur help ke liye WhatsApp group join karein.</div></div>
+        <a class="btn btn-primary community-btn" id="communityLinkBtn" href="https://chat.whatsapp.com/FGBFyDmo5Z5600Dq5M3Hbe" target="_blank" rel="noopener noreferrer">Join Community</a>
+      </div>
     </section>
-    <section class="card hidden" id="screen-dashboard">
-      <div class="plan-head">
-        <div>
-          <h2 id="dashGreeting">Welcome</h2>
-          <p id="dashPlanLabel" style="margin:0;">Active Plan</p>
-        </div>
-        <button class="btn btn-ghost" id="btnDashSignOut" style="width:auto;margin:0;padding:8px 12px;">Sign Out</button>
-      </div>
 
+    <section id="screen-dashboard" class="card screen">
+      <div class="dash-hero">
+        <div><h2 id="dashGreeting" style="margin-bottom:2px;">Dashboard</h2><span class="plan-badge" id="dashPlanLabel">Active Plan</span></div>
+        <button class="btn btn-outline" style="width:auto;padding:8px 14px;" id="dashSignOutBtn" type="button">Sign Out</button>
+      </div>
       <div class="stats">
-        <div class="stat"><small>Wallet</small><strong id="walletBalance">PKR 0</strong></div>
-        <div class="stat"><small>Daily Tasks</small><strong id="taskStat">0 / 0</strong></div>
-        <div class="stat"><small>Total Withdrawals</small><strong id="totalWithdrawalStat">PKR 0</strong></div>
+        <div class="stat"><div class="stat-label">Wallet Balance</div><div class="stat-val" id="walletBalance">PKR 0</div></div>
+        <div class="stat"><div class="stat-label">Tasks Completed</div><div class="stat-val" id="tasksProgress">0 / 0</div></div>
+        <div class="stat"><div class="stat-label">Total Withdrawal</div><div class="stat-val" id="totalWithdrawalStat">PKR 0</div></div>
       </div>
-
       <div class="tabs">
-        <button class="tab active" data-tab="tasks">1. Tasks</button>
-        <button class="tab" data-tab="withdraw">2. Withdraw</button>
-        <button class="tab" data-tab="referral">3. Referral</button>
+        <button class="tab-btn active" data-tab="tasks" type="button">1. Tasks</button>
+        <button class="tab-btn" data-tab="withdraw" type="button">2. Withdraw</button>
+        <button class="tab-btn" data-tab="referral" type="button">3. Referral</button>
       </div>
-
-      <div id="tab-tasks">
-        <div class="ring-wrap">
-          <div class="ring" id="taskRing">
-            <div class="ring-text">
-              <strong id="taskTimer">5s</strong>
-              <span>TASK</span>
-            </div>
+      <div id="tab-tasks" class="tab-panel active">
+        <div class="task-stage">
+          <div style="font-weight:700;font-size:15.5px;color:#362547;">Daily Task (5 Seconds)</div>
+          <div class="task-status-chip" id="taskCompleteChip">Completed: 0 • Remaining: 0</div>
+          <div class="task-bar-wrap"><div class="task-bar-fill" id="taskBarFill"></div></div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#f0d9e6" stroke-width="10" />
+              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="10" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" />
+            </svg>
+            <div class="ring-text"><span id="taskTimerText">5.0s</span><span class="ring-sub">Timer</span></div>
           </div>
+          <button class="btn btn-primary" style="max-width:260px;" id="startTaskBtn" type="button">Start 5s Task</button>
+          <div id="taskNotice" class="notice"></div>
         </div>
-        <button class="btn btn-primary" id="btnStartTask">Start 5-Second Task</button>
-        <div class="msg" id="taskMsg"></div>
       </div>
-
-      <div id="tab-withdraw" class="hidden">
-        <label for="wdMethod">Method</label>
-        <select id="wdMethod">
-          <option value="JazzCash">JazzCash</option>
-          <option value="Easypaisa">Easypaisa</option>
-        </select>
-        <label for="wdAccount">Account Name</label>
-        <input id="wdAccount" type="text" placeholder="Account holder name" />
-        <label for="wdNumber">Account Number</label>
-        <input id="wdNumber" type="tel" placeholder="03XXXXXXXXX" />
-        <label for="wdAmount">Amount (PKR)</label>
-        <input id="wdAmount" type="number" min="200" placeholder="Minimum 200" />
-        <button class="btn btn-primary" id="btnWithdraw">Request Withdrawal</button>
-        <div class="msg" id="wdMsg"></div>
-        <h3 style="margin-top:14px;">Daily Withdrawal Log</h3>
-        <div class="scroll-box" id="wdDailyLog"></div>
-        <h3 style="margin-top:12px;">Withdrawal History</h3>
-        <div class="scroll-box" id="wdHistory"></div>
+      <div id="tab-withdraw" class="tab-panel">
+        <form id="withdrawForm">
+          <div class="grid-2">
+            <div class="field"><label for="wdMethod">Method</label><select id="wdMethod"><option value="JazzCash">JazzCash</option><option value="Easypaisa">Easypaisa</option></select></div>
+            <div class="field"><label for="wdAmount">Amount (PKR)</label><input id="wdAmount" type="number" required placeholder="Min 200" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="wdName">Account Holder Name</label><input id="wdName" type="text" required placeholder="Account title" /></div>
+            <div class="field"><label for="wdNumber">Account Number</label><input id="wdNumber" type="tel" required placeholder="03XXXXXXXXX" /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Request Withdrawal</button>
+        </form>
+        <div id="wdNotice" class="notice"></div>
+        <div class="section-heading">Daily Withdrawal (Date &amp; Time)</div>
+        <div id="wdDailyLog"></div>
+        <div class="section-heading">Withdrawal History</div>
+        <div id="wdHistory"></div>
       </div>
-
-      <div id="tab-referral" class="hidden">
-        <label for="refLinkInput">Your Referral Link</label>
-        <input id="refLinkInput" type="text" readonly />
-        <button class="btn btn-soft" id="btnCopyRef">Copy Referral Link</button>
-        <h3 style="margin-top:14px;">Referred Members</h3>
-        <div class="scroll-box" id="refList"></div>
+      <div id="tab-referral" class="tab-panel">
+        <p class="sub" style="margin-bottom:8px;">Your unique referral link:</p>
+        <div class="ref-box"><input id="refLinkInput" type="text" readonly /><button class="btn btn-ghost" style="width:auto;padding:0 16px;" id="copyRefBtn" type="button">Copy</button></div>
+        <div id="refNotice" class="notice"></div>
+        <div id="refList"></div>
       </div>
     </section>
+  </main>
+  <script>
+    const SUPABASE_URL = "https://odvpjvlbbvpcxrzppoyi.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_i3tjPh0Iu4bJ899AlB5KHQ_DQMxIaqQ";
+    const COMMUNITY_URL = "https://chat.whatsapp.com/FGBFyDmo5Z5600Dq5M3Hbe";
+    const PLANS = [
+      { id: "silver", name: "Silver", price: 500, tasks: 1, daily: 150, refBonus: 150, welcomeBonus: 45 },
+      { id: "gold", name: "Gold", price: 800, tasks: 2, daily: 400, refBonus: 250, welcomeBonus: 60 },
+      { id: "diamond", name: "Diamond", price: 1300, tasks: 4, daily: 600, refBonus: 300, welcomeBonus: 80 },
+      { id: "platinum", name: "Platinum", price: 1800, tasks: 6, daily: 1100, refBonus: 500, welcomeBonus: 100 }
+    ];
+    const TASK_REWARD_PER_TASK = 5, MIN_WITHDRAW = 200, CIRCLE_LEN = 314.16, PENDING_DURATION_MS = 60 * 60 * 1000;
+    const FEEDBACKS = [
+      { quote: "Without referral bhi buhat acha kama rahi hoon Rose Pay se.", author: "Sana Noor" },
+      { quote: "Rose Pay se rozana ka buhat acha kama rahi hoon.", author: "Ayesha Tariq" },
+      { quote: "Alhamdulillah is website se buhat achi earning hoti hai.", author: "Bilal Ahmed" },
+      { quote: "Tasks aur withdrawals ka process bilkul clear aur fast hai.", author: "Usman Khalid" }
+    ];
+    const SESSION_KEY = "rosepay_active_email_v1", CACHE_KEY = "rosepay_state_cache_v1";
+    const getActiveEmail = () => (localStorage.getItem(SESSION_KEY) || "").toLowerCase();
+    const setActiveEmail = (e) => e ? localStorage.setItem(SESSION_KEY, e.toLowerCase()) : localStorage.removeItem(SESSION_KEY);
+    const pendingRef = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase();
+    const saveStateCache = (user, dep) => { if (user && user.email) try { localStorage.setItem(CACHE_KEY, JSON.stringify({ user, dep: dep || null })); } catch (_) {} };
+    const loadStateCache = () => { try { const r = localStorage.getItem(CACHE_KEY); return r ? JSON.parse(r) : null; } catch (_) { return null; } };
+    document.getElementById("communityLinkBtn").href = COMMUNITY_URL;
 
-    <section class="card community-card" id="communityCard">
-      <h3>Rose Pay Community & Updates</h3>
-      <p>Join our official WhatsApp community for approval updates, payment proofs, and support.</p>
-      <a class="btn btn-soft" href="https://chat.whatsapp.com/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;">
-        Join Community
-      </a>
-    </section>
-  </div>
-<script>
-  const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-  const SUPABASE_ANON_KEY = "YOUR-ANON-KEY";
-
-  const PLANS = [
-    { id: "silver", name: "Silver", price: 500, tasks: 5, reward: 25 },
-    { id: "gold", name: "Gold", price: 1200, tasks: 8, reward: 40 },
-    { id: "diamond", name: "Diamond", price: 2500, tasks: 12, reward: 60 },
-    { id: "platinum", name: "Platinum", price: 5000, tasks: 20, reward: 85 }
-  ];
-
-  let currentUser = null;
-  let selectedPlan = PLANS[0];
-  let pendingTimerId = null;
-
-  function formatDateTime(value) {
-    const d = value ? new Date(value) : new Date();
-    if (Number.isNaN(d.getTime())) return String(value || "");
-    const datePart = d.toLocaleDateString("en-GB", {
-      day: "2-digit", month: "short", year: "numeric"
-    });
-    const timePart = d.toLocaleTimeString("en-US", {
-      hour: "2-digit", minute: "2-digit", hour12: true
-    });
-    return `${datePart}, ${timePart}`;
-  }
-
-  function showScreen(name, label) {
-    ["register", "login", "plans", "deposit", "pending", "dashboard"].forEach((s) => {
-      document.getElementById(`screen-${s}`).classList.toggle("hidden", s !== name);
-    });
-    document.getElementById("screenPill").textContent = label || name;
-  }
-
-  function renderWithdrawLogs(entries) {
-    const list = Array.isArray(entries) ? entries : [];
-    const dailyBox = document.getElementById("wdDailyLog");
-    const histBox = document.getElementById("wdHistory");
-    const totalEl = document.getElementById("totalWithdrawalStat");
-
-    const totalAmt = list.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-    totalEl.textContent = `PKR ${totalAmt}`;
-
-    if (!list.length) {
-      dailyBox.innerHTML = `<p>No withdrawal entries yet.</p>`;
-      histBox.innerHTML = `<p>No withdrawal history yet.</p>`;
-      return;
-    }
-
-    const grouped = {};
-    list.forEach((item) => {
-      const dt = new Date(item.created_at || Date.now());
-      const dayKey = dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-      const timeStr = dt.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
-      if (!grouped[dayKey]) grouped[dayKey] = { total: 0, lastTime: timeStr };
-      grouped[dayKey].total += Number(item.amount || 0);
-      grouped[dayKey].lastTime = timeStr;
-    });
-
-    dailyBox.innerHTML = Object.entries(grouped).map(([day, info]) => `
-      <div class="daily-item">
-        <div>
-          <strong>${day}</strong>
-          <div class="history-meta">Withdrawal: ${info.lastTime}</div>
-        </div>
-        <strong>PKR ${info.total}</strong>
-      </div>
-    `).join("");
-
-    histBox.innerHTML = list.map((item) => `
-      <div class="history-item">
-        <div>
-          <strong>${item.method || "JazzCash"}</strong> — PKR ${Number(item.amount || 0)}
-          <div class="history-meta">${item.account_name || ""} (${item.account_number || ""})</div>
-          <div class="history-meta">Withdrawal: ${formatDateTime(item.created_at)}</div>
-        </div>
-        <span class="badge ${(item.status || "pending").toLowerCase()}">${item.status || "Pending"}</span>
-      </div>
-    `).join("");
-  }
-
-  function renderReferrals(members) {
-    const list = Array.isArray(members) ? members : [];
-    const box = document.getElementById("refList");
-    if (!list.length) {
-      box.innerHTML = `<p>No referrals yet.</p>`;
-      return;
-    }
-    box.innerHTML = list.map((m) => `
-      <div class="ref-item">
-        <div>
-          <strong>${m.name || "Member"}</strong>
-          <div class="history-meta">${m.email || "No email"}</div>
-          ${m.created_at ? `<div class="history-meta">${formatDateTime(m.created_at)}</div>` : ""}
-        </div>
-        <span class="badge approved">Joined</span>
-      </div>
-    `).join("");
-  }
-  function renderPlans() {
-    document.getElementById("plansList").innerHTML = PLANS.map((p) => `
-      <div class="plan">
-        <div class="plan-head">
-          <strong>${p.name} — PKR ${p.price}</strong>
-          <span class="badge approved">${p.tasks} Tasks/day</span>
-        </div>
-        <p style="margin:6px 0 10px;">Reward: PKR ${p.reward} per task</p>
-        <button class="btn btn-primary" onclick="selectPlan('${p.id}')">Select ${p.name}</button>
-      </div>
-    `).join("");
-  }
-
-  function selectPlan(id) {
-    selectedPlan = PLANS.find((p) => p.id === id) || PLANS[0];
-    document.getElementById("depositPlanSummary").textContent =
-      `Selected Plan: ${selectedPlan.name} (PKR ${selectedPlan.price})`;
-    showScreen("deposit", "Deposit");
-  }
-
-  function openPending(deposit) {
-    document.getElementById("pendingPlanText").textContent =
-      `Plan: ${deposit.plan_name || selectedPlan.name} (PKR ${deposit.amount || selectedPlan.price})`;
-    showScreen("pending", "Pending Approval");
-    let remaining = 3599;
-    clearInterval(pendingTimerId);
-    const tick = () => {
-      const h = String(Math.floor(remaining / 3600)).padStart(2, "0");
-      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
-      const s = String(remaining % 60).padStart(2, "0");
-      document.getElementById("pendingTimer").textContent = `${h}:${m}:${s}`;
-      const deg = ((3599 - remaining) / 3599) * 360;
-      document.getElementById("pendingRing").style.background =
-        `conic-gradient(var(--rose) ${deg}deg, #eedff8 0deg)`;
-      if (remaining > 0) remaining -= 1;
-    };
-    tick();
-    pendingTimerId = setInterval(tick, 1000);
-  }
-
-  function openDashboard() {
-    const plan = PLANS.find((p) => p.id === currentUser.active_plan_id) || PLANS[0];
-    document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`;
-    document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
-    document.getElementById("walletBalance").textContent = `PKR ${Number(currentUser.wallet || 0)}`;
-    document.getElementById("taskStat").textContent = `${currentUser.tasks_done_today || 0} / ${plan.tasks}`;
-    document.getElementById("refLinkInput").value =
-      `${location.origin}${location.pathname}?ref=${currentUser.ref_code || "ROSEPAY"}`;
-    renderWithdrawLogs(currentUser.withdrawals || []);
-    renderReferrals(currentUser.referrals || []);
-    showScreen("dashboard", "Dashboard");
-  }
-
-  document.getElementById("goLogin").onclick = () => showScreen("login", "Sign In");
-  document.getElementById("goRegister").onclick = () => showScreen("register", "Register");
-
-  document.getElementById("btnRegister").onclick = () => {
-    const name = document.getElementById("regName").value.trim();
-    const email = document.getElementById("regEmail").value.trim();
-    const phone = document.getElementById("regPhone").value.trim();
-    if (!name || !email || !phone) {
-      document.getElementById("regMsg").textContent = "Please fill name, email, and phone.";
-      return;
-    }
-    currentUser = {
-      name, email, phone, wallet: 0, tasks_done_today: 0,
-      active_plan_id: "silver", ref_code: "RP" + Math.floor(1000 + Math.random() * 9000),
-      withdrawals: [], referrals: []
-    };
-    renderPlans();
-    showScreen("plans", "Plans");
-  };
-
-  document.getElementById("btnLogin").onclick = () => {
-    const email = document.getElementById("loginEmail").value.trim();
-    if (!email) {
-      document.getElementById("loginMsg").textContent = "Enter your email address.";
-      return;
-    }
-    currentUser = currentUser || {
-      name: email.split("@")[0], email, wallet: 0, tasks_done_today: 0,
-      active_plan_id: "silver", ref_code: "RP2026",
-      withdrawals: [], referrals: []
-    };
-    openDashboard();
-  };
-
-  document.getElementById("btnBackPlans").onclick = () => showScreen("plans", "Plans");
-  document.getElementById("btnSubmitDeposit").onclick = () => {
-    openPending({ plan_name: selectedPlan.name, amount: selectedPlan.price });
-  };
-  document.getElementById("btnCheckApproval").onclick = () => {
-    currentUser.active_plan_id = selectedPlan.id;
-    openDashboard();
-  };
-
-  document.querySelectorAll(".tab").forEach((btn) => {
-    btn.onclick = () => {
-      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["tasks", "withdraw", "referral"].forEach((t) => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
+    let currentUser = null, taskRunning = false, pendingTimerInterval = null, proofDataUrl = "", proofFileName = "";
+    async function sb(path, { method = "GET", body = null, prefer = "return=representation" } = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        method, headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: prefer },
+        body: body ? JSON.stringify(body) : null
       });
-    };
-  });
-
-  document.getElementById("btnStartTask").onclick = () => {
-    const plan = PLANS.find((p) => p.id === currentUser.active_plan_id) || PLANS[0];
-    let left = 5;
-    const btn = document.getElementById("btnStartTask");
-    btn.disabled = true;
-    const timer = setInterval(() => {
-      document.getElementById("taskTimer").textContent = `${left}s`;
-      document.getElementById("taskRing").style.background =
-        `conic-gradient(var(--rose) ${((5 - left) / 5) * 360}deg, #eedff8 0deg)`;
-      if (left === 0) {
-        clearInterval(timer);
-        btn.disabled = false;
-        document.getElementById("taskTimer").textContent = "5s";
-        document.getElementById("taskRing").style.background = `conic-gradient(var(--rose) 0deg, #eedff8 0deg)`;
-        currentUser.tasks_done_today = Math.min(plan.tasks, (currentUser.tasks_done_today || 0) + 1);
-        currentUser.wallet = Number(currentUser.wallet || 0) + plan.reward;
-        document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
-        document.getElementById("taskStat").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
-        document.getElementById("taskMsg").textContent = `Task completed! +PKR ${plan.reward}`;
-      }
-      left -= 1;
-    }, 1000);
-  };
-
-  document.getElementById("btnWithdraw").onclick = () => {
-    const method = document.getElementById("wdMethod").value;
-    const account_name = document.getElementById("wdAccount").value.trim();
-    const account_number = document.getElementById("wdNumber").value.trim();
-    const amount = Number(document.getElementById("wdAmount").value);
-    if (!account_name || !account_number || amount < 200) {
-      document.getElementById("wdMsg").textContent = "Enter valid details (minimum PKR 200).";
-      return;
+      if (!res.ok) throw new Error(await res.text());
+      const t = await res.text(); return t ? JSON.parse(t) : null;
     }
-    currentUser.withdrawals = currentUser.withdrawals || [];
-    currentUser.withdrawals.unshift({
-      method, account_name, account_number, amount,
-      status: "Pending", created_at: new Date().toISOString()
-    });
-    renderWithdrawLogs(currentUser.withdrawals);
-    document.getElementById("wdMsg").textContent = "Withdrawal request recorded.";
-  };
-
-  document.getElementById("btnCopyRef").onclick = () => {
-    const input = document.getElementById("refLinkInput");
-    input.select();
-    navigator.clipboard?.writeText(input.value);
-    document.getElementById("btnCopyRef").textContent = "Copied!";
-    setTimeout(() => { document.getElementById("btnCopyRef").textContent = "Copy Referral Link"; }, 1400);
-  };
-
-  ["btnPlansSignOut", "btnPendingSignOut", "btnDashSignOut"].forEach((id) => {
-    document.getElementById(id).onclick = () => {
-      currentUser = null;
-      showScreen("register", "Register");
+    const screens = {
+      register: document.getElementById("screen-register"), login: document.getElementById("screen-login"),
+      plans: document.getElementById("screen-plans"), deposit: document.getElementById("screen-deposit"),
+      pending: document.getElementById("screen-pending"), dashboard: document.getElementById("screen-dashboard")
     };
-  });
-</script>
+    function showScreen(name, pillText) {
+      Object.values(screens).forEach((s) => s.classList.remove("active"));
+      screens[name].classList.add("active");
+      document.getElementById("statusPill").textContent = pillText || name;
+      if (name !== "pending") stopPendingTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function showNotice(el, msg, type = "err") { el.textContent = msg; el.className = `notice show ${type}`; }
+    let fbIndex = 0;
+    const renderFeedback = () => {
+      const inner = document.getElementById("feedbackInner"); inner.classList.add("swap");
+      setTimeout(() => { const it = FEEDBACKS[fbIndex % FEEDBACKS.length]; document.getElementById("feedbackAuthor").textContent = it.author; document.getElementById("feedbackQuote").textContent = `"${it.quote}"`; fbIndex += 1; inner.classList.remove("swap"); }, 200);
+    };
+    renderFeedback(); setInterval(renderFeedback, 4200);
+    document.getElementById("feedbackCloseBtn").addEventListener("click", () => { document.getElementById("feedbackToast").style.display = "none"; });
+    document.querySelectorAll(".eye-btn").forEach((btn) => btn.addEventListener("click", () => { const i = document.getElementById(btn.dataset.target); const p = i.type === "password"; i.type = p ? "text" : "password"; btn.textContent = p ? "HIDE" : "SHOW"; }));
+
+    const plansGrid = document.getElementById("plansGrid");
+    PLANS.forEach((plan) => {
+      const el = document.createElement("div"); el.className = "plan-card";
+      el.innerHTML = `<div><div style="font-weight:700;font-size:16px;">${plan.name}</div><div class="plan-price">PKR ${plan.price}</div><ul class="plan-list" style="margin-top:8px;"><li>Daily Tasks: ${plan.tasks} tasks</li><li>Daily Earning: PKR ${plan.daily}</li></ul></div><button class="btn btn-primary" type="button">Select ${plan.name}</button>`;
+      el.querySelector("button").addEventListener("click", async () => {
+        try { currentUser.selected_plan_id = plan.id; await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { selected_plan_id: plan.id, updated_at: new Date().toISOString() } }); saveStateCache(currentUser, null); openDeposit(); } catch (err) { alert(`Supabase error: ${err.message}`); }
+      });
+      plansGrid.appendChild(el);
+    });
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); const notice = document.getElementById("regNotice"); const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      try {
+        const ex = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=email`);
+        if (ex && ex.length) { showNotice(notice, "Account already exists. Please sign in.", "warn"); return; }
+        const [created] = await sb("profiles", { method: "POST", body: { email, name: document.getElementById("regName").value.trim(), phone: document.getElementById("regPhone").value.trim(), password: document.getElementById("regPassword").value, ref_code: "RP" + Math.random().toString(36).substring(2, 7).toUpperCase(), referred_by: pendingRef || null, account_status: "Pending", wallet: 0, tasks_done_today: 0 } });
+        if (pendingRef) { const refs = await sb(`profiles?ref_code=eq.${encodeURIComponent(pendingRef)}&select=email`); if (refs && refs.length) await sb("referral_logs", { method: "POST", body: { referrer_email: refs[0].email, referred_email: email, bonus_amount: 0, status: "Pending" } }); }
+        currentUser = created; setActiveEmail(email); saveStateCache(currentUser, null); showScreen("plans", "Select Plan");
+      } catch (err) { showNotice(notice, `Supabase error: ${err.message}`, "err"); }
+    });
+    document.getElementById("goLoginBtn").addEventListener("click", () => { document.getElementById("loginNotice").className = "notice"; showScreen("login", "Sign In"); });
+    document.getElementById("backRegisterBtn").addEventListener("click", () => showScreen("register", "Registration"));
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); const notice = document.getElementById("loginNotice"); const email = document.getElementById("loginEmail").value.trim().toLowerCase(); const pass = document.getElementById("loginPassword").value;
+      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=*`); const found = rows && rows[0]; if (!found || found.password !== pass) { showNotice(notice, "No details found. Please register first or check email and password.", "err"); return; } currentUser = found; setActiveEmail(email); await routeUser(); } catch (err) { showNotice(notice, `Supabase error: ${err.message}`, "err"); }
+    });
+    document.getElementById("paymentProof").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0]; document.getElementById("depositNotice").className = "notice";
+      if (!file) { proofDataUrl = ""; proofFileName = ""; document.getElementById("proofPreview").classList.remove("show"); return; }
+      const r = new FileReader(); r.onload = () => { proofDataUrl = String(r.result || ""); proofFileName = file.name; document.getElementById("proofThumb").src = proofDataUrl; document.getElementById("proofName").textContent = proofFileName; document.getElementById("proofPreview").classList.add("show"); }; r.readAsDataURL(file);
+    });
+    const fetchLatestDeposit = async () => { const rows = await sb(`requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.DEPOSIT&order=id.desc&limit=1`); return (rows && rows[0]) || null; };
+    async function creditReferralBonusIfEligible(planId) {
+      if (!currentUser.referred_by) return; const plan = PLANS.find((p) => p.id === planId); const bonus = plan ? plan.refBonus : 0; if (!bonus) return;
+      const key = `rosepay_refbonus_done_${(currentUser.email || "").toLowerCase()}`; if (localStorage.getItem(key)) return;
+      try {
+        const logs = await sb(`referral_logs?referred_email=eq.${encodeURIComponent(currentUser.email)}&order=id.desc&limit=1`); const logRow = logs && logs[0];
+        if (!logRow || logRow.status === "Approved") { localStorage.setItem(key, "1"); return; }
+        const refRows = await sb(`profiles?email=eq.${encodeURIComponent(logRow.referrer_email)}&select=email,wallet`); const refUser = refRows && refRows[0]; if (!refUser) return;
+        await sb(`profiles?email=eq.${encodeURIComponent(refUser.email)}`, { method: "PATCH", body: { wallet: (Number(refUser.wallet) || 0) + bonus, updated_at: new Date().toISOString() } });
+        await sb(`referral_logs?id=eq.${encodeURIComponent(logRow.id)}`, { method: "PATCH", body: { bonus_amount: bonus, status: "Approved" } });
+        localStorage.setItem(key, "1");
+      } catch (_) {}
+    }
+    async function applyPlanWelcomeBonusIfEligible(planId) {
+      const plan = PLANS.find((p) => p.id === planId); if (!plan || !plan.welcomeBonus) return;
+      const key = `rosepay_welcome_${(currentUser.email || "").toLowerCase()}_${plan.id}`; if (localStorage.getItem(key)) return;
+      const nextWallet = (Number(currentUser.wallet) || 0) + plan.welcomeBonus;
+      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { wallet: nextWallet, updated_at: new Date().toISOString() } }); currentUser = (rows && rows[0]) || { ...currentUser, wallet: nextWallet }; } catch (_) { currentUser.wallet = nextWallet; }
+      localStorage.setItem(key, "1");
+    }
+    async function routeUser() {
+      if (!currentUser) return showScreen("register", "Registration");
+      const fresh = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}&select=*`); if (fresh && fresh[0]) currentUser = fresh[0];
+      if (currentUser.account_status === "Suspended") { saveStateCache(currentUser, null); showScreen("login", "Suspended"); showNotice(document.getElementById("loginNotice"), "Account suspended. Contact admin.", "err"); return; }
+      const planId = currentUser.active_plan_id || currentUser.selected_plan_id;
+      if (currentUser.account_status === "Approved" && planId) { currentUser.active_plan_id = planId; await creditReferralBonusIfEligible(planId); saveStateCache(currentUser, null); return openDashboard(); }
+      const dep = await fetchLatestDeposit();
+      if (dep && dep.status === "Approved" && planId) { currentUser.active_plan_id = planId; await creditReferralBonusIfEligible(planId); saveStateCache(currentUser, dep); return openDashboard(); }
+      if (dep && dep.status === "Pending") { saveStateCache(currentUser, dep); return openPending(dep); }
+      saveStateCache(currentUser, null);
+      return currentUser.selected_plan_id ? openDeposit() : showScreen("plans", "Select Plan");
+    }
+    function openDeposit() { const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0]; document.getElementById("depositPlanText").textContent = `${plan.name} Plan — PKR ${plan.price}`; document.getElementById("depositAmountText").textContent = `PKR ${plan.price}`; showScreen("deposit", "JazzCash Deposit"); }
+    document.getElementById("backPlansBtn").addEventListener("click", () => showScreen("plans", "Select Plan"));
+    document.getElementById("depositForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); const notice = document.getElementById("depositNotice"); const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0];
+      if (!proofDataUrl) { showNotice(notice, "Payment wala screenshot attach karein.", "err"); return; }
+      try {
+        const [reqRow] = await sb("requests", { method: "POST", body: { user_email: currentUser.email, request_type: "DEPOSIT", plan_id: plan.id, plan_name: plan.name, amount: plan.price, method: "JazzCash", account_title: "Najma Bibi", account_number: document.getElementById("senderNumber").value.trim(), trx_id: proofFileName || "SCREENSHOT", proof_image: proofDataUrl, status: "Pending" } });
+        saveStateCache(currentUser, reqRow); openPending(reqRow);
+      } catch (err) { showNotice(notice, `Deposit error: ${err.message}`, "err"); }
+    });
+    function stopPendingTimer() { if (pendingTimerInterval) { clearInterval(pendingTimerInterval); pendingTimerInterval = null; } }
+    function startPendingTimer(dep) {
+      stopPendingTimer(); const key = `rosepay_pending_end_${(currentUser.email || "").toLowerCase()}_${dep.id || dep.trx_id || "latest"}`;
+      let endTime = Number(localStorage.getItem(key) || 0); if (!endTime || endTime <= Date.now()) { endTime = Date.now() + PENDING_DURATION_MS; localStorage.setItem(key, String(endTime)); }
+      const clockEl = document.getElementById("pendingCountdown"), circleEl = document.getElementById("pendingCircle"), noteEl = document.getElementById("pendingTimerNote");
+      const update = () => {
+        const left = Math.max(0, endTime - Date.now()), totalSec = Math.floor(left / 1000);
+        clockEl.textContent = `${String(Math.floor(totalSec / 3600)).padStart(2, "0")}:${String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0")}:${String(totalSec % 60).padStart(2, "0")}`;
+        circleEl.style.strokeDashoffset = (CIRCLE_LEN * (1 - left / PENDING_DURATION_MS)).toFixed(2);
+        noteEl.textContent = left > 0 ? "Wait for countdown — approval check stays ready." : "Countdown finished — tap Check Approval Status.";
+      };
+      update(); pendingTimerInterval = setInterval(update, 1000);
+    }
+    function openPending(dep) { const d = dep || {}; document.getElementById("pendingPlan").textContent = `${d.plan_name || "-"} (PKR ${d.amount || 0})`; document.getElementById("pendingNotice").className = "notice"; showScreen("pending", "Pending Approval"); startPendingTimer(d); }
+    document.getElementById("refreshApprovalBtn").addEventListener("click", async () => { const notice = document.getElementById("pendingNotice"); try { await routeUser(); if (screens.pending.classList.contains("active")) showNotice(notice, "Wait for countdown — account is still pending approval.", "warn"); } catch (err) { showNotice(notice, `Check error: ${err.message}`, "err"); } });
+    const getLocalMidnightKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    async function checkMidnightTaskReset() {
+      const todayKey = getLocalMidnightKey(), storeKey = `rosepay_day_${(currentUser.email || "").toLowerCase()}`;
+      if (localStorage.getItem(storeKey) && localStorage.getItem(storeKey) !== todayKey && (currentUser.tasks_done_today || 0) > 0) {
+        try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { tasks_done_today: 0, updated_at: new Date().toISOString() } }); currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: 0 }; } catch (_) {}
+      }
+      localStorage.setItem(storeKey, todayKey);
+    }
+    const updateTaskUI = (done, total) => {
+      const rem = Math.max(0, total - done);
+      document.getElementById("tasksProgress").textContent = `${done} / ${total}`;
+      document.getElementById("taskCompleteChip").textContent = `Completed: ${done} • Remaining: ${rem}`;
+      document.getElementById("taskBarFill").style.width = `${total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0}%`;
+    };
+    const formatDateTime = (val) => { const d = val ? new Date(val) : new Date(); return Number.isNaN(d.getTime()) ? "Just now" : d.toLocaleString("en-PK", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
+    const maskEmail = (email) => { const [u, dom] = String(email || "").split("@"); return (!u || !dom) ? (email || "-") : `${u.slice(0, 2)}***${u.slice(-2)}@${dom}`; };
+    async function renderReferrals() {
+      const box = document.getElementById("refList"); if (!currentUser.ref_code) { box.innerHTML = ""; return; }
+      try {
+        const invited = await sb(`profiles?referred_by=eq.${encodeURIComponent(currentUser.ref_code)}&select=name,email,active_plan_id,selected_plan_id,created_at&order=created_at.desc`);
+        if (!invited || !invited.length) { box.innerHTML = `<div class="history-meta" style="margin-top:10px;">Abhi tak koi referral join nahi hua.</div>`; return; }
+        box.innerHTML = invited.map((u) => { const pl = PLANS.find((p) => p.id === (u.active_plan_id || u.selected_plan_id || "silver")) || PLANS[0]; return `<div class="ref-item"><div><strong>${u.name || "User"}</strong> — PKR ${pl.price} (${pl.name})<br /><span class="history-meta">${maskEmail(u.email)}</span></div><span class="history-meta">${formatDateTime(u.created_at)}</span></div>`; }).join("");
+      } catch (_) { box.innerHTML = ""; }
+    }
+    async function openDashboard() {
+      stopPendingTimer(); await checkMidnightTaskReset(); const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver"; await applyPlanWelcomeBonusIfEligible(planId);
+      const plan = PLANS.find((p) => p.id === planId) || PLANS[0]; const refCode = currentUser.ref_code || "RP00000";
+      document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`; document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
+      document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
+      document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${encodeURIComponent(refCode)}`;
+      updateTaskUI(currentUser.tasks_done_today || 0, plan.tasks); await renderWithdrawals(); await renderReferrals(); showScreen("dashboard", "Dashboard");
+    }
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => { document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active")); document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active")); btn.classList.add("active"); document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active"); }));
+    document.getElementById("startTaskBtn").addEventListener("click", () => {
+      if (taskRunning) return; const plan = PLANS.find((p) => p.id === (currentUser.active_plan_id || currentUser.selected_plan_id)) || PLANS[0]; const notice = document.getElementById("taskNotice");
+      if (currentUser.tasks_done_today >= plan.tasks) { showNotice(notice, "Today's tasks completed. New tasks unlock after 12:00 AM.", "ok"); return; }
+      taskRunning = true; const btn = document.getElementById("startTaskBtn"); btn.disabled = true; notice.className = "notice";
+      const duration = 5000, start = performance.now(), taskCircle = document.getElementById("taskCircle"), taskTimerText = document.getElementById("taskTimerText");
+      const tick = (now) => {
+        const el = Math.min(now - start, duration); taskCircle.style.strokeDashoffset = (CIRCLE_LEN * (1 - el / duration)).toFixed(2); taskTimerText.textContent = `${Math.max(0, (duration - el) / 1000).toFixed(1)}s`;
+        if (el < duration) return requestAnimationFrame(tick);
+        const nextTasks = (currentUser.tasks_done_today || 0) + 1, nextWallet = (Number(currentUser.wallet) || 0) + TASK_REWARD_PER_TASK, nowIso = new Date().toISOString();
+        localStorage.setItem(`rosepay_day_${(currentUser.email || "").toLowerCase()}`, getLocalMidnightKey());
+        sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso } })
+          .then((rows) => { currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso }; saveStateCache(currentUser, null); document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`; updateTaskUI(currentUser.tasks_done_today, plan.tasks); showNotice(notice, `Task completed! PKR ${TASK_REWARD_PER_TASK} added to wallet.`, "ok"); })
+          .catch((err) => showNotice(notice, `Sync error: ${err.message}`, "err"))
+          .finally(() => { taskRunning = false; btn.disabled = false; taskCircle.style.strokeDashoffset = CIRCLE_LEN; taskTimerText.textContent = "5.0s"; });
+      };
+      requestAnimationFrame(tick);
+    });
+    document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); const amount = Number(document.getElementById("wdAmount").value), notice = document.getElementById("wdNotice");
+      if (!amount || amount < MIN_WITHDRAW) { showNotice(notice, "Withdrawal 200 se zyada hoga.", "err"); return; }
+      if (amount > (Number(currentUser.wallet) || 0)) { showNotice(notice, "Insufficient wallet balance.", "err"); return; }
+      try {
+        const nextWallet = (Number(currentUser.wallet) || 0) - amount;
+        await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { wallet: nextWallet, updated_at: new Date().toISOString() } });
+        const [createdWd] = await sb("requests", { method: "POST", body: { user_email: currentUser.email, request_type: "WITHDRAWAL", amount, method: document.getElementById("wdMethod").value, account_title: document.getElementById("wdName").value.trim(), account_number: document.getElementById("wdNumber").value.trim(), status: "Pending" } });
+        if (createdWd && createdWd.id) localStorage.setItem(`rosepay_wd_time_${createdWd.id}`, new Date().toISOString());
+        currentUser.wallet = nextWallet; saveStateCache(currentUser, null); document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`; e.target.reset(); await renderWithdrawals(); showNotice(notice, "Withdrawal request submitted. Status: Pending.", "warn");
+      } catch (err) { showNotice(notice, `Withdraw error: ${err.message}`, "err"); }
+    });
+    async function renderWithdrawals() {
+      const box = document.getElementById("wdHistory"), dailyBox = document.getElementById("wdDailyLog"), statEl = document.getElementById("totalWithdrawalStat");
+      const list = await sb(`requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.WITHDRAWAL&order=id.desc`);
+      if (!list || !list.length) { statEl.textContent = "PKR 0"; dailyBox.innerHTML = `<div class="history-meta">Abhi tak koi withdrawal nahi hua.</div>`; box.innerHTML = ""; return; }
+      const approvedTotal = list.reduce((sum, w) => (w.status || "").toLowerCase() === "approved" ? sum + (Number(w.amount) || 0) : sum, 0);
+      statEl.textContent = `PKR ${approvedTotal.toLocaleString("en-US")}`;
+      const byDate = {};
+      list.forEach((w) => {
+        if ((w.status || "Pending").toLowerCase() === "rejected") return;
+        const raw = w.reviewed_at || w.created_at || (w.id && localStorage.getItem(`rosepay_wd_time_${w.id}`)) || new Date().toISOString();
+        const dt = new Date(raw);
+        const dayKey = Number.isNaN(dt.getTime()) ? "Today" : dt.toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" });
+        const timeStr = Number.isNaN(dt.getTime()) ? "" : dt.toLocaleTimeString("en-PK", { hour: "2-digit", minute: "2-digit" });
+        if (!byDate[dayKey]) byDate[dayKey] = { total: 0, lastTime: timeStr };
+        byDate[dayKey].total += Number(w.amount) || 0;
+        if (!byDate[dayKey].lastTime && timeStr) byDate[dayKey].lastTime = timeStr;
+      });
+      dailyBox.innerHTML = Object.entries(byDate).map(([day, info]) => `<div class="daily-item"><div><strong>${day}</strong><div class="history-meta">Last entry: ${info.lastTime || "Recorded"}</div></div><strong>PKR ${info.total.toLocaleString("en-US")}</strong></div>`).join("");
+      box.innerHTML = list.map((w) => { const st = (w.status || "Pending").toLowerCase(); const badge = st === "approved" ? "approved" : st === "rejected" ? "rejected" : "pending"; const when = formatDateTime(w.reviewed_at || w.created_at || (w.id && localStorage.getItem(`rosepay_wd_time_${w.id}`))); return `<div class="history-item"><div><strong>${w.method}</strong> — PKR ${w.amount}<br /><span style="color:var(--muted);font-size:12px;">${w.account_title} (${w.account_number})</span><div class="history-meta">${when}</div></div><span class="badge ${badge}">${w.status}</span></div>`; }).join("");
+    }
+    document.getElementById("copyRefBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(document.getElementById("refLinkInput").value); } catch (_) {} showNotice(document.getElementById("refNotice"), "Referral link copied.", "ok"); });
+    function signOut() { stopPendingTimer(); setActiveEmail(""); localStorage.removeItem(CACHE_KEY); currentUser = null; showScreen("register", "Registration"); }
+    ["plansSignOutBtn", "pendingSignOutBtn", "dashSignOutBtn"].forEach((id) => document.getElementById(id).addEventListener("click", signOut));
+    (async () => {
+      const savedEmail = getActiveEmail(), cached = loadStateCache();
+      if (!savedEmail) return showScreen("register", "Registration");
+      if (cached && cached.user && (cached.user.email || "").toLowerCase() === savedEmail) {
+        currentUser = cached.user; const planId = currentUser.active_plan_id || currentUser.selected_plan_id;
+        if (currentUser.account_status === "Approved" && planId) { const plan = PLANS.find((p) => p.id === planId) || PLANS[0]; showScreen("dashboard", "Dashboard"); document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name || ""}`; document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`; document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet || 0}`; updateTaskUI(currentUser.tasks_done_today || 0, plan.tasks); }
+        else if (cached.dep && cached.dep.status === "Pending") openPending(cached.dep);
+      }
+      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(savedEmail)}&select=*`); if (rows && rows[0]) { currentUser = rows[0]; await routeUser(); return; } } catch (_) {}
+      if (!currentUser) showScreen("register", "Registration");
+    })();
+  </script>
 </body>
 </html>
