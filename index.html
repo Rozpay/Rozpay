@@ -93,37 +93,23 @@
     }
 
     .feedback-toast {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #ffffff;
-      border: 1px solid #f4d3e3;
-      border-radius: 18px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      position: relative; display: flex; align-items: center; gap: 12px;
+      background: #ffffff; border: 1px solid #f4d3e3; border-radius: 18px;
+      padding: 10px 14px; margin-bottom: 12px;
       box-shadow: 0 10px 26px rgba(224, 83, 139, 0.14);
     }
     .feedback-icon {
       width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #ffe3ef, #f3e8ff);
-      font-size: 18px;
+      background: linear-gradient(135deg, #ffe3ef, #f3e8ff); font-size: 18px;
     }
     .feedback-inner { flex: 1; transition: opacity 0.3s ease, transform 0.3s ease; }
     .feedback-inner.swap { opacity: 0; transform: translateY(4px); }
-    .feedback-author {
-      font-size: 13px; font-weight: 700; color: var(--rose-dark);
-    }
-    .feedback-quote {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 12.5px; line-height: 1.35; color: #3c2b47; font-weight: 500;
-      margin-top: 1px;
-    }
+    .feedback-author { font-size: 13px; font-weight: 700; color: var(--rose-dark); }
+    .feedback-quote { font-size: 12.5px; line-height: 1.35; color: #3c2b47; font-weight: 500; margin-top: 1px; }
     .feedback-close {
       border: none; background: #fff1f7; color: #9b5276;
-      width: 24px; height: 24px; border-radius: 999px;
-      cursor: pointer; font-size: 14px; line-height: 1; flex-shrink: 0;
+      width: 24px; height: 24px; border-radius: 999px; cursor: pointer; font-size: 14px; flex-shrink: 0;
     }
 
     h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
@@ -208,8 +194,7 @@
     .pending-timer-card {
       display: flex; flex-direction: column; align-items: center; gap: 10px;
       background: linear-gradient(135deg, #ffe6f0 0%, #f0e4fb 100%);
-      border: 1px solid #ecc9dc;
-      color: #362547; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      border: 1px solid #ecc9dc; color: #362547; border-radius: 16px; padding: 18px; margin-bottom: 16px;
       box-shadow: 0 10px 24px rgba(190, 90, 140, 0.14);
       animation: timerPulse 2.6s ease-in-out infinite;
     }
@@ -227,16 +212,9 @@
     .pending-cap { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rose-dark); }
 
     .community-card {
-      background: #fff9fc;
-      border: 1.5px solid #ebd3e0;
-      border-radius: 16px;
-      padding: 15px 16px;
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      background: #fff9fc; border: 1.5px solid #ebd3e0; border-radius: 16px;
+      padding: 15px 16px; margin-top: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
     .community-title { font-weight: 700; font-size: 14px; color: var(--rose-dark); }
     .community-copy { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
@@ -247,19 +225,19 @@
 
     .dash-hero {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 16px 18px; border-radius: 16px; margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff0f6 0%, #f3ebfc 100%);
-      border: 1px solid #efd0e2;
+      gap: 12px; padding: 18px 20px; border-radius: 18px; margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffeaf3 0%, #f1e6fc 100%);
+      border: 1px solid #ecc6da; box-shadow: 0 10px 24px rgba(190, 90, 140, 0.1);
     }
     .plan-badge {
-      display: inline-block; margin-top: 4px; padding: 4px 10px; border-radius: 999px;
+      display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px;
       background: #ffffff; border: 1px solid #ecc6da; font-size: 12px; font-weight: 700; color: var(--rose-dark);
     }
-    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 620px) { .stats { grid-template-columns: 1fr; } }
     .stat {
       background: linear-gradient(180deg, #ffffff 0%, #fff8fc 100%);
-      border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px;
+      border: 1px solid var(--border); border-radius: 16px; padding: 15px 16px;
       box-shadow: 0 6px 16px rgba(190, 90, 140, 0.06);
     }
     .stat.highlight {
@@ -270,15 +248,14 @@
     .stat-val { font-size: 21px; font-weight: 700; color: var(--rose-dark); margin-top: 4px; }
     .stat.highlight .stat-val { color: var(--success-ink); }
 
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--rose-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
-    .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
+    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--rose-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
+    .tab-btn { border: none; background: transparent; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 13.5px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
     .tab-btn.active { background: #fff; color: var(--purple-dark); box-shadow: 0 4px 12px rgba(224, 83, 139, 0.14); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .task-stage {
-      text-align: center; padding: 22px 18px; border: 1.5px solid #efd2e2;
-      border-radius: 18px;
+      text-align: center; padding: 24px 18px; border: 1.5px solid #efd2e2; border-radius: 18px;
       background: linear-gradient(180deg, #fff9fc 0%, #f7f1fc 100%);
       box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px rgba(155, 114, 207, 0.08);
     }
@@ -288,21 +265,20 @@
     }
     .task-bar-fill {
       height: 100%; width: 0%; border-radius: 999px;
-      background: linear-gradient(90deg, #e0538b, #9b72cf);
-      transition: width 0.35s ease;
+      background: linear-gradient(90deg, #e0538b, #9b72cf); transition: width 0.35s ease;
     }
     .ring-wrap { width: 126px; height: 126px; margin: 8px auto 14px; position: relative; }
     .ring-wrap svg { transform: rotate(-90deg); width: 126px; height: 126px; }
     .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 21px; color: var(--rose-dark); }
     .ring-sub { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
-    .ref-box { display: flex; gap: 8px; margin-top: 8px; }
     .history-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
       background: #fff; font-size: 13px; margin-top: 8px;
     }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .history-meta { color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge.pending { background: var(--warn-bg); color: var(--warn-ink); }
     .badge.approved { background: var(--success-bg); color: var(--success-ink); }
     .badge.rejected { background: var(--err-bg); color: var(--err-ink); }
@@ -479,22 +455,17 @@
           <div class="stat-label">Tasks Today</div>
           <div class="stat-val" id="tasksProgress">0 / 0</div>
         </div>
-        <div class="stat">
-          <div class="stat-label">Daily Earning</div>
-          <div class="stat-val" id="dailyEarning">PKR 0</div>
-        </div>
       </div>
 
       <div class="tabs">
         <button class="tab-btn active" data-tab="tasks" type="button">Tasks</button>
         <button class="tab-btn" data-tab="withdraw" type="button">Withdraw</button>
-        <button class="tab-btn" data-tab="referral" type="button">Referral</button>
       </div>
 
       <div id="tab-tasks" class="tab-panel active">
         <div class="task-stage">
-          <div style="font-weight:700;font-size:15.5px;color:#362547;" id="taskTitle">Daily Task (5 Seconds)</div>
-          <div style="font-size:12.5px;color:var(--muted);margin-top:3px;" id="taskSubText">Complete today's tasks to earn instant wallet balance</div>
+          <div style="font-weight:700;font-size:16px;color:#362547;" id="taskTitle">Daily Task (5 Seconds)</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:4px;" id="taskSubText">Tasks auto-refresh every 24 hours</div>
           <div class="task-bar-wrap">
             <div class="task-bar-fill" id="taskBarFill"></div>
           </div>
@@ -544,15 +515,6 @@
         <div id="wdNotice" class="notice"></div>
         <div id="wdHistory"></div>
       </div>
-
-      <div id="tab-referral" class="tab-panel">
-        <p class="sub" style="margin-bottom:8px;">Share your unique referral link to earn commissions:</p>
-        <div class="ref-box">
-          <input id="refLinkInput" type="text" readonly />
-          <button class="btn btn-ghost" style="width:auto;padding:0 16px;" id="copyRefBtn" type="button">Copy</button>
-        </div>
-        <div id="refNotice" class="notice"></div>
-      </div>
     </section>
   </main>
   <script>
@@ -577,6 +539,7 @@
     const SESSION_KEY = "rosepay_active_email_v1";
     const CIRCLE_LEN = 314.16;
     const PENDING_DURATION_MS = 60 * 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
 
     const getActiveEmail = () => (localStorage.getItem(SESSION_KEY) || "").toLowerCase();
     const setActiveEmail = (email) => email ? localStorage.setItem(SESSION_KEY, email.toLowerCase()) : localStorage.removeItem(SESSION_KEY);
@@ -888,21 +851,46 @@
       }
     });
 
+    async function check24HourTaskReset() {
+      const key = `rosepay_task_cycle_${(currentUser.email || "").toLowerCase()}`;
+      const now = Date.now();
+      const baseTs = currentUser.updated_at ? Date.parse(currentUser.updated_at) : Number(localStorage.getItem(key) || 0);
+      if (baseTs && (now - baseTs) >= DAY_MS && (currentUser.tasks_done_today || 0) > 0) {
+        try {
+          const rows = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
+            method: "PATCH",
+            body: { tasks_done_today: 0, updated_at: new Date().toISOString() }
+          });
+          currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: 0 };
+        } catch (_) {}
+      }
+      if (!localStorage.getItem(key)) localStorage.setItem(key, String(now));
+    }
+
     function updateTaskProgressBar(done, total) {
       const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
       document.getElementById("taskBarFill").style.width = `${pct}%`;
     }
 
+    function formatDateTime(val) {
+      const d = val ? new Date(val) : new Date();
+      if (Number.isNaN(d.getTime())) return "Just now";
+      return d.toLocaleString("en-PK", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
     async function openDashboard() {
       stopPendingTimer();
+      await check24HourTaskReset();
       const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver";
       const plan = PLANS.find((p) => p.id === planId) || PLANS[0];
       document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`;
       document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
       document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
       document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
-      document.getElementById("dailyEarning").textContent = `PKR ${plan.daily}`;
-      document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${currentUser.ref_code}`;
+      document.getElementById("refLinkInput");
       updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks);
       await renderWithdrawals();
       showScreen("dashboard", "Dashboard");
@@ -927,7 +915,7 @@
       const notice = document.getElementById("taskNotice");
 
       if (currentUser.tasks_done_today >= plan.tasks) {
-        showNotice(notice, "All daily tasks completed for today.", "ok");
+        showNotice(notice, "All daily tasks completed. New tasks unlock after 24 hours.", "ok");
         return;
       }
 
@@ -950,11 +938,13 @@
         } else {
           const nextTasks = currentUser.tasks_done_today + 1;
           const nextWallet = currentUser.wallet + reward;
+          const nowIso = new Date().toISOString();
+          localStorage.setItem(`rosepay_task_cycle_${(currentUser.email || "").toLowerCase()}`, String(Date.now()));
           sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
             method: "PATCH",
-            body: { tasks_done_today: nextTasks, wallet: nextWallet, updated_at: new Date().toISOString() }
+            body: { tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso }
           }).then((rows) => {
-            currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: nextTasks, wallet: nextWallet };
+            currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso };
             document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
             document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
             updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks);
@@ -988,7 +978,7 @@
           method: "PATCH",
           body: { wallet: nextWallet, updated_at: new Date().toISOString() }
         });
-        await sb("requests", {
+        const [createdWd] = await sb("requests", {
           method: "POST",
           body: {
             user_email: currentUser.email,
@@ -1000,6 +990,9 @@
             status: "Pending"
           }
         });
+        if (createdWd && createdWd.id) {
+          localStorage.setItem(`rosepay_wd_time_${createdWd.id}`, new Date().toISOString());
+        }
         currentUser.wallet = nextWallet;
         document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
         e.target.reset();
@@ -1030,23 +1023,20 @@
       box.innerHTML = list.map((w) => {
         const st = (w.status || "Pending").toLowerCase();
         const badgeClass = st === "approved" ? "approved" : st === "rejected" ? "rejected" : "pending";
+        const savedTime = w.id ? localStorage.getItem(`rosepay_wd_time_${w.id}`) : null;
+        const whenText = formatDateTime(w.reviewed_at || w.created_at || savedTime);
         return `
           <div class="history-item">
             <div>
               <strong>${w.method}</strong> — PKR ${w.amount}<br />
               <span style="color:var(--muted);font-size:12px;">${w.account_title} (${w.account_number})</span>
+              <div class="history-meta">${whenText}</div>
             </div>
             <span class="badge ${badgeClass}">${w.status}</span>
           </div>
         `;
       }).join("");
     }
-
-    document.getElementById("copyRefBtn").addEventListener("click", async () => {
-      const input = document.getElementById("refLinkInput");
-      try { await navigator.clipboard.writeText(input.value); } catch (_) {}
-      showNotice(document.getElementById("refNotice"), "Referral link copied.", "ok");
-    });
 
     function signOut() {
       stopPendingTimer();
