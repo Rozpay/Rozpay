@@ -167,7 +167,7 @@
       font-weight: 700; font-size: 13px; cursor: pointer;
       text-decoration: underline; margin-top: 8px; display: inline-block;
     }
-    .notice { padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-top: 10px; display: none; }
+    .notice { padding: 10px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-top: 10px; display: none; }
     .notice.show { display: block; }
     .notice.err { background: var(--err-bg); color: var(--err-ink); }
     .notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
@@ -225,19 +225,19 @@
 
     .dash-hero {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 18px 20px; border-radius: 18px; margin-bottom: 16px;
+      gap: 10px; padding: 15px 18px; border-radius: 18px; margin-bottom: 14px;
       background: linear-gradient(135deg, #ffeaf3 0%, #f1e6fc 100%);
       border: 1px solid #ecc6da; box-shadow: 0 10px 24px rgba(190, 90, 140, 0.1);
     }
     .plan-badge {
-      display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px;
+      display: inline-block; margin-top: 5px; padding: 3px 11px; border-radius: 999px;
       background: #ffffff; border: 1px solid #ecc6da; font-size: 12px; font-weight: 700; color: var(--rose-dark);
     }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 620px) { .stats { grid-template-columns: 1fr; } }
     .stat {
       background: linear-gradient(180deg, #ffffff 0%, #fff8fc 100%);
-      border: 1px solid var(--border); border-radius: 16px; padding: 15px 16px;
+      border: 1px solid var(--border); border-radius: 15px; padding: 13px 15px;
       box-shadow: 0 6px 16px rgba(190, 90, 140, 0.06);
     }
     .stat.highlight {
@@ -245,40 +245,44 @@
       border-color: #a7f3d0;
     }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 21px; font-weight: 700; color: var(--rose-dark); margin-top: 4px; }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--rose-dark); margin-top: 3px; }
     .stat.highlight .stat-val { color: var(--success-ink); }
 
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--rose-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
-    .tab-btn { border: none; background: transparent; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 13.5px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; background: var(--rose-soft); padding: 5px; border-radius: 14px; margin-bottom: 14px; }
+    .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
     .tab-btn.active { background: #fff; color: var(--purple-dark); box-shadow: 0 4px 12px rgba(224, 83, 139, 0.14); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .task-stage {
-      text-align: center; padding: 24px 18px; border: 1.5px solid #efd2e2; border-radius: 18px;
+      text-align: center; padding: 18px 16px; border: 1.5px solid #efd2e2; border-radius: 18px;
       background: linear-gradient(180deg, #fff9fc 0%, #f7f1fc 100%);
       box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px rgba(155, 114, 207, 0.08);
     }
     .task-bar-wrap {
-      width: 100%; max-width: 320px; height: 9px; margin: 10px auto 14px;
+      width: 100%; max-width: 300px; height: 8px; margin: 8px auto 12px;
       background: #f1dce8; border-radius: 999px; overflow: hidden;
     }
     .task-bar-fill {
       height: 100%; width: 0%; border-radius: 999px;
       background: linear-gradient(90deg, #e0538b, #9b72cf); transition: width 0.35s ease;
     }
-    .ring-wrap { width: 126px; height: 126px; margin: 8px auto 14px; position: relative; }
-    .ring-wrap svg { transform: rotate(-90deg); width: 126px; height: 126px; }
-    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 21px; color: var(--rose-dark); }
-    .ring-sub { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .ring-wrap { width: 112px; height: 112px; margin: 6px auto 12px; position: relative; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 112px; height: 112px; }
+    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; color: var(--rose-dark); }
+    .ring-sub { font-size: 9.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    #tab-withdraw .field { margin-bottom: 7px; }
+    #tab-withdraw input, #tab-withdraw select { padding: 8.5px 12px; font-size: 13.5px; }
+    #tab-withdraw .btn { padding: 10.5px 14px; }
 
     .ref-box { display: flex; gap: 8px; margin-top: 8px; }
     .history-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
-      background: #fff; font-size: 13px; margin-top: 8px;
+      padding: 10px 13px; border: 1px solid var(--border); border-radius: 13px;
+      background: #fff; font-size: 12.5px; margin-top: 7px;
     }
-    .history-meta { color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+    .history-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge.pending { background: var(--warn-bg); color: var(--warn-ink); }
     .badge.approved { background: var(--success-bg); color: var(--success-ink); }
@@ -440,7 +444,7 @@
           <h2 id="dashGreeting" style="margin-bottom:2px;">Dashboard</h2>
           <span class="plan-badge" id="dashPlanLabel">Active Plan</span>
         </div>
-        <button class="btn btn-outline" style="width:auto;padding:9px 14px;" id="dashSignOutBtn" type="button">Sign Out</button>
+        <button class="btn btn-outline" style="width:auto;padding:8px 13px;" id="dashSignOutBtn" type="button">Sign Out</button>
       </div>
 
       <div class="stats">
@@ -466,8 +470,8 @@
 
       <div id="tab-tasks" class="tab-panel active">
         <div class="task-stage">
-          <div style="font-weight:700;font-size:16px;color:#362547;" id="taskTitle">Daily Task (5 Seconds)</div>
-          <div style="font-size:12.5px;color:var(--muted);margin-top:4px;" id="taskSubText">Tasks auto-refresh every 24 hours</div>
+          <div style="font-weight:700;font-size:15.5px;color:#362547;" id="taskTitle">Daily Task (5 Seconds)</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;" id="taskSubText">Tasks auto-refresh every 24 hours</div>
           <div class="task-bar-wrap">
             <div class="task-bar-fill" id="taskBarFill"></div>
           </div>
@@ -482,7 +486,7 @@
               <span class="ring-sub">Timer</span>
             </div>
           </div>
-          <button class="btn btn-primary" style="max-width:260px;" id="startTaskBtn" type="button">Start 5s Task</button>
+          <button class="btn btn-primary" style="max-width:250px;" id="startTaskBtn" type="button">Start 5s Task</button>
           <div id="taskNotice" class="notice"></div>
         </div>
       </div>
@@ -1034,7 +1038,7 @@
       const notice = document.getElementById("wdNotice");
 
       if (!amount || amount < MIN_WITHDRAW) {
-        showNotice(notice, "Please enter a valid withdrawal amount.", "err");
+        showNotice(notice, "Withdrawal 200 se zyada hoga.", "err");
         return;
       }
       if (amount > (Number(currentUser.wallet) || 0)) {
