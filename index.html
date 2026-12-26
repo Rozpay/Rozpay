@@ -71,7 +71,6 @@
       0% { background-position: 0% 50%; }
       100% { background-position: 220% 50%; }
     }
-
     .pill {
       font-size: 12px; font-weight: 600; padding: 6px 12px;
       border-radius: 999px; background: var(--surface);
@@ -91,6 +90,7 @@
       from { opacity: 0; transform: translateY(8px) scale(0.994); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
     .feedback-toast {
       position: relative; display: flex; align-items: center; gap: 12px;
       background: #ffffff; border: 1px solid #f4d3e3; border-radius: 18px;
@@ -110,7 +110,6 @@
       border: none; background: #fff1f7; color: #9b5276;
       width: 24px; height: 24px; border-radius: 999px; cursor: pointer; font-size: 14px; flex-shrink: 0;
     }
-
     h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
     h1 { font-size: 23px; margin-bottom: 3px; }
     h2 { font-size: 22px; margin-bottom: 6px; }
@@ -181,7 +180,6 @@
     }
     .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--rose-dark); }
     .plan-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
-
     .jazz-box {
       background: linear-gradient(135deg, #fff8fb 0%, #f8f3fc 100%);
       border: 1.5px solid #edd4e1; border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
@@ -213,6 +211,7 @@
     }
     .upload-preview.show { display: flex; }
     .upload-preview img { width: 52px; height: 52px; object-fit: cover; border-radius: 9px; border: 1px solid #ecd4e0; }
+
     .pending-box {
       background: linear-gradient(135deg, #fff5fa 0%, #f4ebfc 100%);
       border: 1.5px solid #e7c6dc; border-radius: 18px; padding: 18px; margin-bottom: 14px;
@@ -247,7 +246,6 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.45); opacity: 0.45; }
     }
-
     .community-card {
       background: #fff9fc; border: 1.5px solid #ebd3e0; border-radius: 16px;
       padding: 15px 16px; margin-top: 14px;
@@ -279,12 +277,12 @@
     }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .stat-val { font-size: 20px; font-weight: 700; color: var(--rose-dark); margin-top: 3px; }
+
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; background: var(--rose-soft); padding: 5px; border-radius: 14px; margin-bottom: 14px; }
     .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
     .tab-btn.active { background: #fff; color: var(--purple-dark); box-shadow: 0 4px 12px rgba(224, 83, 139, 0.14); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
     .task-stage {
       text-align: center; padding: 18px 16px; border: 1.5px solid #efd2e2; border-radius: 18px;
       background: linear-gradient(180deg, #fff9fc 0%, #f7f1fc 100%);
@@ -429,7 +427,7 @@
           <label class="upload-box" for="paymentProof">
             <span style="font-size:22px;">📸</span>
             <span class="upload-title">Payment wala screenshot attach karein</span>
-            <span class="upload-sub">JPG, PNG ya WEBP (max 2MB)</span>
+            <span class="upload-sub">JPG, PNG ya WEBP screenshot attach karein</span>
             <input id="paymentProof" type="file" accept="image/*" required />
           </label>
           <div class="upload-preview" id="proofPreview">
@@ -450,7 +448,6 @@
       <button class="link-btn" id="backPlansBtn" type="button">Change Plan</button>
       <div id="depositNotice" class="notice"></div>
     </section>
-
     <section id="screen-pending" class="card screen">
       <h2>Deposit Pending</h2>
       <p class="sub">Your JazzCash deposit is under review. Countdown stays active even if you reload.</p>
@@ -525,8 +522,8 @@
           <div class="stat-val" id="tasksProgress">0 / 0</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Next Reset</div>
-          <div class="stat-val" id="nextResetLabel">12:00 AM</div>
+          <div class="stat-label">Total Withdrawal</div>
+          <div class="stat-val" id="totalWithdrawalStat">PKR 0</div>
         </div>
       </div>
 
@@ -594,6 +591,7 @@
           </div>
           <span class="badge approved">Verified</span>
         </div>
+        <div id="wdDailyLog"></div>
         <div id="wdHistory"></div>
       </div>
 
@@ -838,11 +836,6 @@
         proofDataUrl = "";
         proofFileName = "";
         document.getElementById("proofPreview").classList.remove("show");
-        return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        e.target.value = "";
-        showNotice(notice, "Screenshot 2MB se chhota hona chahiye.", "err");
         return;
       }
       const reader = new FileReader();
@@ -1160,6 +1153,7 @@
         document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
       });
     });
+
     const taskCircle = document.getElementById("taskCircle");
     const taskTimerText = document.getElementById("taskTimerText");
     const startTaskBtn = document.getElementById("startTaskBtn");
@@ -1266,20 +1260,54 @@
 
     async function renderWithdrawals() {
       const box = document.getElementById("wdHistory");
+      const dailyBox = document.getElementById("wdDailyLog");
       const totalEl = document.getElementById("approvedWithdrawTotal");
+      const statEl = document.getElementById("totalWithdrawalStat");
+
       const list = await sb(
         `requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.WITHDRAWAL&order=id.desc`
       );
       if (!list || !list.length) {
         totalEl.textContent = "PKR 0";
+        if (statEl) statEl.textContent = "PKR 0";
+        if (dailyBox) dailyBox.innerHTML = "";
         box.innerHTML = "";
         return;
       }
+
       const approvedTotal = list.reduce((sum, w) => {
         const st = (w.status || "").toLowerCase();
         return st === "approved" ? sum + (Number(w.amount) || 0) : sum;
       }, 0);
-      totalEl.textContent = `PKR ${approvedTotal.toLocaleString("en-US")}`;
+
+      const formattedTotal = `PKR ${approvedTotal.toLocaleString("en-US")}`;
+      totalEl.textContent = formattedTotal;
+      if (statEl) statEl.textContent = formattedTotal;
+
+      const byDate = {};
+      list.forEach((w) => {
+        const st = (w.status || "Pending").toLowerCase();
+        if (st === "rejected") return;
+        const savedTime = w.id ? localStorage.getItem(`rosepay_wd_time_${w.id}`) : null;
+        const rawDate = w.reviewed_at || w.created_at || savedTime || new Date().toISOString();
+        const dt = new Date(rawDate);
+        const key = Number.isNaN(dt.getTime())
+          ? "Today"
+          : dt.toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" });
+        byDate[key] = (byDate[key] || 0) + (Number(w.amount) || 0);
+      });
+
+      if (dailyBox) {
+        const entries = Object.entries(byDate);
+        dailyBox.innerHTML = entries.length
+          ? entries.map(([day, amt]) => `
+              <div class="history-item">
+                <div><strong>${day}</strong><div class="history-meta">Daily withdrawal total</div></div>
+                <strong>PKR ${amt.toLocaleString("en-US")}</strong>
+              </div>
+            `).join("")
+          : "";
+      }
 
       box.innerHTML = list.map((w) => {
         const st = (w.status || "Pending").toLowerCase();
