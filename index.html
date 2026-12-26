@@ -9,322 +9,117 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fff5f9;
-      --bg-glow: #ffd6e8;
-      --surface: #ffffff;
-      --surface-soft: #fff9fc;
-      --ink: #2c1e33;
-      --muted: #6e5c78;
-      --rose: #e0538b;
-      --rose-dark: #b8326a;
-      --purple: #9b72cf;
-      --purple-dark: #6f4ca6;
-      --rose-soft: #ffe8f1;
-      --purple-soft: #f5effc;
-      --border: #f2d5e3;
-      --success-bg: #ecfdf5;
-      --success-ink: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-ink: #92400e;
-      --err-bg: #fef2f2;
-      --err-ink: #991b1b;
-      --shadow: 0 14px 34px rgba(190, 90, 140, 0.11);
-      --radius: 20px;
+      --bg: #fff5f9; --bg-glow: #ffd6e8; --surface: #ffffff; --surface-soft: #fff9fc;
+      --ink: #2c1e33; --muted: #6e5c78; --rose: #e0538b; --rose-dark: #b8326a;
+      --purple: #9b72cf; --purple-dark: #6f4ca6; --rose-soft: #ffe8f1;
+      --border: #f2d5e3; --success-bg: #ecfdf5; --success-ink: #065f46;
+      --warn-bg: #fffbeb; --warn-ink: #92400e; --err-bg: #fef2f2; --err-ink: #991b1b;
+      --shadow: 0 14px 34px rgba(190, 90, 140, 0.11); --radius: 20px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 0%, #ffffff 0%, transparent 45%),
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; color: var(--ink);
+      min-height: 100vh; padding: 14px 14px 40px;
+      background: radial-gradient(circle at 12% 0%, #ffffff 0%, transparent 45%),
         radial-gradient(circle at 92% 8%, var(--bg-glow) 0%, transparent 44%),
         radial-gradient(circle at 0% 85%, #ffe0ee 0%, transparent 40%),
         linear-gradient(180deg, var(--bg) 0%, #f9f2fc 100%);
-      padding: 14px 14px 40px;
     }
-
     .app { width: 100%; max-width: 780px; margin: 0 auto; }
-
-    .brand-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 12px;
-    }
-
+    .brand-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .brand {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 36px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05;
+      font-family: "Playfair Display", Georgia, serif; font-size: 36px; font-weight: 700;
       background: linear-gradient(90deg, #b8326a, #e0538b, #9b72cf, #d84b86);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 14px rgba(224, 83, 139, 0.22));
+      background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: brandFloat 3.6s ease-in-out infinite, brandShift 6s linear infinite;
     }
-
-    @keyframes brandFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-2.5px) scale(1.025); }
-    }
-    @keyframes brandShift {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 220% 50%; }
-    }
-    .pill {
-      font-size: 12px; font-weight: 600; padding: 6px 12px;
-      border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--border); color: var(--rose-dark);
-      box-shadow: 0 4px 12px rgba(224, 83, 139, 0.08);
-    }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
-    }
-
+    @keyframes brandFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    @keyframes brandShift { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
+    .pill { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--rose-dark); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
     .screen { display: none; animation: fadeSlide 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
     .screen.active { display: block; }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px) scale(0.994); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .feedback-toast {
-      position: relative; display: flex; align-items: center; gap: 12px;
-      background: #ffffff; border: 1px solid #f4d3e3; border-radius: 18px;
-      padding: 10px 14px; margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(224, 83, 139, 0.14);
-    }
-    .feedback-icon {
-      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #ffe3ef, #f3e8ff); font-size: 18px;
-    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .feedback-toast { position: relative; display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #f4d3e3; border-radius: 18px; padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(224, 83, 139, 0.14); }
+    .feedback-icon { width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ffe3ef, #f3e8ff); font-size: 18px; }
     .feedback-inner { flex: 1; transition: opacity 0.3s ease, transform 0.3s ease; }
     .feedback-inner.swap { opacity: 0; transform: translateY(4px); }
     .feedback-author { font-size: 13px; font-weight: 700; color: var(--rose-dark); }
     .feedback-quote { font-size: 12.5px; line-height: 1.35; color: #3c2b47; font-weight: 500; margin-top: 1px; }
-    .feedback-close {
-      border: none; background: #fff1f7; color: #9b5276;
-      width: 24px; height: 24px; border-radius: 999px; cursor: pointer; font-size: 14px; flex-shrink: 0;
-    }
+    .feedback-close { border: none; background: #fff1f7; color: #9b5276; width: 24px; height: 24px; border-radius: 999px; cursor: pointer; font-size: 14px; flex-shrink: 0; }
     h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
-    h1 { font-size: 23px; margin-bottom: 3px; }
-    h2 { font-size: 22px; margin-bottom: 6px; }
+    h1 { font-size: 23px; margin-bottom: 3px; } h2 { font-size: 22px; margin-bottom: 6px; }
     .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
-    #screen-register .sub { margin-bottom: 10px; font-size: 13px; }
-
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .card { padding: 15px; }
-      .brand { font-size: 31px; }
-    }
-
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } .card { padding: 15px; } .brand { font-size: 31px; } }
     .field { margin-bottom: 9px; }
-    #screen-register .field { margin-bottom: 8px; }
     label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
-
-    input, select {
-      width: 100%; padding: 10px 13px; border-radius: 12px;
-      border: 1px solid #ecd4e0; background: #fffcfd; color: var(--ink);
-      font-size: 14px; font-family: inherit; outline: none;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
-    }
-
-    input:focus, select:focus {
-      background: #ffffff;
-      border-color: var(--rose);
-      box-shadow: 0 0 0 3px rgba(224, 83, 139, 0.16);
-    }
-
-    .pass-wrap { position: relative; }
-    .pass-wrap input { padding-right: 44px; }
-    .eye-btn {
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      border: none; background: transparent; color: var(--muted);
-      cursor: pointer; font-size: 11.5px; font-weight: 700; padding: 4px 6px;
-    }
-    .btn {
-      width: 100%; border: none; border-radius: 13px; padding: 12px 16px;
-      font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
-      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn:active { transform: scale(0.985); }
-    .btn-primary {
-      background: linear-gradient(135deg, #e0538b 0%, #9b72cf 100%);
-      color: #fff; box-shadow: 0 8px 18px rgba(224, 83, 139, 0.24);
-    }
-    .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    input, select { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid #ecd4e0; background: #fffcfd; color: var(--ink); font-size: 14px; font-family: inherit; outline: none; }
+    input:focus, select:focus { background: #fff; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(224, 83, 139, 0.16); }
+    .pass-wrap { position: relative; } .pass-wrap input { padding-right: 44px; }
+    .eye-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 11.5px; font-weight: 700; padding: 4px 6px; }
+    .btn { width: 100%; border: none; border-radius: 13px; padding: 12px 16px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, #e0538b 0%, #9b72cf 100%); color: #fff; box-shadow: 0 8px 18px rgba(224, 83, 139, 0.24); }
     .btn-ghost { background: var(--rose-soft); color: var(--rose-dark); }
     .btn-outline { background: #fff; color: var(--purple-dark); border: 1px solid var(--border); }
-
-    .link-btn {
-      background: none; border: none; color: var(--rose-dark);
-      font-weight: 700; font-size: 13px; cursor: pointer;
-      text-decoration: underline; margin-top: 8px; display: inline-block;
-    }
-
+    .link-btn { background: none; border: none; color: var(--rose-dark); font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 8px; display: inline-block; }
     .notice { padding: 10px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-top: 10px; display: none; }
-    .notice.show { display: block; }
-    .notice.err { background: var(--err-bg); color: var(--err-ink); }
-    .notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
-    .notice.ok { background: var(--success-bg); color: var(--success-ink); }
-
-    .plan-card {
-      border: 1.5px solid var(--border); border-radius: 16px; padding: 18px;
-      background: var(--surface-soft); display: flex; flex-direction: column;
-      justify-content: space-between; gap: 12px;
-    }
+    .notice.show { display: block; } .notice.err { background: var(--err-bg); color: var(--err-ink); }
+    .notice.warn { background: var(--warn-bg); color: var(--warn-ink); } .notice.ok { background: var(--success-bg); color: var(--success-ink); }
+    .plan-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 18px; background: var(--surface-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--rose-dark); }
     .plan-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
-    .jazz-box {
-      background: linear-gradient(135deg, #fff8fb 0%, #f8f3fc 100%);
-      border: 1.5px solid #edd4e1; border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
-    }
-    .jazz-row {
-      display: flex; justify-content: space-between; gap: 12px;
-      padding: 6px 0; border-bottom: 1px dashed #ebd5e2; font-size: 14px;
-    }
+    .jazz-box { background: linear-gradient(135deg, #fff8fb 0%, #f8f3fc 100%); border: 1.5px solid #edd4e1; border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
+    .jazz-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed #ebd5e2; font-size: 14px; }
     .jazz-row:last-child { border-bottom: none; }
-    .jazz-note {
-      margin-top: 10px; padding: 8px 12px; border-radius: 11px;
-      background: #fff1f7; border: 1px solid #f2c9de;
-      font-size: 12px; font-weight: 600; color: var(--rose-dark);
-    }
-
-    .upload-box {
-      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; padding: 16px 14px; border: 1.5px dashed #dc9bb8; border-radius: 15px;
-      background: linear-gradient(180deg, #fff9fc 0%, #f9f3fd 100%);
-      cursor: pointer; text-align: center; transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .upload-box:hover { border-color: var(--rose); background: #fff4f9; }
+    .jazz-note { margin-top: 10px; padding: 8px 12px; border-radius: 11px; background: #fff1f7; border: 1px solid #f2c9de; font-size: 12px; font-weight: 600; color: var(--rose-dark); }
+    .upload-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 14px; border: 1.5px dashed #dc9bb8; border-radius: 15px; background: linear-gradient(180deg, #fff9fc 0%, #f9f3fd 100%); cursor: pointer; text-align: center; }
     .upload-box input[type="file"] { display: none; }
     .upload-title { font-size: 13.5px; font-weight: 700; color: var(--rose-dark); }
     .upload-sub { font-size: 11.5px; color: var(--muted); }
-    .upload-preview {
-      margin-top: 10px; display: none; align-items: center; gap: 10px;
-      padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: #fff;
-    }
+    .upload-preview { margin-top: 10px; display: none; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
     .upload-preview.show { display: flex; }
     .upload-preview img { width: 52px; height: 52px; object-fit: cover; border-radius: 9px; border: 1px solid #ecd4e0; }
-
-    .pending-box {
-      background: linear-gradient(135deg, #fff5fa 0%, #f4ebfc 100%);
-      border: 1.5px solid #e7c6dc; border-radius: 18px; padding: 18px; margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(190, 90, 140, 0.12);
-    }
-    .pending-head {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px;
-    }
-    .pending-status-wrap {
-      display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
-    }
-    .pending-support-link {
-      font-size: 11px; font-weight: 600; color: var(--rose-dark);
-      text-decoration: underline; white-space: nowrap;
-    }
-    .pending-ring-row {
-      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-    .pending-ring-wrap { position: relative; width: 108px; height: 108px; flex-shrink: 0; }
-    .pending-ring-wrap svg { transform: rotate(-90deg); width: 108px; height: 108px; }
-    .pending-ring-text {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-weight: 700;
-    }
-    .pending-clock { font-size: 16px; color: #362547; }
+    .pending-box { background: linear-gradient(135deg, #fff5fa 0%, #f4ebfc 100%); border: 1.5px solid #e7c6dc; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 10px 24px rgba(190, 90, 140, 0.12); }
+    .pending-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .pending-ring-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .pending-ring-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+    .pending-ring-wrap svg { transform: rotate(-90deg); width: 104px; height: 104px; }
+    .pending-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; }
+    .pending-clock { font-size: 15.5px; color: #362547; }
     .pending-cap { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rose-dark); }
-    .pending-pulse {
-      display: inline-block; width: 8px; height: 8px; border-radius: 999px;
-      background: #e0538b; margin-right: 6px; animation: dotPulse 1.4s ease-in-out infinite;
-    }
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.45; }
-    }
-    .community-card {
-      background: #fff9fc; border: 1.5px solid #ebd3e0; border-radius: 16px;
-      padding: 15px 16px; margin-top: 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
+    .pending-support-below { margin-top: 10px; font-size: 12px; font-weight: 600; color: #4c3661; }
+    .pending-support-below a { color: var(--rose-dark); text-decoration: underline; font-weight: 700; }
+    .pending-pulse { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: #e0538b; margin-right: 6px; animation: dotPulse 1.4s ease-in-out infinite; }
+    @keyframes dotPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.45; } }
+    .community-card { background: #fff9fc; border: 1.5px solid #ebd3e0; border-radius: 16px; padding: 14px 16px; margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .community-title { font-weight: 700; font-size: 14px; color: var(--rose-dark); }
     .community-copy { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-    .community-btn {
-      width: auto; padding: 10px 16px; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
-    }
-
-    .dash-hero {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 15px 18px; border-radius: 18px; margin-bottom: 14px;
-      background: linear-gradient(135deg, #ffeaf3 0%, #f1e6fc 100%);
-      border: 1px solid #ecc6da; box-shadow: 0 10px 24px rgba(190, 90, 140, 0.1);
-    }
-    .plan-badge {
-      display: inline-block; margin-top: 5px; padding: 3px 11px; border-radius: 999px;
-      background: #ffffff; border: 1px solid #ecc6da; font-size: 12px; font-weight: 700; color: var(--rose-dark);
-    }
+    .community-btn { width: auto; padding: 10px 16px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .dash-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 18px; border-radius: 18px; margin-bottom: 14px; background: linear-gradient(135deg, #ffeaf3 0%, #f1e6fc 100%); border: 1px solid #ecc6da; }
+    .plan-badge { display: inline-block; margin-top: 5px; padding: 3px 11px; border-radius: 999px; background: #fff; border: 1px solid #ecc6da; font-size: 12px; font-weight: 700; color: var(--rose-dark); }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 620px) { .stats { grid-template-columns: 1fr; } }
-    .stat {
-      background: linear-gradient(180deg, #ffffff 0%, #fff8fc 100%);
-      border: 1px solid var(--border); border-radius: 15px; padding: 13px 15px;
-      box-shadow: 0 6px 16px rgba(190, 90, 140, 0.06);
-    }
+    .stat { background: linear-gradient(180deg, #fff 0%, #fff8fc 100%); border: 1px solid var(--border); border-radius: 15px; padding: 13px 15px; }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .stat-val { font-size: 20px; font-weight: 700; color: var(--rose-dark); margin-top: 3px; }
-
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; background: var(--rose-soft); padding: 5px; border-radius: 14px; margin-bottom: 14px; }
-    .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--rose-dark); cursor: pointer; }
     .tab-btn.active { background: #fff; color: var(--purple-dark); box-shadow: 0 4px 12px rgba(224, 83, 139, 0.14); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .task-stage {
-      text-align: center; padding: 18px 16px; border: 1.5px solid #efd2e2; border-radius: 18px;
-      background: linear-gradient(180deg, #fff9fc 0%, #f7f1fc 100%);
-      box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px rgba(155, 114, 207, 0.08);
-    }
-    .task-bar-wrap {
-      width: 100%; max-width: 300px; height: 8px; margin: 8px auto 12px;
-      background: #f1dce8; border-radius: 999px; overflow: hidden;
-    }
-    .task-bar-fill {
-      height: 100%; width: 0%; border-radius: 999px;
-      background: linear-gradient(90deg, #e0538b, #9b72cf); transition: width 0.35s ease;
-    }
+    .tab-panel { display: none; } .tab-panel.active { display: block; }
+    .task-stage { text-align: center; padding: 18px 16px; border: 1.5px solid #efd2e2; border-radius: 18px; background: linear-gradient(180deg, #fff9fc 0%, #f7f1fc 100%); }
+    .task-bar-wrap { width: 100%; max-width: 300px; height: 8px; margin: 8px auto 12px; background: #f1dce8; border-radius: 999px; overflow: hidden; }
+    .task-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e0538b, #9b72cf); transition: width 0.35s ease; }
     .ring-wrap { width: 112px; height: 112px; margin: 6px auto 12px; position: relative; }
     .ring-wrap svg { transform: rotate(-90deg); width: 112px; height: 112px; }
     .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; color: var(--rose-dark); }
     .ring-sub { font-size: 9.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-
-    #tab-withdraw .field { margin-bottom: 7px; }
-    #tab-withdraw input, #tab-withdraw select { padding: 8.5px 12px; font-size: 13.5px; }
-    #tab-withdraw .btn { padding: 10.5px 14px; }
-
-    .wd-summary-banner {
-      margin-top: 14px; padding: 15px 18px; border-radius: 16px;
-      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      border: 1.5px solid #6ee7b7; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.14);
-    }
-    .wd-summary-label { font-size: 12px; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.05em; }
+    #tab-withdraw .field { margin-bottom: 7px; } #tab-withdraw input, #tab-withdraw select { padding: 8.5px 12px; font-size: 13.5px; } #tab-withdraw .btn { padding: 10.5px 14px; }
+    .wd-summary-banner { margin-top: 14px; padding: 15px 18px; border-radius: 16px; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 1.5px solid #6ee7b7; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .wd-summary-label { font-size: 12px; font-weight: 700; color: #065f46; text-transform: uppercase; }
     .wd-summary-val { font-size: 24px; font-weight: 800; color: #047857; margin-top: 2px; }
-
     .ref-box { display: flex; gap: 8px; margin-top: 8px; }
-    .ref-item {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
-      background: var(--surface-soft); margin-top: 8px; font-size: 13px;
-    }
-    .history-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 13px; border: 1px solid var(--border); border-radius: 13px;
-      background: #fff; font-size: 12.5px; margin-top: 7px;
-    }
+    .ref-item, .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 13px; background: #fff; font-size: 12.5px; margin-top: 7px; }
     .history-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge.pending { background: var(--warn-bg); color: var(--warn-ink); }
@@ -334,10 +129,7 @@
 </head>
 <body>
   <main class="app">
-    <div class="brand-bar">
-      <div class="brand">Rose Pay</div>
-      <div class="pill" id="statusPill">Loading</div>
-    </div>
+    <div class="brand-bar"><div class="brand">Rose Pay</div><div class="pill" id="statusPill">Loading</div></div>
     <section id="screen-register" class="card screen">
       <div class="feedback-toast" id="feedbackToast" aria-live="polite">
         <div class="feedback-icon">🌸</div>
@@ -347,35 +139,17 @@
         </div>
         <button type="button" class="feedback-close" id="feedbackCloseBtn" aria-label="Close">×</button>
       </div>
-
       <h1>Create Account</h1>
       <p class="sub">Enter your details to continue to Rose Pay plans.</p>
-
       <form id="registerForm">
         <div class="grid-2">
-          <div class="field">
-            <label for="regName">Full Name</label>
-            <input id="regName" type="text" required placeholder="Your full name" />
-          </div>
-          <div class="field">
-            <label for="regPhone">Phone Number</label>
-            <input id="regPhone" type="tel" required placeholder="03XXXXXXXXX" />
-          </div>
+          <div class="field"><label for="regName">Full Name</label><input id="regName" type="text" required placeholder="Your full name" /></div>
+          <div class="field"><label for="regPhone">Phone Number</label><input id="regPhone" type="tel" required placeholder="03XXXXXXXXX" /></div>
         </div>
-        <div class="field">
-          <label for="regEmail">Email Address</label>
-          <input id="regEmail" type="email" required placeholder="you@example.com" />
-        </div>
-        <div class="field">
-          <label for="regPassword">Password</label>
-          <div class="pass-wrap">
-            <input id="regPassword" type="password" required minlength="6" placeholder="Create password" />
-            <button type="button" class="eye-btn" data-target="regPassword">SHOW</button>
-          </div>
-        </div>
+        <div class="field"><label for="regEmail">Email Address</label><input id="regEmail" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label for="regPassword">Password</label><div class="pass-wrap"><input id="regPassword" type="password" required minlength="6" placeholder="Create password" /><button type="button" class="eye-btn" data-target="regPassword">SHOW</button></div></div>
         <button class="btn btn-primary" type="submit">Continue to Plans</button>
       </form>
-
       <button class="link-btn" id="goLoginBtn" type="button">Already have an account?</button>
       <div id="regNotice" class="notice"></div>
     </section>
@@ -383,36 +157,24 @@
     <section id="screen-login" class="card screen">
       <h2>Sign In</h2>
       <p class="sub">Sign in with your registered email and password.</p>
-
       <form id="loginForm">
-        <div class="field">
-          <label for="loginEmail">Email Address</label>
-          <input id="loginEmail" type="email" required placeholder="you@example.com" />
-        </div>
-        <div class="field">
-          <label for="loginPassword">Password</label>
-          <div class="pass-wrap">
-            <input id="loginPassword" type="password" required placeholder="Your password" />
-            <button type="button" class="eye-btn" data-target="loginPassword">SHOW</button>
-          </div>
-        </div>
+        <div class="field"><label for="loginEmail">Email Address</label><input id="loginEmail" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label for="loginPassword">Password</label><div class="pass-wrap"><input id="loginPassword" type="password" required placeholder="Your password" /><button type="button" class="eye-btn" data-target="loginPassword">SHOW</button></div></div>
         <button class="btn btn-primary" type="submit">Open Account</button>
       </form>
-
       <button class="link-btn" id="backRegisterBtn" type="button">Back to Registration</button>
       <div id="loginNotice" class="notice"></div>
     </section>
+
     <section id="screen-plans" class="card screen">
       <h2>Select Your Plan</h2>
       <p class="sub">Choose a plan in order to continue to JazzCash deposit.</p>
       <div class="grid-2" id="plansGrid"></div>
       <button class="link-btn" id="plansSignOutBtn" type="button">Sign Out</button>
     </section>
-
     <section id="screen-deposit" class="card screen">
       <h2>JazzCash Deposit</h2>
       <p class="sub" id="depositPlanText">Selected plan details</p>
-
       <div class="jazz-box">
         <div class="jazz-row"><span>Payment Method</span><strong>JazzCash</strong></div>
         <div class="jazz-row"><span>Account Title</span><strong>Najma Bibi</strong></div>
@@ -420,7 +182,6 @@
         <div class="jazz-row"><span>Deposit Amount</span><strong id="depositAmountText">PKR 0</strong></div>
         <div class="jazz-note">Important Note: Is number mein sirf JazzCash mein paise send karne hain.</div>
       </div>
-
       <form id="depositForm">
         <div class="field">
           <label>Payment Screenshot</label>
@@ -432,175 +193,100 @@
           </label>
           <div class="upload-preview" id="proofPreview">
             <img id="proofThumb" alt="Screenshot preview" />
-            <div>
-              <div style="font-size:12.5px;font-weight:700;color:var(--ink);" id="proofName">-</div>
-              <div style="font-size:11px;color:var(--muted);">Ready for approval</div>
-            </div>
+            <div><div style="font-size:12.5px;font-weight:700;" id="proofName">-</div><div style="font-size:11px;color:var(--muted);">Ready for approval</div></div>
           </div>
         </div>
-        <div class="field">
-          <label for="senderNumber">Sender JazzCash Number</label>
-          <input id="senderNumber" type="tel" required placeholder="03XXXXXXXXX" />
-        </div>
+        <div class="field"><label for="senderNumber">Sender JazzCash Number</label><input id="senderNumber" type="tel" required placeholder="03XXXXXXXXX" /></div>
         <button class="btn btn-primary" type="submit">Submit Deposit for Approval</button>
       </form>
-
       <button class="link-btn" id="backPlansBtn" type="button">Change Plan</button>
       <div id="depositNotice" class="notice"></div>
     </section>
+
     <section id="screen-pending" class="card screen">
       <h2>Deposit Pending</h2>
       <p class="sub">Your JazzCash deposit is under review. Countdown stays active even if you reload.</p>
-
       <div class="pending-box">
         <div class="pending-head">
-          <div style="font-weight:700;font-size:15px;color:#362547;">
-            <span class="pending-pulse"></span>Deposit Pending Approval
-          </div>
-          <div class="pending-status-wrap">
-            <span class="badge pending">Pending</span>
-            <a class="pending-support-link" href="tel:03312494137" title="Agar aap ko koi issue ho to is number mein contact kar sakte hain">
-              Issue ho to contact: 03312494137
-            </a>
-          </div>
+          <div style="font-weight:700;font-size:15px;color:#362547;"><span class="pending-pulse"></span>Deposit Pending Approval</div>
+          <span class="badge pending">Pending</span>
         </div>
         <div class="pending-ring-row">
           <div class="pending-ring-wrap">
             <svg viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(184,50,106,0.16)" stroke-width="9" />
-              <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="9"
-                stroke-dasharray="314.16" stroke-dashoffset="0" stroke-linecap="round" />
+              <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="9" stroke-dasharray="314.16" stroke-dashoffset="0" stroke-linecap="round" />
             </svg>
-            <div class="pending-ring-text">
-              <span class="pending-clock" id="pendingCountdown">01:00:00</span>
-              <span class="pending-cap">Timer</span>
-            </div>
+            <div class="pending-ring-text"><span class="pending-clock" id="pendingCountdown">01:00:00</span><span class="pending-cap">Timer</span></div>
           </div>
-          <div style="flex:1;min-width:190px;">
+          <div style="flex:1;min-width:180px;">
             <div class="jazz-row"><span>Plan</span><strong id="pendingPlan">-</strong></div>
-            <div class="jazz-row"><span>Screenshot</span><strong id="pendingProofName">Attached</strong></div>
-            <div class="jazz-row"><span>Sender</span><strong id="pendingSender">-</strong></div>
+            <div class="pending-support-below">Agar aap ko koi issue aaye to yahan rabta karein: <a href="tel:03312494137">03312494137</a></div>
           </div>
         </div>
-        <div style="font-size:12px;color:#5c4570;margin-top:10px;" id="pendingTimerNote">
-          Wait for countdown — approval check stays ready.
-        </div>
+        <div style="font-size:12px;color:#5c4570;margin-top:10px;" id="pendingTimerNote">Wait for countdown — approval check stays ready.</div>
       </div>
-
-      <div class="grid-2" style="margin-bottom:12px;">
+      <div class="grid-2" style="margin-bottom:10px;">
         <button class="btn btn-primary" id="refreshApprovalBtn" type="button">Check Approval Status</button>
         <button class="btn btn-outline" id="pendingSignOutBtn" type="button">Sign Out</button>
       </div>
       <div id="pendingNotice" class="notice"></div>
-
       <div class="community-card">
-        <div>
-          <div class="community-title">Rose Pay Community &amp; Updates</div>
-          <div class="community-copy">Updates ke liye is ko join kar lain aur kisi bhi issue ke liye yahan rabta karain.</div>
-        </div>
-        <a class="btn btn-primary community-btn" id="communityLinkBtn" href="https://chat.whatsapp.com/FGBFyDmo5Z5600Dq5M3Hbe" target="_blank" rel="noopener noreferrer">
-          Join Community
-        </a>
+        <div><div class="community-title">Rose Pay Community &amp; Updates</div><div class="community-copy">Updates ke liye is ko join kar lain aur kisi bhi issue ke liye yahan rabta karain.</div></div>
+        <a class="btn btn-primary community-btn" id="communityLinkBtn" href="https://chat.whatsapp.com/FGBFyDmo5Z5600Dq5M3Hbe" target="_blank" rel="noopener noreferrer">Join Community</a>
       </div>
     </section>
     <section id="screen-dashboard" class="card screen">
       <div class="dash-hero">
-        <div>
-          <h2 id="dashGreeting" style="margin-bottom:2px;">Dashboard</h2>
-          <span class="plan-badge" id="dashPlanLabel">Active Plan</span>
-        </div>
+        <div><h2 id="dashGreeting" style="margin-bottom:2px;">Dashboard</h2><span class="plan-badge" id="dashPlanLabel">Active Plan</span></div>
         <button class="btn btn-outline" style="width:auto;padding:8px 13px;" id="dashSignOutBtn" type="button">Sign Out</button>
       </div>
-
       <div class="stats">
-        <div class="stat">
-          <div class="stat-label">Wallet Balance</div>
-          <div class="stat-val" id="walletBalance">PKR 0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Tasks Today</div>
-          <div class="stat-val" id="tasksProgress">0 / 0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Total Withdrawal</div>
-          <div class="stat-val" id="totalWithdrawalStat">PKR 0</div>
-        </div>
+        <div class="stat"><div class="stat-label">Wallet Balance</div><div class="stat-val" id="walletBalance">PKR 0</div></div>
+        <div class="stat"><div class="stat-label">Tasks Today</div><div class="stat-val" id="tasksProgress">0 / 0</div></div>
+        <div class="stat"><div class="stat-label">Total Withdrawal</div><div class="stat-val" id="totalWithdrawalStat">PKR 0</div></div>
       </div>
-
       <div class="tabs">
         <button class="tab-btn active" data-tab="tasks" type="button">Tasks</button>
         <button class="tab-btn" data-tab="withdraw" type="button">Withdraw</button>
         <button class="tab-btn" data-tab="referral" type="button">Referral</button>
       </div>
-
       <div id="tab-tasks" class="tab-panel active">
         <div class="task-stage">
-          <div style="font-weight:700;font-size:15.5px;color:#362547;" id="taskTitle">Daily Task (5 Seconds)</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:3px;" id="taskSubText">Tasks reset every night at 12:00 AM</div>
-          <div class="task-bar-wrap">
-            <div class="task-bar-fill" id="taskBarFill"></div>
-          </div>
+          <div style="font-weight:700;font-size:15.5px;color:#362547;">Daily Task (5 Seconds)</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">Tasks reset every night at 12:00 AM</div>
+          <div class="task-bar-wrap"><div class="task-bar-fill" id="taskBarFill"></div></div>
           <div class="ring-wrap">
             <svg viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="50" fill="none" stroke="#f0d9e6" stroke-width="10" />
-              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="10"
-                stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" />
+              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="10" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" />
             </svg>
-            <div class="ring-text">
-              <span id="taskTimerText">5.0s</span>
-              <span class="ring-sub">Timer</span>
-            </div>
+            <div class="ring-text"><span id="taskTimerText">5.0s</span><span class="ring-sub">Timer</span></div>
           </div>
           <button class="btn btn-primary" style="max-width:250px;" id="startTaskBtn" type="button">Start 5s Task</button>
           <div id="taskNotice" class="notice"></div>
         </div>
       </div>
-
       <div id="tab-withdraw" class="tab-panel">
         <form id="withdrawForm">
           <div class="grid-2">
-            <div class="field">
-              <label for="wdMethod">Method</label>
-              <select id="wdMethod">
-                <option value="JazzCash">JazzCash</option>
-                <option value="Easypaisa">Easypaisa</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="wdAmount">Amount (PKR)</label>
-              <input id="wdAmount" type="number" required placeholder="Enter amount" />
-            </div>
+            <div class="field"><label for="wdMethod">Method</label><select id="wdMethod"><option value="JazzCash">JazzCash</option><option value="Easypaisa">Easypaisa</option></select></div>
+            <div class="field"><label for="wdAmount">Amount (PKR)</label><input id="wdAmount" type="number" required placeholder="Enter amount" /></div>
           </div>
           <div class="grid-2">
-            <div class="field">
-              <label for="wdName">Account Holder Name</label>
-              <input id="wdName" type="text" required placeholder="Account title" />
-            </div>
-            <div class="field">
-              <label for="wdNumber">Account Number</label>
-              <input id="wdNumber" type="tel" required placeholder="03XXXXXXXXX" />
-            </div>
+            <div class="field"><label for="wdName">Account Holder Name</label><input id="wdName" type="text" required placeholder="Account title" /></div>
+            <div class="field"><label for="wdNumber">Account Number</label><input id="wdNumber" type="tel" required placeholder="03XXXXXXXXX" /></div>
           </div>
           <button class="btn btn-primary" type="submit">Request Withdrawal</button>
         </form>
         <div id="wdNotice" class="notice"></div>
-        <div class="wd-summary-banner" id="approvedWithdrawBox">
-          <div>
-            <div class="wd-summary-label">Approved Withdrawals Total</div>
-            <div class="wd-summary-val" id="approvedWithdrawTotal">PKR 0</div>
-          </div>
-          <span class="badge approved">Verified</span>
-        </div>
+        <div class="wd-summary-banner"><div><div class="wd-summary-label">Approved Withdrawals Total</div><div class="wd-summary-val" id="approvedWithdrawTotal">PKR 0</div></div><span class="badge approved">Verified</span></div>
         <div id="wdDailyLog"></div>
         <div id="wdHistory"></div>
       </div>
-
       <div id="tab-referral" class="tab-panel">
         <p class="sub" style="margin-bottom:8px;">Your unique referral link:</p>
-        <div class="ref-box">
-          <input id="refLinkInput" type="text" readonly />
-          <button class="btn btn-ghost" style="width:auto;padding:0 16px;" id="copyRefBtn" type="button">Copy</button>
-        </div>
+        <div class="ref-box"><input id="refLinkInput" type="text" readonly /><button class="btn btn-ghost" style="width:auto;padding:0 16px;" id="copyRefBtn" type="button">Copy</button></div>
         <div id="refNotice" class="notice"></div>
         <div id="refList"></div>
       </div>
@@ -610,79 +296,41 @@
     const SUPABASE_URL = "https://odvpjvlbbvpcxrzppoyi.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_i3tjPh0Iu4bJ899AlB5KHQ_DQMxIaqQ";
     const COMMUNITY_URL = "https://chat.whatsapp.com/FGBFyDmo5Z5600Dq5M3Hbe";
-
     const PLANS = [
       { id: "silver", name: "Silver", price: 500, tasks: 1, daily: 150, refBonus: 150, welcomeBonus: 45 },
       { id: "gold", name: "Gold", price: 800, tasks: 2, daily: 400, refBonus: 250, welcomeBonus: 60 },
       { id: "diamond", name: "Diamond", price: 1300, tasks: 4, daily: 600, refBonus: 300, welcomeBonus: 80 },
       { id: "platinum", name: "Platinum", price: 1800, tasks: 6, daily: 1100, refBonus: 500, welcomeBonus: 100 }
     ];
-
-    const TASK_REWARD_PER_TASK = 5;
-    const MIN_WITHDRAW = 200;
-
+    const TASK_REWARD_PER_TASK = 5, MIN_WITHDRAW = 200, CIRCLE_LEN = 314.16, PENDING_DURATION_MS = 60 * 60 * 1000;
     const FEEDBACKS = [
       { quote: "Without referral bhi buhat acha kama rahi hoon Rose Pay se.", author: "Sana Noor" },
       { quote: "Rose Pay se rozana ka buhat acha kama rahi hoon.", author: "Ayesha Tariq" },
       { quote: "Alhamdulillah is website se buhat achi earning hoti hai.", author: "Bilal Ahmed" },
       { quote: "Tasks aur withdrawals ka process bilkul clear aur fast hai.", author: "Usman Khalid" }
     ];
-
-    const SESSION_KEY = "rosepay_active_email_v1";
-    const CACHE_KEY = "rosepay_state_cache_v1";
-    const CIRCLE_LEN = 314.16;
-    const PENDING_DURATION_MS = 60 * 60 * 1000;
-
+    const SESSION_KEY = "rosepay_active_email_v1", CACHE_KEY = "rosepay_state_cache_v1";
     const getActiveEmail = () => (localStorage.getItem(SESSION_KEY) || "").toLowerCase();
-    const setActiveEmail = (email) => email ? localStorage.setItem(SESSION_KEY, email.toLowerCase()) : localStorage.removeItem(SESSION_KEY);
+    const setActiveEmail = (e) => e ? localStorage.setItem(SESSION_KEY, e.toLowerCase()) : localStorage.removeItem(SESSION_KEY);
     const pendingRef = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase();
-
-    function saveStateCache(user, dep) {
-      if (!user || !user.email) return;
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ user, dep: dep || null, ts: Date.now() }));
-      } catch (_) {}
-    }
-    function loadStateCache() {
-      try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) { return null; }
-    }
-
+    const saveStateCache = (user, dep) => { if (user && user.email) try { localStorage.setItem(CACHE_KEY, JSON.stringify({ user, dep: dep || null })); } catch (_) {} };
+    const loadStateCache = () => { try { const r = localStorage.getItem(CACHE_KEY); return r ? JSON.parse(r) : null; } catch (_) { return null; } };
     document.getElementById("communityLinkBtn").href = COMMUNITY_URL;
 
-    let currentUser = null;
-    let taskRunning = false;
-    let pendingTimerInterval = null;
-    let proofDataUrl = "";
-    let proofFileName = "";
-
+    let currentUser = null, taskRunning = false, pendingTimerInterval = null, proofDataUrl = "", proofFileName = "";
     async function sb(path, { method = "GET", body = null, prefer = "return=representation" } = {}) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-        method,
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: prefer
-        },
+        method, headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: prefer },
         body: body ? JSON.stringify(body) : null
       });
       if (!res.ok) throw new Error(await res.text());
-      const text = await res.text();
-      return text ? JSON.parse(text) : null;
+      const t = await res.text(); return t ? JSON.parse(t) : null;
     }
-
     const screens = {
-      register: document.getElementById("screen-register"),
-      login: document.getElementById("screen-login"),
-      plans: document.getElementById("screen-plans"),
-      deposit: document.getElementById("screen-deposit"),
-      pending: document.getElementById("screen-pending"),
-      dashboard: document.getElementById("screen-dashboard")
+      register: document.getElementById("screen-register"), login: document.getElementById("screen-login"),
+      plans: document.getElementById("screen-plans"), deposit: document.getElementById("screen-deposit"),
+      pending: document.getElementById("screen-pending"), dashboard: document.getElementById("screen-dashboard")
     };
-
     function showScreen(name, pillText) {
       Object.values(screens).forEach((s) => s.classList.remove("active"));
       screens[name].classList.add("active");
@@ -690,689 +338,194 @@
       if (name !== "pending") stopPendingTimer();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    function showNotice(el, msg, type = "err") {
-      el.textContent = msg;
-      el.className = `notice show ${type}`;
-    }
-
+    function showNotice(el, msg, type = "err") { el.textContent = msg; el.className = `notice show ${type}`; }
     let fbIndex = 0;
-    const fbToast = document.getElementById("feedbackToast");
-    const fbInner = document.getElementById("feedbackInner");
-    const fbQuote = document.getElementById("feedbackQuote");
-    const fbAuthor = document.getElementById("feedbackAuthor");
-    function renderFeedback() {
-      fbInner.classList.add("swap");
-      setTimeout(() => {
-        const item = FEEDBACKS[fbIndex % FEEDBACKS.length];
-        fbAuthor.textContent = item.author;
-        fbQuote.textContent = `"${item.quote}"`;
-        fbIndex += 1;
-        fbInner.classList.remove("swap");
-      }, 200);
-    }
-    renderFeedback();
-    setInterval(renderFeedback, 4200);
-    document.getElementById("feedbackCloseBtn").addEventListener("click", () => {
-      fbToast.style.display = "none";
-    });
-
-    document.querySelectorAll(".eye-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.target);
-        const isPass = input.type === "password";
-        input.type = isPass ? "text" : "password";
-        btn.textContent = isPass ? "HIDE" : "SHOW";
-      });
-    });
-
+    const renderFeedback = () => {
+      const inner = document.getElementById("feedbackInner"); inner.classList.add("swap");
+      setTimeout(() => { const it = FEEDBACKS[fbIndex % FEEDBACKS.length]; document.getElementById("feedbackAuthor").textContent = it.author; document.getElementById("feedbackQuote").textContent = `"${it.quote}"`; fbIndex += 1; inner.classList.remove("swap"); }, 200);
+    };
+    renderFeedback(); setInterval(renderFeedback, 4200);
+    document.getElementById("feedbackCloseBtn").addEventListener("click", () => { document.getElementById("feedbackToast").style.display = "none"; });
+    document.querySelectorAll(".eye-btn").forEach((btn) => btn.addEventListener("click", () => { const i = document.getElementById(btn.dataset.target); const p = i.type === "password"; i.type = p ? "text" : "password"; btn.textContent = p ? "HIDE" : "SHOW"; }));
     const plansGrid = document.getElementById("plansGrid");
     PLANS.forEach((plan) => {
-      const el = document.createElement("div");
-      el.className = "plan-card";
-      el.innerHTML = `
-        <div>
-          <div style="font-weight:700;font-size:16px;">${plan.name}</div>
-          <div class="plan-price">PKR ${plan.price}</div>
-          <ul class="plan-list" style="margin-top:8px;">
-            <li>Daily Tasks: ${plan.tasks} tasks</li>
-            <li>Daily Earning: PKR ${plan.daily}</li>
-          </ul>
-        </div>
-        <button class="btn btn-primary" type="button">Select ${plan.name}</button>
-      `;
+      const el = document.createElement("div"); el.className = "plan-card";
+      el.innerHTML = `<div><div style="font-weight:700;font-size:16px;">${plan.name}</div><div class="plan-price">PKR ${plan.price}</div><ul class="plan-list" style="margin-top:8px;"><li>Daily Tasks: ${plan.tasks} tasks</li><li>Daily Earning: PKR ${plan.daily}</li></ul></div><button class="btn btn-primary" type="button">Select ${plan.name}</button>`;
       el.querySelector("button").addEventListener("click", async () => {
-        try {
-          currentUser.selected_plan_id = plan.id;
-          await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
-            method: "PATCH",
-            body: { selected_plan_id: plan.id, updated_at: new Date().toISOString() }
-          });
-          saveStateCache(currentUser, null);
-          openDeposit();
-        } catch (err) {
-          alert(`Supabase error: ${err.message}`);
-        }
+        try { currentUser.selected_plan_id = plan.id; await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { selected_plan_id: plan.id, updated_at: new Date().toISOString() } }); saveStateCache(currentUser, null); openDeposit(); } catch (err) { alert(`Supabase error: ${err.message}`); }
       });
       plansGrid.appendChild(el);
     });
     document.getElementById("registerForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const notice = document.getElementById("regNotice");
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const refCode = "RP" + Math.random().toString(36).substring(2, 7).toUpperCase();
-
-      const payload = {
-        email,
-        name: document.getElementById("regName").value.trim(),
-        phone: document.getElementById("regPhone").value.trim(),
-        password: document.getElementById("regPassword").value,
-        ref_code: refCode,
-        referred_by: pendingRef || null,
-        account_status: "Pending",
-        wallet: 0,
-        tasks_done_today: 0
-      };
-
+      e.preventDefault(); const notice = document.getElementById("regNotice"); const email = document.getElementById("regEmail").value.trim().toLowerCase();
       try {
-        const existing = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=email`);
-        if (existing && existing.length) {
-          showNotice(notice, "Account already exists. Please sign in.", "warn");
-          return;
-        }
-        const [created] = await sb("profiles", { method: "POST", body: payload });
-        if (pendingRef) {
-          const referrers = await sb(`profiles?ref_code=eq.${encodeURIComponent(pendingRef)}&select=email`);
-          if (referrers && referrers.length) {
-            await sb("referral_logs", {
-              method: "POST",
-              body: { referrer_email: referrers[0].email, referred_email: email, bonus_amount: 0, status: "Pending" }
-            });
-          }
-        }
-        currentUser = created;
-        setActiveEmail(email);
-        saveStateCache(currentUser, null);
-        showScreen("plans", "Select Plan");
-      } catch (err) {
-        showNotice(notice, `Supabase error: ${err.message}`, "err");
-      }
+        const ex = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=email`);
+        if (ex && ex.length) { showNotice(notice, "Account already exists. Please sign in.", "warn"); return; }
+        const [created] = await sb("profiles", { method: "POST", body: { email, name: document.getElementById("regName").value.trim(), phone: document.getElementById("regPhone").value.trim(), password: document.getElementById("regPassword").value, ref_code: "RP" + Math.random().toString(36).substring(2, 7).toUpperCase(), referred_by: pendingRef || null, account_status: "Pending", wallet: 0, tasks_done_today: 0 } });
+        if (pendingRef) { const refs = await sb(`profiles?ref_code=eq.${encodeURIComponent(pendingRef)}&select=email`); if (refs && refs.length) await sb("referral_logs", { method: "POST", body: { referrer_email: refs[0].email, referred_email: email, bonus_amount: 0, status: "Pending" } }); }
+        currentUser = created; setActiveEmail(email); saveStateCache(currentUser, null); showScreen("plans", "Select Plan");
+      } catch (err) { showNotice(notice, `Supabase error: ${err.message}`, "err"); }
     });
-
-    document.getElementById("goLoginBtn").addEventListener("click", () => {
-      document.getElementById("loginNotice").className = "notice";
-      showScreen("login", "Sign In");
-    });
-    document.getElementById("backRegisterBtn").addEventListener("click", () => {
-      showScreen("register", "Registration");
-    });
-
+    document.getElementById("goLoginBtn").addEventListener("click", () => { document.getElementById("loginNotice").className = "notice"; showScreen("login", "Sign In"); });
+    document.getElementById("backRegisterBtn").addEventListener("click", () => showScreen("register", "Registration"));
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const notice = document.getElementById("loginNotice");
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("loginPassword").value;
-
+      e.preventDefault(); const notice = document.getElementById("loginNotice"); const email = document.getElementById("loginEmail").value.trim().toLowerCase(); const pass = document.getElementById("loginPassword").value;
       try {
-        const rows = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=*`);
-        const found = rows && rows[0];
-        if (!found || found.password !== pass) {
-          showNotice(notice, "No details found. Please register first or check email and password.", "err");
-          return;
-        }
-        currentUser = found;
-        setActiveEmail(email);
-        await routeUser();
-      } catch (err) {
-        showNotice(notice, `Supabase error: ${err.message}`, "err");
-      }
+        const rows = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=*`); const found = rows && rows[0];
+        if (!found || found.password !== pass) { showNotice(notice, "No details found. Please register first or check email and password.", "err"); return; }
+        currentUser = found; setActiveEmail(email); await routeUser();
+      } catch (err) { showNotice(notice, `Supabase error: ${err.message}`, "err"); }
     });
-
     document.getElementById("paymentProof").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      const notice = document.getElementById("depositNotice");
-      notice.className = "notice";
-      if (!file) {
-        proofDataUrl = "";
-        proofFileName = "";
-        document.getElementById("proofPreview").classList.remove("show");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        proofDataUrl = String(reader.result || "");
-        proofFileName = file.name;
-        document.getElementById("proofThumb").src = proofDataUrl;
-        document.getElementById("proofName").textContent = proofFileName;
-        document.getElementById("proofPreview").classList.add("show");
-      };
-      reader.readAsDataURL(file);
+      const file = e.target.files && e.target.files[0]; document.getElementById("depositNotice").className = "notice";
+      if (!file) { proofDataUrl = ""; proofFileName = ""; document.getElementById("proofPreview").classList.remove("show"); return; }
+      const r = new FileReader(); r.onload = () => { proofDataUrl = String(r.result || ""); proofFileName = file.name; document.getElementById("proofThumb").src = proofDataUrl; document.getElementById("proofName").textContent = proofFileName; document.getElementById("proofPreview").classList.add("show"); }; r.readAsDataURL(file);
     });
-
-    async function fetchLatestDeposit() {
-      const rows = await sb(
-        `requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.DEPOSIT&order=id.desc&limit=1`
-      );
-      return (rows && rows[0]) || null;
-    }
-
+    const fetchLatestDeposit = async () => { const rows = await sb(`requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.DEPOSIT&order=id.desc&limit=1`); return (rows && rows[0]) || null; };
     async function creditReferralBonusIfEligible(planId) {
-      if (!currentUser.referred_by) return;
-      const plan = PLANS.find((p) => p.id === planId);
-      const bonus = plan ? plan.refBonus : 0;
-      if (!bonus) return;
-
-      const bonusKey = `rosepay_refbonus_done_${(currentUser.email || "").toLowerCase()}`;
-      if (localStorage.getItem(bonusKey)) return;
-
+      if (!currentUser.referred_by) return; const plan = PLANS.find((p) => p.id === planId); const bonus = plan ? plan.refBonus : 0; if (!bonus) return;
+      const key = `rosepay_refbonus_done_${(currentUser.email || "").toLowerCase()}`; if (localStorage.getItem(key)) return;
       try {
-        const logs = await sb(
-          `referral_logs?referred_email=eq.${encodeURIComponent(currentUser.email)}&order=id.desc&limit=1`
-        );
-        const logRow = logs && logs[0];
-        if (!logRow || logRow.status === "Approved") {
-          localStorage.setItem(bonusKey, "1");
-          return;
-        }
-        const refRows = await sb(
-          `profiles?email=eq.${encodeURIComponent(logRow.referrer_email)}&select=email,wallet`
-        );
-        const refUser = refRows && refRows[0];
-        if (!refUser) return;
-
-        await sb(`profiles?email=eq.${encodeURIComponent(refUser.email)}`, {
-          method: "PATCH",
-          body: { wallet: (Number(refUser.wallet) || 0) + bonus, updated_at: new Date().toISOString() }
-        });
-        await sb(`referral_logs?id=eq.${encodeURIComponent(logRow.id)}`, {
-          method: "PATCH",
-          body: { bonus_amount: bonus, status: "Approved" }
-        });
-        localStorage.setItem(bonusKey, "1");
+        const logs = await sb(`referral_logs?referred_email=eq.${encodeURIComponent(currentUser.email)}&order=id.desc&limit=1`); const logRow = logs && logs[0];
+        if (!logRow || logRow.status === "Approved") { localStorage.setItem(key, "1"); return; }
+        const refRows = await sb(`profiles?email=eq.${encodeURIComponent(logRow.referrer_email)}&select=email,wallet`); const refUser = refRows && refRows[0]; if (!refUser) return;
+        await sb(`profiles?email=eq.${encodeURIComponent(refUser.email)}`, { method: "PATCH", body: { wallet: (Number(refUser.wallet) || 0) + bonus, updated_at: new Date().toISOString() } });
+        await sb(`referral_logs?id=eq.${encodeURIComponent(logRow.id)}`, { method: "PATCH", body: { bonus_amount: bonus, status: "Approved" } });
+        localStorage.setItem(key, "1");
       } catch (_) {}
     }
-
     async function applyPlanWelcomeBonusIfEligible(planId) {
-      const plan = PLANS.find((p) => p.id === planId);
-      if (!plan || !plan.welcomeBonus) return;
-      const key = `rosepay_welcome_${(currentUser.email || "").toLowerCase()}_${plan.id}`;
-      if (localStorage.getItem(key)) return;
-
+      const plan = PLANS.find((p) => p.id === planId); if (!plan || !plan.welcomeBonus) return;
+      const key = `rosepay_welcome_${(currentUser.email || "").toLowerCase()}_${plan.id}`; if (localStorage.getItem(key)) return;
       const nextWallet = (Number(currentUser.wallet) || 0) + plan.welcomeBonus;
-      try {
-        const rows = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
-          method: "PATCH",
-          body: { wallet: nextWallet, updated_at: new Date().toISOString() }
-        });
-        currentUser = (rows && rows[0]) || { ...currentUser, wallet: nextWallet };
-      } catch (_) {
-        currentUser.wallet = nextWallet;
-      }
+      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { wallet: nextWallet, updated_at: new Date().toISOString() } }); currentUser = (rows && rows[0]) || { ...currentUser, wallet: nextWallet }; } catch (_) { currentUser.wallet = nextWallet; }
       localStorage.setItem(key, "1");
     }
-
     async function routeUser() {
       if (!currentUser) return showScreen("register", "Registration");
-      const fresh = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}&select=*`);
-      if (fresh && fresh[0]) currentUser = fresh[0];
-
-      if (currentUser.account_status === "Suspended") {
-        saveStateCache(currentUser, null);
-        showScreen("login", "Suspended");
-        showNotice(document.getElementById("loginNotice"), "Account suspended. Contact admin.", "err");
-        return;
-      }
-
+      const fresh = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}&select=*`); if (fresh && fresh[0]) currentUser = fresh[0];
+      if (currentUser.account_status === "Suspended") { saveStateCache(currentUser, null); showScreen("login", "Suspended"); showNotice(document.getElementById("loginNotice"), "Account suspended. Contact admin.", "err"); return; }
       const planId = currentUser.active_plan_id || currentUser.selected_plan_id;
-      if (currentUser.account_status === "Approved" && planId) {
-        currentUser.active_plan_id = planId;
-        await creditReferralBonusIfEligible(planId);
-        saveStateCache(currentUser, null);
-        return openDashboard();
-      }
-
+      if (currentUser.account_status === "Approved" && planId) { currentUser.active_plan_id = planId; await creditReferralBonusIfEligible(planId); saveStateCache(currentUser, null); return openDashboard(); }
       const dep = await fetchLatestDeposit();
-      if (dep && dep.status === "Approved" && planId) {
-        currentUser.active_plan_id = planId;
-        await creditReferralBonusIfEligible(planId);
-        saveStateCache(currentUser, dep);
-        return openDashboard();
-      }
-      if (dep && dep.status === "Pending") {
-        saveStateCache(currentUser, dep);
-        return openPending(dep);
-      }
+      if (dep && dep.status === "Approved" && planId) { currentUser.active_plan_id = planId; await creditReferralBonusIfEligible(planId); saveStateCache(currentUser, dep); return openDashboard(); }
+      if (dep && dep.status === "Pending") { saveStateCache(currentUser, dep); return openPending(dep); }
       saveStateCache(currentUser, null);
-      if (currentUser.selected_plan_id) return openDeposit();
-      return showScreen("plans", "Select Plan");
+      return currentUser.selected_plan_id ? openDeposit() : showScreen("plans", "Select Plan");
     }
-
-    function openDeposit() {
-      const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0];
-      document.getElementById("depositPlanText").textContent = `${plan.name} Plan — PKR ${plan.price}`;
-      document.getElementById("depositAmountText").textContent = `PKR ${plan.price}`;
-      showScreen("deposit", "JazzCash Deposit");
-    }
-
+    function openDeposit() { const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0]; document.getElementById("depositPlanText").textContent = `${plan.name} Plan — PKR ${plan.price}`; document.getElementById("depositAmountText").textContent = `PKR ${plan.price}`; showScreen("deposit", "JazzCash Deposit"); }
     document.getElementById("backPlansBtn").addEventListener("click", () => showScreen("plans", "Select Plan"));
-
     document.getElementById("depositForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const notice = document.getElementById("depositNotice");
-      const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0];
-      const sender = document.getElementById("senderNumber").value.trim();
-
-      if (!proofDataUrl) {
-        showNotice(notice, "Payment wala screenshot attach karein.", "err");
-        return;
-      }
-
+      e.preventDefault(); const notice = document.getElementById("depositNotice"); const plan = PLANS.find((p) => p.id === currentUser.selected_plan_id) || PLANS[0];
+      if (!proofDataUrl) { showNotice(notice, "Payment wala screenshot attach karein.", "err"); return; }
       try {
-        const [reqRow] = await sb("requests", {
-          method: "POST",
-          body: {
-            user_email: currentUser.email,
-            request_type: "DEPOSIT",
-            plan_id: plan.id,
-            plan_name: plan.name,
-            amount: plan.price,
-            method: "JazzCash",
-            account_title: "Najma Bibi",
-            account_number: sender,
-            trx_id: proofFileName || "SCREENSHOT",
-            proof_image: proofDataUrl,
-            status: "Pending"
-          }
-        });
-        saveStateCache(currentUser, reqRow);
-        openPending(reqRow);
-      } catch (err) {
-        showNotice(notice, `Deposit error: ${err.message}`, "err");
-      }
+        const [reqRow] = await sb("requests", { method: "POST", body: { user_email: currentUser.email, request_type: "DEPOSIT", plan_id: plan.id, plan_name: plan.name, amount: plan.price, method: "JazzCash", account_title: "Najma Bibi", account_number: document.getElementById("senderNumber").value.trim(), trx_id: proofFileName || "SCREENSHOT", proof_image: proofDataUrl, status: "Pending" } });
+        saveStateCache(currentUser, reqRow); openPending(reqRow);
+      } catch (err) { showNotice(notice, `Deposit error: ${err.message}`, "err"); }
     });
-    function stopPendingTimer() {
-      if (pendingTimerInterval) {
-        clearInterval(pendingTimerInterval);
-        pendingTimerInterval = null;
-      }
-    }
-
+    function stopPendingTimer() { if (pendingTimerInterval) { clearInterval(pendingTimerInterval); pendingTimerInterval = null; } }
     function startPendingTimer(dep) {
       stopPendingTimer();
       const key = `rosepay_pending_end_${(currentUser.email || "").toLowerCase()}_${dep.id || dep.trx_id || "latest"}`;
       let endTime = Number(localStorage.getItem(key) || 0);
-      if (!endTime || endTime <= Date.now()) {
-        endTime = Date.now() + PENDING_DURATION_MS;
-        localStorage.setItem(key, String(endTime));
-      }
-
-      const clockEl = document.getElementById("pendingCountdown");
-      const circleEl = document.getElementById("pendingCircle");
-      const noteEl = document.getElementById("pendingTimerNote");
-
+      if (!endTime || endTime <= Date.now()) { endTime = Date.now() + PENDING_DURATION_MS; localStorage.setItem(key, String(endTime)); }
+      const clockEl = document.getElementById("pendingCountdown"), circleEl = document.getElementById("pendingCircle"), noteEl = document.getElementById("pendingTimerNote");
       const update = () => {
-        const left = Math.max(0, endTime - Date.now());
-        const totalSec = Math.floor(left / 1000);
-        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-        const s = String(totalSec % 60).padStart(2, "0");
-        clockEl.textContent = `${h}:${m}:${s}`;
-        const ratio = left / PENDING_DURATION_MS;
-        circleEl.style.strokeDashoffset = (CIRCLE_LEN * (1 - ratio)).toFixed(2);
-        noteEl.textContent = left > 0
-          ? "Wait for countdown — approval check stays ready."
-          : "Countdown finished — tap Check Approval Status.";
+        const left = Math.max(0, endTime - Date.now()), totalSec = Math.floor(left / 1000);
+        clockEl.textContent = `${String(Math.floor(totalSec / 3600)).padStart(2, "0")}:${String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0")}:${String(totalSec % 60).padStart(2, "0")}`;
+        circleEl.style.strokeDashoffset = (CIRCLE_LEN * (1 - left / PENDING_DURATION_MS)).toFixed(2);
+        noteEl.textContent = left > 0 ? "Wait for countdown — approval check stays ready." : "Countdown finished — tap Check Approval Status.";
       };
-
-      update();
-      pendingTimerInterval = setInterval(update, 1000);
+      update(); pendingTimerInterval = setInterval(update, 1000);
     }
-
-    function openPending(dep) {
-      const d = dep || {};
-      document.getElementById("pendingPlan").textContent = `${d.plan_name || "-"} (PKR ${d.amount || 0})`;
-      document.getElementById("pendingProofName").textContent = d.trx_id || "Attached";
-      document.getElementById("pendingSender").textContent = d.account_number || "-";
-      document.getElementById("pendingNotice").className = "notice";
-      showScreen("pending", "Pending Approval");
-      startPendingTimer(d);
-    }
-
-    document.getElementById("refreshApprovalBtn").addEventListener("click", async () => {
-      const notice = document.getElementById("pendingNotice");
-      try {
-        await routeUser();
-        if (screens.pending.classList.contains("active")) {
-          showNotice(notice, "Wait for countdown — account is still pending approval.", "warn");
-        }
-      } catch (err) {
-        showNotice(notice, `Check error: ${err.message}`, "err");
-      }
-    });
-
-    function getLocalMidnightKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
+    function openPending(dep) { const d = dep || {}; document.getElementById("pendingPlan").textContent = `${d.plan_name || "-"} (PKR ${d.amount || 0})`; document.getElementById("pendingNotice").className = "notice"; showScreen("pending", "Pending Approval"); startPendingTimer(d); }
+    document.getElementById("refreshApprovalBtn").addEventListener("click", async () => { const notice = document.getElementById("pendingNotice"); try { await routeUser(); if (screens.pending.classList.contains("active")) showNotice(notice, "Wait for countdown — account is still pending approval.", "warn"); } catch (err) { showNotice(notice, `Check error: ${err.message}`, "err"); } });
+    const getLocalMidnightKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
     async function checkMidnightTaskReset() {
-      const todayKey = getLocalMidnightKey();
-      const storeKey = `rosepay_day_${(currentUser.email || "").toLowerCase()}`;
-      const savedDay = localStorage.getItem(storeKey);
-      if (savedDay && savedDay !== todayKey && (currentUser.tasks_done_today || 0) > 0) {
-        try {
-          const rows = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
-            method: "PATCH",
-            body: { tasks_done_today: 0, updated_at: new Date().toISOString() }
-          });
-          currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: 0 };
-        } catch (_) {}
+      const todayKey = getLocalMidnightKey(), storeKey = `rosepay_day_${(currentUser.email || "").toLowerCase()}`;
+      if (localStorage.getItem(storeKey) && localStorage.getItem(storeKey) !== todayKey && (currentUser.tasks_done_today || 0) > 0) {
+        try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { tasks_done_today: 0, updated_at: new Date().toISOString() } }); currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: 0 }; } catch (_) {}
       }
       localStorage.setItem(storeKey, todayKey);
     }
-
-    function updateTaskProgressBar(done, total) {
-      const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
-      document.getElementById("taskBarFill").style.width = `${pct}%`;
-    }
-
-    function formatDateTime(val) {
-      const d = val ? new Date(val) : new Date();
-      if (Number.isNaN(d.getTime())) return "Just now";
-      return d.toLocaleString("en-PK", {
-        day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      });
-    }
-
-    function maskEmail(email) {
-      const s = String(email || "");
-      const [user, dom] = s.split("@");
-      if (!user || !dom) return s || "-";
-      const first = user.slice(0, 2);
-      const last = user.slice(-2);
-      return `${first}***${last}@${dom}`;
-    }
-
+    const updateTaskProgressBar = (done, total) => { document.getElementById("taskBarFill").style.width = `${total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0}%`; };
+    const formatDateTime = (val) => { const d = val ? new Date(val) : new Date(); return Number.isNaN(d.getTime()) ? "Just now" : d.toLocaleString("en-PK", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
+    const maskEmail = (email) => { const [u, dom] = String(email || "").split("@"); return (!u || !dom) ? (email || "-") : `${u.slice(0, 2)}***${u.slice(-2)}@${dom}`; };
     async function renderReferrals() {
-      const box = document.getElementById("refList");
-      const refCode = currentUser.ref_code || "";
-      if (!refCode) {
-        box.innerHTML = "";
-        return;
-      }
+      const box = document.getElementById("refList"); if (!currentUser.ref_code) { box.innerHTML = ""; return; }
       try {
-        const invited = await sb(
-          `profiles?referred_by=eq.${encodeURIComponent(refCode)}&select=name,email,active_plan_id,selected_plan_id,created_at&order=created_at.desc`
-        );
-        if (!invited || !invited.length) {
-          box.innerHTML = `<div class="history-meta" style="margin-top:10px;">Abhi tak koi referral join nahi hua.</div>`;
-          return;
-        }
-        box.innerHTML = invited.map((u) => {
-          const pid = u.active_plan_id || u.selected_plan_id || "silver";
-          const pl = PLANS.find((p) => p.id === pid) || PLANS[0];
-          return `
-            <div class="ref-item">
-              <div>
-                <strong>${u.name || "User"}</strong> — PKR ${pl.price} (${pl.name})<br />
-                <span class="history-meta">${maskEmail(u.email)}</span>
-              </div>
-              <span class="history-meta">${formatDateTime(u.created_at)}</span>
-            </div>
-          `;
-        }).join("");
-      } catch (_) {
-        box.innerHTML = "";
-      }
+        const invited = await sb(`profiles?referred_by=eq.${encodeURIComponent(currentUser.ref_code)}&select=name,email,active_plan_id,selected_plan_id,created_at&order=created_at.desc`);
+        if (!invited || !invited.length) { box.innerHTML = `<div class="history-meta" style="margin-top:10px;">Abhi tak koi referral join nahi hua.</div>`; return; }
+        box.innerHTML = invited.map((u) => { const pl = PLANS.find((p) => p.id === (u.active_plan_id || u.selected_plan_id || "silver")) || PLANS[0]; return `<div class="ref-item"><div><strong>${u.name || "User"}</strong> — PKR ${pl.price} (${pl.name})<br /><span class="history-meta">${maskEmail(u.email)}</span></div><span class="history-meta">${formatDateTime(u.created_at)}</span></div>`; }).join("");
+      } catch (_) { box.innerHTML = ""; }
     }
-
     async function openDashboard() {
-      stopPendingTimer();
-      await checkMidnightTaskReset();
-      const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver";
-      await applyPlanWelcomeBonusIfEligible(planId);
-      const plan = PLANS.find((p) => p.id === planId) || PLANS[0];
-      const refCode = currentUser.ref_code || "RP00000";
-      document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`;
-      document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
-      document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
-      document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
+      stopPendingTimer(); await checkMidnightTaskReset(); const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver"; await applyPlanWelcomeBonusIfEligible(planId);
+      const plan = PLANS.find((p) => p.id === planId) || PLANS[0]; const refCode = currentUser.ref_code || "RP00000";
+      document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`; document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
+      document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`; document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
       document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${encodeURIComponent(refCode)}`;
-      updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks);
-      await renderWithdrawals();
-      await renderReferrals();
-      showScreen("dashboard", "Dashboard");
+      updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks); await renderWithdrawals(); await renderReferrals(); showScreen("dashboard", "Dashboard");
     }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
-    const taskCircle = document.getElementById("taskCircle");
-    const taskTimerText = document.getElementById("taskTimerText");
-    const startTaskBtn = document.getElementById("startTaskBtn");
-
-    startTaskBtn.addEventListener("click", () => {
-      if (taskRunning) return;
-      const plan = PLANS.find((p) => p.id === (currentUser.active_plan_id || currentUser.selected_plan_id)) || PLANS[0];
-      const notice = document.getElementById("taskNotice");
-
-      if (currentUser.tasks_done_today >= plan.tasks) {
-        showNotice(notice, "Today's tasks completed. New tasks unlock after 12:00 AM.", "ok");
-        return;
-      }
-
-      taskRunning = true;
-      startTaskBtn.disabled = true;
-      notice.className = "notice";
-
-      const duration = 5000;
-      const start = performance.now();
-      const reward = TASK_REWARD_PER_TASK;
-
-      function tick(now) {
-        const elapsed = Math.min(now - start, duration);
-        const progress = elapsed / duration;
-        taskCircle.style.strokeDashoffset = (CIRCLE_LEN * (1 - progress)).toFixed(2);
-        taskTimerText.textContent = `${Math.max(0, (duration - elapsed) / 1000).toFixed(1)}s`;
-
-        if (elapsed < duration) {
-          requestAnimationFrame(tick);
-        } else {
-          const nextTasks = currentUser.tasks_done_today + 1;
-          const nextWallet = (Number(currentUser.wallet) || 0) + reward;
-          const nowIso = new Date().toISOString();
-          localStorage.setItem(`rosepay_day_${(currentUser.email || "").toLowerCase()}`, getLocalMidnightKey());
-          sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
-            method: "PATCH",
-            body: { tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso }
-          }).then((rows) => {
-            currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso };
-            saveStateCache(currentUser, null);
-            document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
-            document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
-            updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks);
-            showNotice(notice, `Task completed. PKR ${reward} added to wallet.`, "ok");
-          }).catch((err) => {
-            showNotice(notice, `Sync error: ${err.message}`, "err");
-          }).finally(() => {
-            taskRunning = false;
-            startTaskBtn.disabled = false;
-            taskCircle.style.strokeDashoffset = CIRCLE_LEN;
-            taskTimerText.textContent = "5.0s";
-          });
-        }
-      }
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => { document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active")); document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active")); btn.classList.add("active"); document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active"); }));
+    let taskRunning2 = false;
+    document.getElementById("startTaskBtn").addEventListener("click", () => {
+      if (taskRunning || taskRunning2) return; const plan = PLANS.find((p) => p.id === (currentUser.active_plan_id || currentUser.selected_plan_id)) || PLANS[0]; const notice = document.getElementById("taskNotice");
+      if (currentUser.tasks_done_today >= plan.tasks) { showNotice(notice, "Today's tasks completed. New tasks unlock after 12:00 AM.", "ok"); return; }
+      taskRunning = taskRunning2 = true; const btn = document.getElementById("startTaskBtn"); btn.disabled = true; notice.className = "notice";
+      const duration = 5000, start = performance.now(), taskCircle = document.getElementById("taskCircle"), taskTimerText = document.getElementById("taskTimerText");
+      const tick = (now) => {
+        const el = Math.min(now - start, duration); taskCircle.style.strokeDashoffset = (CIRCLE_LEN * (1 - el / duration)).toFixed(2); taskTimerText.textContent = `${Math.max(0, (duration - el) / 1000).toFixed(1)}s`;
+        if (el < duration) return requestAnimationFrame(tick);
+        const nextTasks = currentUser.tasks_done_today + 1, nextWallet = (Number(currentUser.wallet) || 0) + TASK_REWARD_PER_TASK, nowIso = new Date().toISOString();
+        localStorage.setItem(`rosepay_day_${(currentUser.email || "").toLowerCase()}`, getLocalMidnightKey());
+        sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso } })
+          .then((rows) => { currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: nextTasks, wallet: nextWallet, updated_at: nowIso }; saveStateCache(currentUser, null); document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`; document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`; updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks); showNotice(notice, `Task completed. PKR ${TASK_REWARD_PER_TASK} added to wallet.`, "ok"); })
+          .catch((err) => showNotice(notice, `Sync error: ${err.message}`, "err"))
+          .finally(() => { taskRunning = taskRunning2 = false; btn.disabled = false; taskCircle.style.strokeDashoffset = CIRCLE_LEN; taskTimerText.textContent = "5.0s"; });
+      };
       requestAnimationFrame(tick);
     });
-
     document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const amount = Number(document.getElementById("wdAmount").value);
-      const notice = document.getElementById("wdNotice");
-
-      if (!amount || amount < MIN_WITHDRAW) {
-        showNotice(notice, "Withdrawal 200 se zyada hoga.", "err");
-        return;
-      }
-      if (amount > (Number(currentUser.wallet) || 0)) {
-        showNotice(notice, "Insufficient wallet balance.", "err");
-        return;
-      }
-
+      e.preventDefault(); const amount = Number(document.getElementById("wdAmount").value), notice = document.getElementById("wdNotice");
+      if (!amount || amount < MIN_WITHDRAW) { showNotice(notice, "Withdrawal 200 se zyada hoga.", "err"); return; }
+      if (amount > (Number(currentUser.wallet) || 0)) { showNotice(notice, "Insufficient wallet balance.", "err"); return; }
       try {
         const nextWallet = (Number(currentUser.wallet) || 0) - amount;
-        await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
-          method: "PATCH",
-          body: { wallet: nextWallet, updated_at: new Date().toISOString() }
-        });
-        const [createdWd] = await sb("requests", {
-          method: "POST",
-          body: {
-            user_email: currentUser.email,
-            request_type: "WITHDRAWAL",
-            amount,
-            method: document.getElementById("wdMethod").value,
-            account_title: document.getElementById("wdName").value.trim(),
-            account_number: document.getElementById("wdNumber").value.trim(),
-            status: "Pending"
-          }
-        });
-        if (createdWd && createdWd.id) {
-          localStorage.setItem(`rosepay_wd_time_${createdWd.id}`, new Date().toISOString());
-        }
-        currentUser.wallet = nextWallet;
-        saveStateCache(currentUser, null);
-        document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
-        e.target.reset();
-        await renderWithdrawals();
-        showNotice(notice, "Withdrawal request submitted. Status: Pending.", "warn");
-      } catch (err) {
-        showNotice(notice, `Withdraw error: ${err.message}`, "err");
-      }
+        await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, { method: "PATCH", body: { wallet: nextWallet, updated_at: new Date().toISOString() } });
+        const [createdWd] = await sb("requests", { method: "POST", body: { user_email: currentUser.email, request_type: "WITHDRAWAL", amount, method: document.getElementById("wdMethod").value, account_title: document.getElementById("wdName").value.trim(), account_number: document.getElementById("wdNumber").value.trim(), status: "Pending" } });
+        if (createdWd && createdWd.id) localStorage.setItem(`rosepay_wd_time_${createdWd.id}`, new Date().toISOString());
+        currentUser.wallet = nextWallet; saveStateCache(currentUser, null); document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`; e.target.reset(); await renderWithdrawals(); showNotice(notice, "Withdrawal request submitted. Status: Pending.", "warn");
+      } catch (err) { showNotice(notice, `Withdraw error: ${err.message}`, "err"); }
     });
-
     async function renderWithdrawals() {
-      const box = document.getElementById("wdHistory");
-      const dailyBox = document.getElementById("wdDailyLog");
-      const totalEl = document.getElementById("approvedWithdrawTotal");
-      const statEl = document.getElementById("totalWithdrawalStat");
-
-      const list = await sb(
-        `requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.WITHDRAWAL&order=id.desc`
-      );
-      if (!list || !list.length) {
-        totalEl.textContent = "PKR 0";
-        if (statEl) statEl.textContent = "PKR 0";
-        if (dailyBox) dailyBox.innerHTML = "";
-        box.innerHTML = "";
-        return;
-      }
-
-      const approvedTotal = list.reduce((sum, w) => {
-        const st = (w.status || "").toLowerCase();
-        return st === "approved" ? sum + (Number(w.amount) || 0) : sum;
-      }, 0);
-
-      const formattedTotal = `PKR ${approvedTotal.toLocaleString("en-US")}`;
-      totalEl.textContent = formattedTotal;
-      if (statEl) statEl.textContent = formattedTotal;
-
+      const box = document.getElementById("wdHistory"), dailyBox = document.getElementById("wdDailyLog"), totalEl = document.getElementById("approvedWithdrawTotal"), statEl = document.getElementById("totalWithdrawalStat");
+      const list = await sb(`requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.WITHDRAWAL&order=id.desc`);
+      if (!list || !list.length) { totalEl.textContent = "PKR 0"; statEl.textContent = "PKR 0"; dailyBox.innerHTML = ""; box.innerHTML = ""; return; }
+      const approvedTotal = list.reduce((sum, w) => (w.status || "").toLowerCase() === "approved" ? sum + (Number(w.amount) || 0) : sum, 0);
+      const formattedTotal = `PKR ${approvedTotal.toLocaleString("en-US")}`; totalEl.textContent = formattedTotal; statEl.textContent = formattedTotal;
       const byDate = {};
       list.forEach((w) => {
-        const st = (w.status || "Pending").toLowerCase();
-        if (st === "rejected") return;
-        const savedTime = w.id ? localStorage.getItem(`rosepay_wd_time_${w.id}`) : null;
-        const rawDate = w.reviewed_at || w.created_at || savedTime || new Date().toISOString();
-        const dt = new Date(rawDate);
-        const key = Number.isNaN(dt.getTime())
-          ? "Today"
-          : dt.toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" });
+        if ((w.status || "Pending").toLowerCase() === "rejected") return;
+        const dt = new Date(w.reviewed_at || w.created_at || (w.id && localStorage.getItem(`rosepay_wd_time_${w.id}`)) || Date.now());
+        const key = Number.isNaN(dt.getTime()) ? "Today" : dt.toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" });
         byDate[key] = (byDate[key] || 0) + (Number(w.amount) || 0);
       });
-
-      if (dailyBox) {
-        const entries = Object.entries(byDate);
-        dailyBox.innerHTML = entries.length
-          ? entries.map(([day, amt]) => `
-              <div class="history-item">
-                <div><strong>${day}</strong><div class="history-meta">Daily withdrawal total</div></div>
-                <strong>PKR ${amt.toLocaleString("en-US")}</strong>
-              </div>
-            `).join("")
-          : "";
-      }
-
-      box.innerHTML = list.map((w) => {
-        const st = (w.status || "Pending").toLowerCase();
-        const badgeClass = st === "approved" ? "approved" : st === "rejected" ? "rejected" : "pending";
-        const savedTime = w.id ? localStorage.getItem(`rosepay_wd_time_${w.id}`) : null;
-        const whenText = formatDateTime(w.reviewed_at || w.created_at || savedTime);
-        return `
-          <div class="history-item">
-            <div>
-              <strong>${w.method}</strong> — PKR ${w.amount}<br />
-              <span style="color:var(--muted);font-size:12px;">${w.account_title} (${w.account_number})</span>
-              <div class="history-meta">${whenText}</div>
-            </div>
-            <span class="badge ${badgeClass}">${w.status}</span>
-          </div>
-        `;
-      }).join("");
+      dailyBox.innerHTML = Object.entries(byDate).map(([day, amt]) => `<div class="history-item"><div><strong>${day}</strong><div class="history-meta">Daily withdrawal total</div></div><strong>PKR ${amt.toLocaleString("en-US")}</strong></div>`).join("");
+      box.innerHTML = list.map((w) => { const st = (w.status || "Pending").toLowerCase(); const badge = st === "approved" ? "approved" : st === "rejected" ? "rejected" : "pending"; return `<div class="history-item"><div><strong>${w.method}</strong> — PKR ${w.amount}<br /><span style="color:var(--muted);font-size:12px;">${w.account_title} (${w.account_number})</span><div class="history-meta">${formatDateTime(w.reviewed_at || w.created_at || (w.id && localStorage.getItem(`rosepay_wd_time_${w.id}`)))}</div></div><span class="badge ${badge}">${w.status}</span></div>`; }).join("");
     }
-
-    document.getElementById("copyRefBtn").addEventListener("click", async () => {
-      const input = document.getElementById("refLinkInput");
-      try { await navigator.clipboard.writeText(input.value); } catch (_) {}
-      showNotice(document.getElementById("refNotice"), "Referral link copied.", "ok");
-    });
-
-    function signOut() {
-      stopPendingTimer();
-      setActiveEmail("");
-      localStorage.removeItem(CACHE_KEY);
-      currentUser = null;
-      showScreen("register", "Registration");
-    }
-    ["plansSignOutBtn", "pendingSignOutBtn", "dashSignOutBtn"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", signOut);
-    });
-
+    document.getElementById("copyRefBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(document.getElementById("refLinkInput").value); } catch (_) {} showNotice(document.getElementById("refNotice"), "Referral link copied.", "ok"); });
+    function signOut() { stopPendingTimer(); setActiveEmail(""); localStorage.removeItem(CACHE_KEY); currentUser = null; showScreen("register", "Registration"); }
+    ["plansSignOutBtn", "pendingSignOutBtn", "dashSignOutBtn"].forEach((id) => document.getElementById(id).addEventListener("click", signOut));
     (async () => {
-      const savedEmail = getActiveEmail();
-      const cached = loadStateCache();
-      if (!savedEmail) {
-        showScreen("register", "Registration");
-        return;
-      }
+      const savedEmail = getActiveEmail(), cached = loadStateCache();
+      if (!savedEmail) return showScreen("register", "Registration");
       if (cached && cached.user && (cached.user.email || "").toLowerCase() === savedEmail) {
-        currentUser = cached.user;
-        const planId = currentUser.active_plan_id || currentUser.selected_plan_id;
-        if (currentUser.account_status === "Approved" && planId) {
-          showScreen("dashboard", "Dashboard");
-          const plan = PLANS.find((p) => p.id === planId) || PLANS[0];
-          document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name || ""}`;
-          document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
-          document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet || 0}`;
-          document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today || 0} / ${plan.tasks}`;
-        } else if (cached.dep && cached.dep.status === "Pending") {
-          openPending(cached.dep);
-        }
+        currentUser = cached.user; const planId = currentUser.active_plan_id || currentUser.selected_plan_id;
+        if (currentUser.account_status === "Approved" && planId) { const plan = PLANS.find((p) => p.id === planId) || PLANS[0]; showScreen("dashboard", "Dashboard"); document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name || ""}`; document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`; document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet || 0}`; document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today || 0} / ${plan.tasks}`; }
+        else if (cached.dep && cached.dep.status === "Pending") openPending(cached.dep);
       }
-      try {
-        const rows = await sb(`profiles?email=eq.${encodeURIComponent(savedEmail)}&select=*`);
-        if (rows && rows[0]) {
-          currentUser = rows[0];
-          await routeUser();
-          return;
-        }
-      } catch (_) {}
+      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(savedEmail)}&select=*`); if (rows && rows[0]) { currentUser = rows[0]; await routeUser(); return; } } catch (_) {}
       if (!currentUser) showScreen("register", "Registration");
     })();
   </script>
