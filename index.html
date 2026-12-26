@@ -248,7 +248,7 @@
     .stat-val { font-size: 21px; font-weight: 700; color: var(--rose-dark); margin-top: 4px; }
     .stat.highlight .stat-val { color: var(--success-ink); }
 
-    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--rose-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--rose-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
     .tab-btn { border: none; background: transparent; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 13.5px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
     .tab-btn.active { background: #fff; color: var(--purple-dark); box-shadow: 0 4px 12px rgba(224, 83, 139, 0.14); }
     .tab-panel { display: none; }
@@ -272,6 +272,7 @@
     .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 21px; color: var(--rose-dark); }
     .ring-sub { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
+    .ref-box { display: flex; gap: 8px; margin-top: 8px; }
     .history-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
@@ -460,6 +461,7 @@
       <div class="tabs">
         <button class="tab-btn active" data-tab="tasks" type="button">Tasks</button>
         <button class="tab-btn" data-tab="withdraw" type="button">Withdraw</button>
+        <button class="tab-btn" data-tab="referral" type="button">Referral</button>
       </div>
 
       <div id="tab-tasks" class="tab-panel active">
@@ -497,7 +499,7 @@
             </div>
             <div class="field">
               <label for="wdAmount">Amount (PKR)</label>
-              <input id="wdAmount" type="number" min="100" required placeholder="Enter amount" />
+              <input id="wdAmount" type="number" required placeholder="Enter amount" />
             </div>
           </div>
           <div class="grid-2">
@@ -515,6 +517,15 @@
         <div id="wdNotice" class="notice"></div>
         <div id="wdHistory"></div>
       </div>
+
+      <div id="tab-referral" class="tab-panel">
+        <p class="sub" style="margin-bottom:8px;">Your unique referral link:</p>
+        <div class="ref-box">
+          <input id="refLinkInput" type="text" readonly />
+          <button class="btn btn-ghost" style="width:auto;padding:0 16px;" id="copyRefBtn" type="button">Copy</button>
+        </div>
+        <div id="refNotice" class="notice"></div>
+      </div>
     </section>
   </main>
   <script>
@@ -523,11 +534,15 @@
     const COMMUNITY_URL = "https://chat.whatsapp.com/FGBFyDmo5Z5600Dq5M3Hbe";
 
     const PLANS = [
-      { id: "silver", name: "Silver", price: 500, tasks: 2, daily: 150 },
-      { id: "gold", name: "Gold", price: 800, tasks: 4, daily: 400 },
-      { id: "diamond", name: "Diamond", price: 1300, tasks: 6, daily: 600 },
-      { id: "platinum", name: "Platinum", price: 1800, tasks: 8, daily: 1100 }
+      { id: "silver", name: "Silver", price: 500, tasks: 1, daily: 150, refBonus: 150 },
+      { id: "gold", name: "Gold", price: 800, tasks: 2, daily: 400, refBonus: 250 },
+      { id: "diamond", name: "Diamond", price: 1300, tasks: 4, daily: 600, refBonus: 300 },
+      { id: "platinum", name: "Platinum", price: 1800, tasks: 6, daily: 1100, refBonus: 500 }
     ];
+
+    const TASK_REWARD_DAY_1 = 75;
+    const TASK_REWARD_DAY_2_PLUS = 5;
+    const MIN_WITHDRAW = 200;
 
     const FEEDBACKS = [
       { quote: "Rose Pay se rozana ka buhat acha kama rahi hoon.", author: "Ayesha Tariq" },
@@ -543,7 +558,7 @@
 
     const getActiveEmail = () => (localStorage.getItem(SESSION_KEY) || "").toLowerCase();
     const setActiveEmail = (email) => email ? localStorage.setItem(SESSION_KEY, email.toLowerCase()) : localStorage.removeItem(SESSION_KEY);
-    const pendingRef = new URLSearchParams(location.search).get("ref") || "";
+    const pendingRef = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase();
 
     document.getElementById("communityLinkBtn").href = COMMUNITY_URL;
 
@@ -726,6 +741,42 @@
       return (rows && rows[0]) || null;
     }
 
+    async function creditReferralBonusIfEligible(planId) {
+      if (!currentUser.referred_by) return;
+      const plan = PLANS.find((p) => p.id === planId);
+      const bonus = plan ? plan.refBonus : 0;
+      if (!bonus) return;
+
+      const bonusKey = `rosepay_refbonus_done_${(currentUser.email || "").toLowerCase()}`;
+      if (localStorage.getItem(bonusKey)) return;
+
+      try {
+        const logs = await sb(
+          `referral_logs?referred_email=eq.${encodeURIComponent(currentUser.email)}&order=id.desc&limit=1`
+        );
+        const logRow = logs && logs[0];
+        if (!logRow || logRow.status === "Approved") {
+          localStorage.setItem(bonusKey, "1");
+          return;
+        }
+        const refRows = await sb(
+          `profiles?email=eq.${encodeURIComponent(logRow.referrer_email)}&select=email,wallet`
+        );
+        const refUser = refRows && refRows[0];
+        if (!refUser) return;
+
+        await sb(`profiles?email=eq.${encodeURIComponent(refUser.email)}`, {
+          method: "PATCH",
+          body: { wallet: (Number(refUser.wallet) || 0) + bonus, updated_at: new Date().toISOString() }
+        });
+        await sb(`referral_logs?id=eq.${encodeURIComponent(logRow.id)}`, {
+          method: "PATCH",
+          body: { bonus_amount: bonus, status: "Approved" }
+        });
+        localStorage.setItem(bonusKey, "1");
+      } catch (_) {}
+    }
+
     async function routeUser() {
       if (!currentUser) return showScreen("register", "Registration");
       const fresh = await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}&select=*`);
@@ -740,12 +791,14 @@
       const planId = currentUser.active_plan_id || currentUser.selected_plan_id;
       if (currentUser.account_status === "Approved" && planId) {
         currentUser.active_plan_id = planId;
+        await creditReferralBonusIfEligible(planId);
         return openDashboard();
       }
 
       const dep = await fetchLatestDeposit();
       if (dep && dep.status === "Approved" && planId) {
         currentUser.active_plan_id = planId;
+        await creditReferralBonusIfEligible(planId);
         return openDashboard();
       }
       if (dep && dep.status === "Pending") return openPending(dep);
@@ -851,6 +904,17 @@
       }
     });
 
+    function getUserDayNumber() {
+      const key = `rosepay_first_active_${(currentUser.email || "").toLowerCase()}`;
+      let firstTs = Number(localStorage.getItem(key) || 0);
+      if (!firstTs) {
+        firstTs = currentUser.created_at ? Date.parse(currentUser.created_at) : Date.now();
+        if (Number.isNaN(firstTs)) firstTs = Date.now();
+        localStorage.setItem(key, String(firstTs));
+      }
+      return Math.max(1, Math.floor((Date.now() - firstTs) / DAY_MS) + 1);
+    }
+
     async function check24HourTaskReset() {
       const key = `rosepay_task_cycle_${(currentUser.email || "").toLowerCase()}`;
       const now = Date.now();
@@ -886,11 +950,12 @@
       await check24HourTaskReset();
       const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver";
       const plan = PLANS.find((p) => p.id === planId) || PLANS[0];
+      const refCode = currentUser.ref_code || "RP00000";
       document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name}`;
       document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`;
       document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
       document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
-      document.getElementById("refLinkInput");
+      document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${encodeURIComponent(refCode)}`;
       updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks);
       await renderWithdrawals();
       showScreen("dashboard", "Dashboard");
@@ -925,7 +990,8 @@
 
       const duration = 5000;
       const start = performance.now();
-      const reward = Math.round(plan.daily / plan.tasks);
+      const dayNum = getUserDayNumber();
+      const reward = dayNum === 1 ? TASK_REWARD_DAY_1 : TASK_REWARD_DAY_2_PLUS;
 
       function tick(now) {
         const elapsed = Math.min(now - start, duration);
@@ -937,7 +1003,7 @@
           requestAnimationFrame(tick);
         } else {
           const nextTasks = currentUser.tasks_done_today + 1;
-          const nextWallet = currentUser.wallet + reward;
+          const nextWallet = (Number(currentUser.wallet) || 0) + reward;
           const nowIso = new Date().toISOString();
           localStorage.setItem(`rosepay_task_cycle_${(currentUser.email || "").toLowerCase()}`, String(Date.now()));
           sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
@@ -967,13 +1033,17 @@
       const amount = Number(document.getElementById("wdAmount").value);
       const notice = document.getElementById("wdNotice");
 
-      if (!amount || amount > currentUser.wallet) {
+      if (!amount || amount < MIN_WITHDRAW) {
+        showNotice(notice, "Please enter a valid withdrawal amount.", "err");
+        return;
+      }
+      if (amount > (Number(currentUser.wallet) || 0)) {
         showNotice(notice, "Insufficient wallet balance.", "err");
         return;
       }
 
       try {
-        const nextWallet = currentUser.wallet - amount;
+        const nextWallet = (Number(currentUser.wallet) || 0) - amount;
         await sb(`profiles?email=eq.${encodeURIComponent(currentUser.email)}`, {
           method: "PATCH",
           body: { wallet: nextWallet, updated_at: new Date().toISOString() }
@@ -1037,6 +1107,12 @@
         `;
       }).join("");
     }
+
+    document.getElementById("copyRefBtn").addEventListener("click", async () => {
+      const input = document.getElementById("refLinkInput");
+      try { await navigator.clipboard.writeText(input.value); } catch (_) {}
+      showNotice(document.getElementById("refNotice"), "Referral link copied.", "ok");
+    });
 
     function signOut() {
       stopPendingTimer();
