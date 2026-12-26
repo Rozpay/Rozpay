@@ -9,26 +9,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fff9fb;
-      --bg-glow: #fceef5;
+      --bg: #fff5f9;
+      --bg-glow: #ffd6e8;
       --surface: #ffffff;
-      --surface-soft: #fffbfd;
-      --ink: #2b2138;
-      --muted: #6e627d;
+      --surface-soft: #fff9fc;
+      --ink: #2c1e33;
+      --muted: #6e5c78;
+      --rose: #e0538b;
+      --rose-dark: #b8326a;
       --purple: #9b72cf;
       --purple-dark: #6f4ca6;
-      --rose: #d9789e;
-      --rose-soft: #fdebf2;
+      --rose-soft: #ffe8f1;
       --purple-soft: #f5effc;
-      --border: #f1dce6;
+      --border: #f2d5e3;
       --success-bg: #ecfdf5;
       --success-ink: #065f46;
       --warn-bg: #fffbeb;
       --warn-ink: #92400e;
       --err-bg: #fef2f2;
       --err-ink: #991b1b;
-      --shadow: 0 12px 30px rgba(130, 88, 145, 0.08);
-      --radius: 18px;
+      --shadow: 0 14px 34px rgba(190, 90, 140, 0.11);
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,26 +39,27 @@
       color: var(--ink);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 0%, #ffffff 0%, transparent 46%),
-        radial-gradient(circle at 90% 8%, var(--bg-glow) 0%, transparent 44%),
-        linear-gradient(180deg, var(--bg) 0%, #f8f3fc 100%);
-      padding: 16px 14px 40px;
+        radial-gradient(circle at 12% 0%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 92% 8%, var(--bg-glow) 0%, transparent 44%),
+        radial-gradient(circle at 0% 85%, #ffe0ee 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg) 0%, #f9f2fc 100%);
+      padding: 14px 14px 40px;
     }
 
     .app { width: 100%; max-width: 780px; margin: 0 auto; }
 
     .brand-bar {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px;
+      gap: 12px; margin-bottom: 12px;
     }
     .brand {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 38px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05;
-      background: linear-gradient(90deg, #9d5b7a, #d9789e, #9b72cf, #c678a8);
+      font-size: 36px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05;
+      background: linear-gradient(90deg, #b8326a, #e0538b, #9b72cf, #d84b86);
       background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 14px rgba(190, 125, 165, 0.2));
+      filter: drop-shadow(0 6px 14px rgba(224, 83, 139, 0.22));
       animation: brandFloat 3.6s ease-in-out infinite, brandShift 6s linear infinite;
     }
 
@@ -73,7 +75,8 @@
     .pill {
       font-size: 12px; font-weight: 600; padding: 6px 12px;
       border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--border); color: var(--purple-dark);
+      border: 1px solid var(--border); color: var(--rose-dark);
+      box-shadow: 0 4px 12px rgba(224, 83, 139, 0.08);
     }
 
     .card {
@@ -89,42 +92,38 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .feedback-box {
+    .feedback-toast {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #f9dce8 0%, #f3e4fa 55%, #fcebf2 100%);
-      border: 1px solid #e9c9dc;
-      border-radius: 15px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
-      min-height: 70px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(168, 120, 165, 0.12);
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #f4d3e3;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(224, 83, 139, 0.14);
     }
-    .feedback-box::after {
-      content: "";
-      position: absolute;
-      top: 0; left: -65%;
-      width: 45%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-      transform: skewX(-20deg);
-      animation: sheenSweep 4.8s ease-in-out infinite;
+    .feedback-icon {
+      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #ffe3ef, #f3e8ff);
+      font-size: 18px;
     }
-    @keyframes sheenSweep {
-      0%, 62% { left: -65%; }
-      100% { left: 130%; }
+    .feedback-inner { flex: 1; transition: opacity 0.3s ease, transform 0.3s ease; }
+    .feedback-inner.swap { opacity: 0; transform: translateY(4px); }
+    .feedback-author {
+      font-size: 13px; font-weight: 700; color: var(--rose-dark);
     }
-    .feedback-inner { transition: opacity 0.32s ease, transform 0.32s ease; }
-    .feedback-inner.swap { opacity: 0; transform: translateY(5px); }
     .feedback-quote {
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 14.5px; line-height: 1.42; color: #362547; font-weight: 500;
+      font-size: 12.5px; line-height: 1.35; color: #3c2b47; font-weight: 500;
+      margin-top: 1px;
     }
-    .feedback-meta {
-      margin-top: 5px; font-size: 11px; font-weight: 700;
-      color: #9b5276; letter-spacing: 0.06em; text-transform: uppercase;
+    .feedback-close {
+      border: none; background: #fff1f7; color: #9b5276;
+      width: 24px; height: 24px; border-radius: 999px;
+      cursor: pointer; font-size: 14px; line-height: 1; flex-shrink: 0;
     }
 
     h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--ink); }
@@ -136,7 +135,7 @@
     @media (max-width: 600px) {
       .grid-2 { grid-template-columns: 1fr; }
       .card { padding: 15px; }
-      .brand { font-size: 32px; }
+      .brand { font-size: 31px; }
     }
 
     .field { margin-bottom: 9px; }
@@ -144,8 +143,8 @@
     label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
 
     input, select {
-      width: 100%; padding: 10px 13px; border-radius: 11px;
-      border: 1px solid #ead4e0; background: #fffdfd; color: var(--ink);
+      width: 100%; padding: 10px 13px; border-radius: 12px;
+      border: 1px solid #ecd4e0; background: #fffcfd; color: var(--ink);
       font-size: 14px; font-family: inherit; outline: none;
       transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
@@ -153,7 +152,7 @@
     input:focus, select:focus {
       background: #ffffff;
       border-color: var(--rose);
-      box-shadow: 0 0 0 3px rgba(217, 120, 158, 0.16);
+      box-shadow: 0 0 0 3px rgba(224, 83, 139, 0.16);
     }
 
     .pass-wrap { position: relative; }
@@ -164,21 +163,21 @@
       cursor: pointer; font-size: 11.5px; font-weight: 700; padding: 4px 6px;
     }
     .btn {
-      width: 100%; border: none; border-radius: 12px; padding: 12px 16px;
+      width: 100%; border: none; border-radius: 13px; padding: 12px 16px;
       font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
       transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
     .btn:active { transform: scale(0.985); }
     .btn-primary {
-      background: linear-gradient(135deg, #cf7b9d 0%, #9b72cf 100%);
-      color: #fff; box-shadow: 0 8px 18px rgba(155, 114, 207, 0.22);
+      background: linear-gradient(135deg, #e0538b 0%, #9b72cf 100%);
+      color: #fff; box-shadow: 0 8px 18px rgba(224, 83, 139, 0.24);
     }
     .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
-    .btn-ghost { background: var(--rose-soft); color: #8c4b6a; }
+    .btn-ghost { background: var(--rose-soft); color: var(--rose-dark); }
     .btn-outline { background: #fff; color: var(--purple-dark); border: 1px solid var(--border); }
 
     .link-btn {
-      background: none; border: none; color: #8c4b6a;
+      background: none; border: none; color: var(--rose-dark);
       font-weight: 700; font-size: 13px; cursor: pointer;
       text-decoration: underline; margin-top: 8px; display: inline-block;
     }
@@ -193,11 +192,11 @@
       background: var(--surface-soft); display: flex; flex-direction: column;
       justify-content: space-between; gap: 12px;
     }
-    .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: #8c4b6a; }
+    .plan-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--rose-dark); }
     .plan-list { list-style: none; font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
 
     .jazz-box {
-      background: linear-gradient(135deg, #fff9fb 0%, #f8f3fc 100%);
+      background: linear-gradient(135deg, #fff8fb 0%, #f8f3fc 100%);
       border: 1.5px solid #edd4e1; border-radius: 16px; padding: 16px 18px; margin-bottom: 16px;
     }
     .jazz-row {
@@ -208,14 +207,14 @@
 
     .pending-timer-card {
       display: flex; flex-direction: column; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, #f6dce8 0%, #eadcf8 100%);
-      border: 1px solid #e3c4d8;
+      background: linear-gradient(135deg, #ffe6f0 0%, #f0e4fb 100%);
+      border: 1px solid #ecc9dc;
       color: #362547; border-radius: 16px; padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(168, 120, 165, 0.14);
+      box-shadow: 0 10px 24px rgba(190, 90, 140, 0.14);
       animation: timerPulse 2.6s ease-in-out infinite;
     }
     @keyframes timerPulse {
-      0%, 100% { box-shadow: 0 8px 20px rgba(217, 120, 158, 0.14); }
+      0%, 100% { box-shadow: 0 8px 20px rgba(224, 83, 139, 0.14); }
       50% { box-shadow: 0 12px 28px rgba(155, 114, 207, 0.24); }
     }
     .pending-ring-wrap { position: relative; width: 126px; height: 126px; }
@@ -225,50 +224,77 @@
       align-items: center; justify-content: center; font-weight: 700;
     }
     .pending-clock { font-size: 20px; letter-spacing: 0.04em; color: #362547; }
-    .pending-cap { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #8c4b6a; }
+    .pending-cap { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rose-dark); }
 
     .community-card {
-      background: #fff9fb;
+      background: #fff9fc;
       border: 1.5px solid #ebd3e0;
       border-radius: 16px;
       padding: 15px 16px;
-      margin-top: 16px;
-      margin-bottom: 16px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .community-title { font-weight: 700; font-size: 14px; color: #7d4666; }
+    .community-title { font-weight: 700; font-size: 14px; color: var(--rose-dark); }
     .community-copy { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
     .community-btn {
-      width: auto;
-      padding: 10px 16px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
+      width: auto; padding: 10px 16px; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
     }
 
-    .dash-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
-    .stat { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .dash-hero {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 18px; border-radius: 16px; margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff0f6 0%, #f3ebfc 100%);
+      border: 1px solid #efd0e2;
+    }
+    .plan-badge {
+      display: inline-block; margin-top: 4px; padding: 4px 10px; border-radius: 999px;
+      background: #ffffff; border: 1px solid #ecc6da; font-size: 12px; font-weight: 700; color: var(--rose-dark);
+    }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+    .stat {
+      background: linear-gradient(180deg, #ffffff 0%, #fff8fc 100%);
+      border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px;
+      box-shadow: 0 6px 16px rgba(190, 90, 140, 0.06);
+    }
+    .stat.highlight {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f5fdf9 100%);
+      border-color: #a7f3d0;
+    }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 20px; font-weight: 700; color: #8c4b6a; margin-top: 4px; }
+    .stat-val { font-size: 21px; font-weight: 700; color: var(--rose-dark); margin-top: 4px; }
+    .stat.highlight .stat-val { color: var(--success-ink); }
 
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--purple-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
-    .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--purple-dark); cursor: pointer; }
-    .tab-btn.active { background: #fff; box-shadow: 0 4px 12px rgba(155, 114, 207, 0.12); }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--rose-soft); padding: 6px; border-radius: 14px; margin-bottom: 16px; }
+    .tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--rose-dark); cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn.active { background: #fff; color: var(--purple-dark); box-shadow: 0 4px 12px rgba(224, 83, 139, 0.14); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .task-stage { text-align: center; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-soft); }
-    .ring-wrap { width: 112px; height: 112px; margin: 10px auto 14px; position: relative; }
-    .ring-wrap svg { transform: rotate(-90deg); width: 112px; height: 112px; }
-    .ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #8c4b6a; }
+    .task-stage {
+      text-align: center; padding: 22px 18px; border: 1.5px solid #efd2e2;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff9fc 0%, #f7f1fc 100%);
+      box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px rgba(155, 114, 207, 0.08);
+    }
+    .task-bar-wrap {
+      width: 100%; max-width: 320px; height: 9px; margin: 10px auto 14px;
+      background: #f1dce8; border-radius: 999px; overflow: hidden;
+    }
+    .task-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #e0538b, #9b72cf);
+      transition: width 0.35s ease;
+    }
+    .ring-wrap { width: 126px; height: 126px; margin: 8px auto 14px; position: relative; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 126px; height: 126px; }
+    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 21px; color: var(--rose-dark); }
+    .ring-sub { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
     .ref-box { display: flex; gap: 8px; margin-top: 8px; }
     .history-item {
@@ -290,11 +316,13 @@
     </div>
 
     <section id="screen-register" class="card screen active">
-      <div class="feedback-box" aria-live="polite">
+      <div class="feedback-toast" id="feedbackToast" aria-live="polite">
+        <div class="feedback-icon">🌸</div>
         <div class="feedback-inner" id="feedbackInner">
+          <div class="feedback-author" id="feedbackAuthor"></div>
           <div class="feedback-quote" id="feedbackQuote"></div>
-          <div class="feedback-meta" id="feedbackAuthor"></div>
         </div>
+        <button type="button" class="feedback-close" id="feedbackCloseBtn" aria-label="Close">×</button>
       </div>
 
       <h1>Create Account</h1>
@@ -404,8 +432,8 @@
       <div class="pending-timer-card">
         <div class="pending-ring-wrap">
           <svg viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(111,76,166,0.18)" stroke-width="9" />
-            <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#9b72cf" stroke-width="9"
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(184,50,106,0.16)" stroke-width="9" />
+            <circle id="pendingCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="9"
               stroke-dasharray="314.16" stroke-dashoffset="0" stroke-linecap="round" />
           </svg>
           <div class="pending-ring-text">
@@ -430,10 +458,10 @@
     </section>
 
     <section id="screen-dashboard" class="card screen">
-      <div class="dash-top">
+      <div class="dash-hero">
         <div>
-          <h2 id="dashGreeting">Dashboard</h2>
-          <p class="sub" style="margin-bottom:0;" id="dashPlanLabel">Active Plan</p>
+          <h2 id="dashGreeting" style="margin-bottom:2px;">Dashboard</h2>
+          <span class="plan-badge" id="dashPlanLabel">Active Plan</span>
         </div>
         <button class="btn btn-outline" style="width:auto;padding:9px 14px;" id="dashSignOutBtn" type="button">Sign Out</button>
       </div>
@@ -442,6 +470,10 @@
         <div class="stat">
           <div class="stat-label">Wallet Balance</div>
           <div class="stat-val" id="walletBalance">PKR 0</div>
+        </div>
+        <div class="stat highlight">
+          <div class="stat-label">Total Approved Withdrawals</div>
+          <div class="stat-val" id="approvedWithdrawTotal">PKR 0</div>
         </div>
         <div class="stat">
           <div class="stat-label">Tasks Today</div>
@@ -461,16 +493,23 @@
 
       <div id="tab-tasks" class="tab-panel active">
         <div class="task-stage">
-          <div style="font-weight:700;" id="taskTitle">Daily Task (5 Seconds)</div>
+          <div style="font-weight:700;font-size:15.5px;color:#362547;" id="taskTitle">Daily Task (5 Seconds)</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:3px;" id="taskSubText">Complete today's tasks to earn instant wallet balance</div>
+          <div class="task-bar-wrap">
+            <div class="task-bar-fill" id="taskBarFill"></div>
+          </div>
           <div class="ring-wrap">
             <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="50" fill="none" stroke="#f0dce8" stroke-width="10" />
-              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#b978a6" stroke-width="10"
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#f0d9e6" stroke-width="10" />
+              <circle id="taskCircle" cx="60" cy="60" r="50" fill="none" stroke="#e0538b" stroke-width="10"
                 stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" />
             </svg>
-            <div class="ring-text" id="taskTimerText">5.0s</div>
+            <div class="ring-text">
+              <span id="taskTimerText">5.0s</span>
+              <span class="ring-sub">Timer</span>
+            </div>
           </div>
-          <button class="btn btn-primary" id="startTaskBtn" type="button">Start 5s Task</button>
+          <button class="btn btn-primary" style="max-width:260px;" id="startTaskBtn" type="button">Start 5s Task</button>
           <div id="taskNotice" class="notice"></div>
         </div>
       </div>
@@ -531,7 +570,7 @@
     const FEEDBACKS = [
       { quote: "Rose Pay se rozana ka buhat acha kama rahi hoon.", author: "Ayesha Tariq" },
       { quote: "Alhamdulillah is website se buhat achi earning hoti hai.", author: "Bilal Ahmed" },
-      { quote: "Main bhi sochti rehti thi, lekin ab sochna chhor kar shuru kiya aur alhamdulillah buhat acha kama rahi hoon.", author: "Hina Raza" },
+      { quote: "Main bhi sochti rehti thi, lekin ab shuru kiya aur alhamdulillah acha kama rahi hoon.", author: "Hina Raza" },
       { quote: "Tasks aur withdrawals ka process bilkul clear aur fast hai.", author: "Usman Khalid" }
     ];
 
@@ -588,6 +627,7 @@
     }
 
     let fbIndex = 0;
+    const fbToast = document.getElementById("feedbackToast");
     const fbInner = document.getElementById("feedbackInner");
     const fbQuote = document.getElementById("feedbackQuote");
     const fbAuthor = document.getElementById("feedbackAuthor");
@@ -595,14 +635,17 @@
       fbInner.classList.add("swap");
       setTimeout(() => {
         const item = FEEDBACKS[fbIndex % FEEDBACKS.length];
-        fbQuote.textContent = `"${item.quote}"`;
         fbAuthor.textContent = item.author;
+        fbQuote.textContent = `"${item.quote}"`;
         fbIndex += 1;
         fbInner.classList.remove("swap");
-      }, 220);
+      }, 200);
     }
     renderFeedback();
     setInterval(renderFeedback, 4200);
+    document.getElementById("feedbackCloseBtn").addEventListener("click", () => {
+      fbToast.style.display = "none";
+    });
 
     document.querySelectorAll(".eye-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -845,6 +888,11 @@
       }
     });
 
+    function updateTaskProgressBar(done, total) {
+      const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+      document.getElementById("taskBarFill").style.width = `${pct}%`;
+    }
+
     async function openDashboard() {
       stopPendingTimer();
       const planId = currentUser.active_plan_id || currentUser.selected_plan_id || "silver";
@@ -855,6 +903,7 @@
       document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
       document.getElementById("dailyEarning").textContent = `PKR ${plan.daily}`;
       document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${currentUser.ref_code}`;
+      updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks);
       await renderWithdrawals();
       showScreen("dashboard", "Dashboard");
     }
@@ -908,6 +957,7 @@
             currentUser = (rows && rows[0]) || { ...currentUser, tasks_done_today: nextTasks, wallet: nextWallet };
             document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet}`;
             document.getElementById("tasksProgress").textContent = `${currentUser.tasks_done_today} / ${plan.tasks}`;
+            updateTaskProgressBar(currentUser.tasks_done_today, plan.tasks);
             showNotice(notice, `Task completed. PKR ${reward} added to wallet.`, "ok");
           }).catch((err) => {
             showNotice(notice, `Sync error: ${err.message}`, "err");
@@ -962,13 +1012,21 @@
 
     async function renderWithdrawals() {
       const box = document.getElementById("wdHistory");
+      const totalEl = document.getElementById("approvedWithdrawTotal");
       const list = await sb(
         `requests?user_email=eq.${encodeURIComponent(currentUser.email)}&request_type=eq.WITHDRAWAL&order=id.desc`
       );
       if (!list || !list.length) {
+        totalEl.textContent = "PKR 0";
         box.innerHTML = "";
         return;
       }
+      const approvedTotal = list.reduce((sum, w) => {
+        const st = (w.status || "").toLowerCase();
+        return st === "approved" ? sum + (Number(w.amount) || 0) : sum;
+      }, 0);
+      totalEl.textContent = `PKR ${approvedTotal.toLocaleString("en-US")}`;
+
       box.innerHTML = list.map((w) => {
         const st = (w.status || "Pending").toLowerCase();
         const badgeClass = st === "approved" ? "approved" : st === "rejected" ? "rejected" : "pending";
