@@ -317,7 +317,7 @@
     const loadStateCache = () => { try { const r = localStorage.getItem(CACHE_KEY); return r ? JSON.parse(r) : null; } catch (_) { return null; } };
     document.getElementById("communityLinkBtn").href = COMMUNITY_URL;
 
-    let currentUser = null, taskRunning = false, pendingTimerInterval = null, proofDataUrl = "", proofFileName = "";
+    let currentUser = null, taskRunning = false, pendingTimerInterval = null, proofDataUrl = "", proofFileName = "", isLoggingIn = false;
     async function sb(path, { method = "GET", body = null, prefer = "return=representation" } = {}) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
         method, headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: prefer },
@@ -368,11 +368,12 @@
         currentUser = created; setActiveEmail(email); saveStateCache(currentUser, null); showScreen("plans", "Select Plan");
       } catch (err) { showNotice(notice, `Supabase error: ${err.message}`, "err"); }
     });
-    document.getElementById("goLoginBtn").addEventListener("click", () => { document.getElementById("loginNotice").className = "notice"; showScreen("login", "Sign In"); });
-    document.getElementById("backRegisterBtn").addEventListener("click", () => showScreen("register", "Registration"));
+    document.getElementById("goLoginBtn").addEventListener("click", () => { stopPendingTimer(); setActiveEmail(""); localStorage.removeItem(CACHE_KEY); document.getElementById("loginNotice").className = "notice"; showScreen("login", "Sign In"); });
+    document.getElementById("backRegisterBtn").addEventListener("click", () => { stopPendingTimer(); showScreen("register", "Registration"); });
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); const notice = document.getElementById("loginNotice"); const email = document.getElementById("loginEmail").value.trim().toLowerCase(); const pass = document.getElementById("loginPassword").value;
-      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=*`); const found = rows && rows[0]; if (!found || found.password !== pass) { showNotice(notice, "No details found. Please register first or check email and password.", "err"); return; } currentUser = found; setActiveEmail(email); await routeUser(); } catch (err) { showNotice(notice, `Supabase error: ${err.message}`, "err"); }
+      e.preventDefault(); if (isLoggingIn) return; isLoggingIn = true; stopPendingTimer();
+      const notice = document.getElementById("loginNotice"); const email = document.getElementById("loginEmail").value.trim().toLowerCase(); const pass = document.getElementById("loginPassword").value;
+      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(email)}&select=*`); const found = rows && rows[0]; if (!found || found.password !== pass) { showNotice(notice, "No details found. Please register first or check email and password.", "err"); return; } currentUser = found; setActiveEmail(email); await routeUser(); } catch (err) { showNotice(notice, `Supabase error: ${err.message}`, "err"); } finally { isLoggingIn = false; }
     });
     document.getElementById("paymentProof").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0]; document.getElementById("depositNotice").className = "notice";
@@ -551,7 +552,7 @@
           return `<div class="daily-item"><div><strong>Withdrawal: PKR ${Number(w.amount || 0).toLocaleString("en-US")}</strong><div class="history-meta">Account: ${w.account_title || "-"} • ${w.account_number || "-"} (${w.method || "JazzCash"})</div><div class="history-meta">Date &amp; Time: ${formatDateTime(raw)}</div></div><span class="badge ${badge}">${w.status || "Pending"}</span></div>`;
         }).join("");
       }
-      box.innerHTML = list.map((w) => { const st = (w.status || "Pending").toLowerCase(); const badge = st === "approved" ? "approved" : st === "rejected" ? "rejected" : "pending"; const when = formatDateTime(w.reviewed_at || w.created_at || (w.id && localStorage.getItem(`rosepay_wd_time_${w.id}`))); return `<div class="history-item"><div><strong>${w.method}</strong> — PKR ${w.amount}<br /><span style="color:var(--muted);font-size:12px;">${w.account_title} (${w.account_number})</span><div class="history-meta">Withdrawal: ${when}</div></div><span class="badge ${badge}">${w.status}</span></div>`; }).join("");
+      box.innerHTML = list.map((w) => { const st = (w.status || "Pending").toLowerCase(); const badge = st === "approved" ? "approved" : st === "rejected" ? "rejected" : "pending"; const when = formatDateTime(w.reviewed_at || w.created_at || (w.id && localStorage.getItem(`rosepay_wd_time_${w.id}`))); return `<div class="history-item"><div><strong>${w.method || "JazzCash"} — PKR ${Number(w.amount || 0).toLocaleString("en-US")}</strong><div class="history-meta">Name: ${w.account_title || "-"} • Number: ${w.account_number || "-"}</div><div class="history-meta">Withdrawal: ${when}</div></div><span class="badge ${badge}">${w.status || "Pending"}</span></div>`; }).join("");
     }
     document.getElementById("copyRefBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(document.getElementById("refLinkInput").value); } catch (_) {} showNotice(document.getElementById("refNotice"), "Referral link copied.", "ok"); });
     function signOut() { stopPendingTimer(); setActiveEmail(""); localStorage.removeItem(CACHE_KEY); document.body.classList.remove("auth-centered"); currentUser = null; showScreen("register", "Registration"); }
@@ -562,10 +563,10 @@
       if (cached && cached.user && (cached.user.email || "").toLowerCase() === savedEmail) {
         currentUser = cached.user; const planId = currentUser.active_plan_id || currentUser.selected_plan_id;
         if (currentUser.account_status === "Approved" && planId) { const plan = PLANS.find((p) => p.id === planId) || PLANS[0]; showScreen("dashboard", "Dashboard"); document.getElementById("dashGreeting").textContent = `Welcome, ${currentUser.name || ""}`; document.getElementById("dashPlanLabel").textContent = `Active Plan: ${plan.name}`; document.getElementById("walletBalance").textContent = `PKR ${currentUser.wallet || 0}`; updateTaskUI(currentUser.tasks_done_today || 0, plan.tasks); }
-        else if (cached.dep && cached.dep.status === "Pending") openPending(cached.dep);
+        else if (cached.dep && cached.dep.status === "Pending" && currentUser.account_status !== "Approved") openPending(cached.dep);
       }
-      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(savedEmail)}&select=*`); if (rows && rows[0]) { currentUser = rows[0]; await routeUser(); return; } } catch (_) {}
-      if (!currentUser) showScreen("register", "Registration");
+      try { const rows = await sb(`profiles?email=eq.${encodeURIComponent(savedEmail)}&select=*`); if (rows && rows[0]) { currentUser = rows[0]; if (!screens.login.classList.contains("active")) await routeUser(); return; } } catch (_) {}
+      if (!currentUser && !screens.login.classList.contains("active")) showScreen("register", "Registration");
     })();
   </script>
 </body>
